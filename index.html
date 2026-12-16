@@ -1021,6 +1021,7 @@
         <button type="button" class="glass-chip" id="paletteBtn" title="प्रश्न ग्रिड खोलें">
           ▦ <span id="qCounterTop">1/50</span>
         </button>
+        <button type="button" class="glass-chip" id="resetTopBtn" title="टेस्ट रीसेट करें">↻ रीसेट</button>
         <button type="button" class="glass-chip submit-chip" id="submitTopBtn">सबमिट</button>
       </div>
     </header>
@@ -2237,22 +2238,8 @@
 
     let timerInterval = null;
 
-    // Load saved state safely
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed.currentIdx === "number") {
-          state = { ...state, ...parsed };
-        }
-      }
-    } catch (e) {}
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    function saveState() {}
 
     // ==================== DOM REFS ====================
     const el = {
@@ -2781,6 +2768,7 @@
     el.closeDrawerBtn.addEventListener("click", closeDrawer);
     el.drawerBackdrop.addEventListener("click", closeDrawer);
 
+   document.getElementById("resetTopBtn").addEventListener("click", resetTest);
     el.submitTopBtn.addEventListener("click", () => {
       if (state.submitted) renderResult();
       else openSubmitModal();
