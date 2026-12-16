@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RSSB CET स्नातक 2027 — राजस्थान इतिहास टेस्ट सीरीज़ (50 प्रश्न)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #eef4f7;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --glass-shadow: 0 10px 34px rgba(15, 35, 55, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --ink-primary: #152232;
+      --ink-secondary: #435368;
+      --ink-muted: #64748b;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.11);
+      --accent-grad: linear-gradient(135deg, #0d9488 0%, #0f766e 55%, #0369a1 100%);
+      --ok-bg: rgba(236, 253, 245, 0.88);
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: rgba(255, 241, 242, 0.9);
+      --bad-border: #f43f5e;
+      --bad-text: #9f1239;
+      --skip-bg: rgba(255, 251, 235, 0.9);
+      --skip-border: #f59e0b;
+      --skip-text: #92400e;
+      --rev-bg: rgba(245, 243, 255, 0.9);
+      --rev-border: #8b5cf6;
+      --rev-text: #5b21b6;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink-primary);
+      background: linear-gradient(145deg, #edf4f8 0%, #f3f7f4 48%, #f1effa 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Eye-Friendly Liquid Ambient Bubbles */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: 0.55;
+      will-change: transform;
+      animation: floatBubble 22s ease-in-out infinite alternate;
+    }
+
+    .b1 {
+      width: 360px; height: 360px;
+      background: radial-gradient(circle at 30% 30%, #a7f3d0, #bae6fd);
+      top: -90px; left: -80px;
+      animation-duration: 24s;
+    }
+    .b2 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle at 30% 30%, #ddd6fe, #bae6fd);
+      bottom: -130px; right: -90px;
+      animation-duration: 28s;
+      animation-delay: -6s;
+    }
+    .b3 {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle at 30% 30%, #fde68a, #fed7aa);
+      top: 38%; right: 10%;
+      opacity: 0.32;
+      animation-duration: 20s;
+      animation-delay: -10s;
+    }
+    .b4 {
+      width: 220px; height: 220px;
+      background: radial-gradient(circle at 30% 30%, #99f6e4, #e0e7ff);
+      bottom: 18%; left: 6%;
+      opacity: 0.4;
+      animation-duration: 26s;
+      animation-delay: -3s;
+    }
+
+    @keyframes floatBubble {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(26px, -22px, 0) scale(1.06); }
+      100% { transform: translate3d(-18px, 24px, 0) scale(0.96); }
+    }
+
+    /* Main 3-Zone App Frame: Zero Unnecessary Scroll */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    /* Slim Liquid Glass Top Bar */
+    .top-bar {
+      flex-shrink: 0;
+      height: 54px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 20px rgba(15, 35, 55, 0.04);
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-pill {
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .glass-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(203, 213, 225, 0.65);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: transform 0.2s var(--spring), background 0.2s ease, border-color 0.2s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .glass-chip:hover {
+      background: rgba(255, 255, 255, 0.96);
+      transform: translateY(-1px);
+    }
+
+    .glass-chip:active {
+      transform: scale(0.95);
+    }
+
+    .glass-chip.active-on {
+      background: rgba(236, 253, 245, 0.92);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #065f46;
+    }
+
+    .timer-chip {
+      font-variant-numeric: tabular-nums;
+      color: #0369a1;
+    }
+    .timer-chip.warn {
+      color: #be123c;
+      background: rgba(255, 241, 242, 0.92);
+      border-color: rgba(244, 63, 94, 0.5);
+    }
+
+    .submit-chip {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.18);
+    }
+    .submit-chip:hover {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+
+    /* Ultra-Thin Progress Bar */
+    .progress-track {
+      flex-shrink: 0;
+      height: 3px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 2%;
+      background: var(--accent-grad);
+      transition: width 0.35s var(--smooth);
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Main Scrollable Stage — Compact & Centered */
+    .stage {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 14px 14px;
+      scroll-behavior: smooth;
+    }
+
+    .stage::-webkit-scrollbar {
+      width: 6px;
+    }
+    .stage::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.25);
+      border-radius: 99px;
+    }
+
+    .stage-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      animation: cardEnter 0.26s var(--smooth);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(8px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Liquid Glass Question Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.98), transparent);
+      pointer-events: none;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .q-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.01em;
+    }
+
+    .tag-num {
+      background: rgba(15, 118, 110, 0.12);
+      color: #0f766e;
+    }
+    .tag-topic {
+      background: rgba(3, 105, 161, 0.1);
+      color: #0369a1;
+    }
+    .tag-type {
+      background: rgba(109, 40, 217, 0.1);
+      color: #6d28d9;
+    }
+    .tag-marks {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(203, 213, 225, 0.5);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.62;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    /* Match-the-Following / Statement Compact Box */
+    .q-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 14.5px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(203, 213, 225, 0.6);
+    }
+    .q-table th, .q-table td {
+      padding: 7px 11px;
+      text-align: left;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.45);
+      line-height: 1.45;
+    }
+    .q-table th {
+      background: rgba(15, 118, 110, 0.09);
+      color: #0f766e;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .q-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Bubble Liquid Glass Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.66);
+      border: 1.5px solid rgba(203, 213, 225, 0.65);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15.2px;
+      font-weight: 500;
+      line-height: 1.48;
+      color: var(--ink-primary);
+      transition: transform 0.22s var(--spring), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .opt-btn:hover {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(13, 148, 136, 0.48);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.09);
+    }
+
+    .opt-btn:active {
+      transform: scale(0.985);
+    }
+
+    .opt-bubble {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(145deg, #ffffff, #e2e8f0);
+      color: var(--ink-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+      transition: all 0.25s var(--spring);
+    }
+
+    .opt-label {
+      flex: 1;
+    }
+
+    .opt-status-icon {
+      font-size: 15px;
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    /* Option E styling (compact & distinct RSSB 5th option) */
+    .opt-btn.opt-e {
+      padding: 8px 14px;
+      background: rgba(248, 250, 252, 0.62);
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.65);
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+
+    /* States */
+    .opt-btn.selected {
+      background: rgba(240, 253, 250, 0.94);
+      border-color: #0d9488;
+      box-shadow: 0 5px 18px rgba(13, 148, 136, 0.14);
+    }
+    .opt-btn.selected .opt-bubble {
+      background: var(--accent-grad);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      box-shadow: 0 5px 18px rgba(16, 185, 129, 0.14);
+    }
+    .opt-btn.correct .opt-bubble {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+      box-shadow: 0 5px 16px rgba(244, 63, 94, 0.12);
+    }
+    .opt-btn.wrong .opt-bubble {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
+      transform: scale(1.06);
+    }
+
+    .opt-btn.skipped-e {
+      background: var(--skip-bg);
+      border-style: solid;
+      border-color: var(--skip-border);
+      color: var(--skip-text);
+    }
+    .opt-btn.skipped-e .opt-bubble {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+    }
+
+    /* Bubble Ripple Effect */
+    .ripple-ring {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.28) 0%, rgba(13, 148, 136, 0) 70%);
+      transform: scale(0);
+      animation: bubbleRipple 0.55s var(--smooth) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes bubbleRipple {
+      to { transform: scale(4.2); opacity: 0; }
+    }
+
+    /* Instant All-Options Detailed Explanation Card */
+    .exp-card {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 28px rgba(15, 118, 110, 0.08), inset 0 1px 0 #fff;
+      padding: 14px 16px;
+      animation: expReveal 0.32s var(--smooth);
+    }
+
+    @keyframes expReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.55);
+    }
+
+    .exp-verdict {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .exp-verdict.ok { color: #059669; }
+    .exp-verdict.bad { color: #e11d48; }
+    .exp-verdict.skip { color: #b45309; }
+
+    .exp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .exp-opt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(248, 250, 252, 0.85);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      font-size: 14px;
+      line-height: 1.56;
+      color: var(--ink-primary);
+    }
+
+    .exp-opt-row.is-ans {
+      background: rgba(236, 253, 245, 0.9);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .exp-badge {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+      margin-top: 1px;
+    }
+
+    .exp-opt-row.is-ans .exp-badge {
+      background: #059669;
+      color: #fff;
+    }
+
+    .exp-tip {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.72), rgba(224, 242, 254, 0.65));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    .exp-tip strong {
+      color: #92400e;
+    }
+
+    /* Bottom Ergonomic Action Bar (Next Button Right at Bottom!) */
+    .bottom-bar {
+      flex-shrink: 0;
+      height: 62px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 -6px 24px rgba(15, 35, 55, 0.05);
+      z-index: 20;
+    }
+
+    .bottom-inner {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(203, 213, 225, 0.8);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 #fff;
+      transition: transform 0.2s var(--spring), background 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+    .nav-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.marked {
+      background: var(--rev-bg);
+      border-color: var(--rev-border);
+      color: var(--rev-text);
+    }
+
+    .next-btn {
+      height: 44px;
+      padding: 0 22px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.22s var(--spring), box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-1.5px) scale(1.02);
+      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.42);
+    }
+    .next-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Slide-over Question Palette Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.24);
+      backdrop-filter: blur(4px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      bottom: 10px;
+      width: min(360px, calc(100vw - 20px));
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(115%);
+      transition: transform 0.32s var(--smooth);
+      overflow: hidden;
+    }
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .drawer-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.45);
+      font-size: 11.5px;
+      text-align: center;
+    }
+    .stat-mini {
+      padding: 6px 4px;
+      border-radius: 10px;
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .stat-mini b {
+      display: block;
+      font-size: 14px;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 9px 14px 4px;
+    }
+    .t-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(203, 213, 225, 0.7);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .t-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .palette-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      align-content: start;
+    }
+
+    .p-cell {
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(203, 213, 225, 0.7);
+      background: rgba(255, 255, 255, 0.75);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: transform 0.18s var(--spring);
+      position: relative;
+    }
+    .p-cell:hover { transform: scale(1.06); }
+    .p-cell.current { border-color: #0369a1; box-shadow: 0 0 0 2.5px rgba(3, 105, 161, 0.25); }
+    .p-cell.ans-ok { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .p-cell.ans-bad { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+    .p-cell.ans-sel { background: #ccfbf1; border-color: #0d9488; color: #115e59; }
+    .p-cell.ans-e { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .p-cell.is-rev::after {
+      content: "★";
+      position: absolute;
+      top: -5px; right: -4px;
+      font-size: 10px;
+      color: #7c3aed;
+      background: #fff;
+      border-radius: 50%;
+      width: 15px; height: 15px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    /* Result Screen */
+    .result-wrap {
+      display: none;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-bottom: 20px;
+      animation: cardEnter 0.3s var(--smooth);
+    }
+    .result-wrap.active { display: block; }
+
+    .score-hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .score-big {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f766e;
+      line-height: 1.1;
+    }
+    .score-sub {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(203, 213, 225, 0.65);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .kpi-box .v { font-size: 19px; font-weight: 800; }
+    .kpi-box .l { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
+
+    .omr-alert {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .omr-alert.safe { background: var(--ok-bg); color: var(--ok-text); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .omr-alert.danger { background: var(--bad-bg); color: var(--bad-text); border: 1px solid rgba(244, 63, 94, 0.45); }
+
+    .topic-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .t-bar-item {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(203, 213, 225, 0.55);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+    }
+    .t-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .t-bar-bg {
+      height: 6px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .t-bar-fill {
+      height: 100%;
+      background: var(--accent-grad);
+      border-radius: 99px;
+    }
+
+    .review-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    /* Confirm Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.3);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: min(400px, 100%);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px);
+      border: 1px solid #fff;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+      animation: cardEnter 0.22s var(--smooth);
+    }
+    .modal-box h3 { font-size: 17px; margin-bottom: 8px; }
+    .modal-box p { font-size: 14px; color: var(--ink-secondary); line-height: 1.55; margin-bottom: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--smooth);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .brand-title { display: none; }
+      .top-bar { padding: 0 10px; height: 50px; }
+      .glass-chip { padding: 0 9px; font-size: 12px; height: 32px; }
+      .stage { padding: 10px 10px 12px; }
+      .glass-card { padding: 14px; border-radius: 18px; }
+      .q-text { font-size: 15.6px; }
+      .opt-btn { padding: 9px 11px; font-size: 14.5px; }
+      .nav-btn { padding: 0 10px; font-size: 12.5px; height: 40px; }
+      .next-btn { padding: 0 16px; font-size: 13.8px; height: 42px; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Slim Top Glass Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-pill">CET स्नातक 2027</span>
+        <span class="brand-title">राजस्थान इतिहास · टेस्ट 01</span>
+      </div>
+      <div class="top-controls">
+        <button type="button" class="glass-chip timer-chip" id="timerBtn" title="टाइमर रोकें / चलाएँ">
+          ⏱ <span id="timerText">60:00</span>
+        </button>
+        <button type="button" class="glass-chip active-on" id="instantToggle" title="तुरंत व्याख्या चालू/बंद">
+          💡 व्याख्या: ON
+        </button>
+        <button type="button" class="glass-chip" id="paletteBtn" title="प्रश्न ग्रिड खोलें">
+          ▦ <span id="qCounterTop">1/50</span>
+        </button>
+        <button type="button" class="glass-chip submit-chip" id="submitTopBtn">सबमिट</button>
+      </div>
+    </header>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Main Center Stage -->
+    <main class="stage" id="mainStage">
+      <div class="stage-inner" id="quizView">
+        <section class="glass-card" id="questionCard">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="tag tag-num" id="qNumTag">प्रश्न 1 / 50</span>
+              <span class="tag tag-topic" id="qTopicTag">प्राचीन सभ्यताएँ</span>
+              <span class="tag tag-type" id="qTypeTag">कथन आधारित</span>
+            </div>
+            <span class="tag-marks" id="liveScorePill">अंक: 0.00 | +2 / -0.67</span>
+          </div>
+
+          <div class="q-text" id="qText"></div>
+          <div id="qTableSlot"></div>
+          <div class="options-list" id="optionsList"></div>
+        </section>
+
+        <!-- Instant All-Options Detailed Explanation Card -->
+        <section class="exp-card" id="expCard" style="display:none;"></section>
+      </div>
+
+      <!-- Final Result & Review View -->
+      <div class="result-wrap" id="resultView"></div>
+    </main>
+
+    <!-- Sticky Bottom Action Bar (Ergonomic Next Button at Bottom) -->
+    <footer class="bottom-bar" id="bottomBar">
+      <div class="bottom-inner">
+        <div class="bottom-left">
+          <button type="button" class="nav-btn" id="prevBtn">← पिछला</button>
+          <button type="button" class="nav-btn" id="reviewBtn">☆ रिव्यू</button>
+          <button type="button" class="nav-btn" id="clearBtn">साफ करें</button>
+        </div>
+        <button type="button" class="next-btn" id="nextBtn">अगला प्रश्न →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Question Palette Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="paletteDrawer" aria-label="प्रश्न पैलेट">
+    <div class="drawer-head">
+      <h3>प्रश्न पैलेट (RSSB 5-विकल्प)</h3>
+      <button type="button" class="glass-chip" id="closeDrawerBtn">✕ बंद</button>
+    </div>
+    <div class="drawer-stats" id="drawerStats"></div>
+    <div class="topic-pills" id="topicPills"></div>
+    <div class="palette-grid" id="paletteGrid"></div>
+  </aside>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-overlay" id="submitModal">
+    <div class="modal-box">
+      <h3>टेस्ट सबमिट करें?</h3>
+      <p id="submitSummaryText"></p>
+      <div class="modal-actions">
+        <button type="button" class="nav-btn" id="cancelSubmitBtn">वापस जाएँ</button>
+        <button type="button" class="next-btn" id="confirmSubmitBtn">परिणाम देखें →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const QUESTIONS = [
+      // ==================== UNIT 1: प्राचीन सभ्यताएँ एवं ऐतिहासिक स्रोत (Q1–Q8) ====================
+      {
+        id: 1,
+        topic: "प्राचीन सभ्यताएँ",
+        type: "कथन आधारित",
+        q: "कालीबंगा सभ्यता के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसकी सर्वप्रथम खोज 1952 ई. में अमलानंद घोष ने की थी।\n2. यहाँ से विश्व के प्राचीनतम दोहरे जुते हुए खेत (चने व सरसों की मिश्रित खेती) के साक्ष्य मिले हैं।\n3. यहाँ के मकान पक्की ईंटों से बने थे और जल निकास हेतु पक्की नालियों की उत्तम व्यवस्था थी।\n\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+        options: [
+          "केवल 1 और 2",
+          "केवल 2 और 3",
+          "केवल 1 और 3",
+          "1, 2 और 3 सभी"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही उत्तर — कथन 1 व 2 पूर्णतः सत्य हैं। अमलानंद घोष ने 1952 ई. में खोज की तथा 1961–69 में बी.बी. लाल व बी.के. थापर ने उत्खनन किया। यहाँ एक ही खेत में दो फसलें (सरसों व चना) बोने का विश्व का प्राचीनतम साक्ष्य मिला है।",
+          B: "कथन 3 असत्य है — कालीबंगा को 'दीनहीन बस्ती' कहा जाता है क्योंकि यहाँ मकान कच्ची ईंटों (धूप में सुखाई गई) से बने थे और जल निकास हेतु लकड़ी (काष्ठ) की नालियाँ प्रयुक्त होती थीं (पक्की ईंटें केवल कुओं व फर्श में)।",
+          C: "कथन 3 गलत होने के कारण यह विकल्प अमान्य है। कालीबंगा में अलंकृत फर्श, 7 आयताकार अग्निवेदिकाएँ, ऊँट की अस्थियाँ, शल्य चिकित्सा (हाइड्रोसिफैलस खोपड़ी में 6 छेद) व बेलनाकार मुहरें (मेसोपोटामिया संबंध) भी मिली हैं।",
+          D: "सभी कथन सही नहीं हैं। याद रखें: दशरथ शर्मा ने कालीबंगा को सिंधु घाटी सभ्यता की 'तीसरी राजधानी' कहा था।"
+        },
+        tip: "RSSB का सबसे प्रिय जाल: कालीबंगा में मकान 'कच्ची ईंटों' के व नालियाँ 'लकड़ी' की थीं, जबकि मोहनजोदड़ो/हड़प्पा में पक्की ईंटों की। इसे हमेशा अलग रखें!"
+      },
+      {
+        id: 2,
+        topic: "प्राचीन सभ्यताएँ",
+        type: "सुमेलित कीजिए",
+        q: "सूची-I (प्राचीन सभ्यता स्थल) को सूची-II (संबंधित नदी) से सुमेलित कीजिए तथा नीचे दिए गए कूट से सही उत्तर चुनिए:",
+        table: {
+          headers: ["सूची-I (सभ्यता स्थल)", "सूची-II (नदी)"],
+          rows: [
+            ["(a) गणेश्वर", "1. कोठारी नदी"],
+            ["(b) बागोर", "2. कांतली नदी"],
+            ["(c) आहड़", "3. बाणगंगा नदी"],
+            ["(d) बैराठ", "4. आयड़ (बेड़च) नदी"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-1, (c)-4, (d)-3",
+          "(a)-1, (b)-2, (c)-4, (d)-3",
+          "(a)-2, (b)-4, (c)-1, (d)-3",
+          "(a)-3, (b)-1, (c)-4, (d)-2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन: गणेश्वर (नीमकाथाना/सीकर) — कांतली नदी; बागोर (भीलवाड़ा) — कोठारी नदी; आहड़ (उदयपुर) — आयड़/बेड़च नदी; बैराठ (कोटपूतली-बहरोड़/जयपुर) — बाणगंगा नदी।",
+          B: "गणेश्वर कोठारी नदी पर नहीं है। कोठारी नदी के किनारे भीलवाड़ा में बागोर (महासतियों का टीला) स्थित है, जहाँ से पशुपालन के प्राचीनतम साक्ष्य (वी.एन. मिश्र द्वारा उत्खनित) मिले।",
+          C: "आहड़ कोठारी पर नहीं बल्कि बनास की सहायक आयड़ (बेड़च) नदी पर स्थित है, इसलिए इसे 'बनास संस्कृति' (Banasian Culture) भी कहते हैं।",
+          D: "बाणगंगा नदी के किनारे बैराठ (विराटनगर) स्थित है, जहाँ बीजक की पहाड़ी, भीम डूँगरी व गणेश डूँगरी प्रमुख उत्खनन स्थल हैं।"
+        },
+        tip: "अन्य नदियाँ जो RSSB पूछता है: कालीबंगा → घग्घर, गिलूंड → बनास, बालाथल → बेड़च, रंगमहल → घग्घर, रेड (टोंक — प्राचीन भारत का टाटानगर) → ढील नदी।"
+      },
+      {
+        id: 3,
+        topic: "प्राचीन सभ्यताएँ",
+        type: "गहन तथ्यात्मक",
+        q: "आहड़ सभ्यता के उत्खनन से प्राप्त 'गोरे' और 'कोठे' क्या थे?",
+        options: [
+          "ताँबा गलाने की विशेष भट्टियाँ",
+          "अनाज भंडारण हेतु प्रयुक्त विशाल मृद्भांड",
+          "ईरान से आयातित बिना हत्थे के जलपात्र",
+          "मृतकों के साथ दफनाए जाने वाले आभूषण"
+        ],
+        ans: 1,
+        exp: {
+          A: "ताँबा गलाने की भट्टियाँ आहड़ से अवश्य मिली हैं (इसीलिए इसका प्राचीन नाम 'ताम्रवती नगरी' था), किंतु उन्हें 'गोरे' या 'कोठे' नहीं कहा जाता।",
+          B: "सही उत्तर — आहड़ में अनाज रखने के बड़े कच्चे व पक्के मिट्टी के बर्तन (मृद्भांड) मिले हैं जिन्हें स्थानीय भाषा में 'गोरे' व 'कोठे' कहा जाता था। आहड़ की खोज 1953 में अक्षय कीर्ति व्यास ने तथा विस्तृत उत्खनन 1961-62 में एच.डी. सांकलिया ने किया।",
+          C: "बिना हत्थे के छोटे जलपात्र व धूपदानी आहड़ से मिले हैं जो ईरान (बलूचिस्तान) की सभ्यता से व्यापारिक संबंध दर्शाते हैं, इन्हें गोरे-कोठे नहीं कहते।",
+          D: "आहड़ में मृतकों को आभूषणों सहित उत्तर-दक्षिण दिशा में दफनाया जाता था; यहाँ लाल-काले मृद्भांड (Black & Red Ware) प्रमुख विशेषता हैं।"
+        },
+        tip: "आहड़ के उपनाम रट लें: 'ताम्रवती नगरी', 'आघाटपुर' (10वीं-11वीं सदी में), 'धूलकोट' (स्थानीय नाम) और 'मृतकों के टीलों की सभ्यता'।"
+      },
+      {
+        id: 4,
+        topic: "प्राचीन सभ्यताएँ",
+        type: "असंगत युग्म",
+        q: "राजस्थान के प्रमुख पुरातात्विक स्थलों एवं उनसे प्राप्त विशिष्ट अवशेषों के संदर्भ में असंगत (गलत) युग्म की पहचान कीजिए:",
+        options: [
+          "गणेश्वर — ताम्रयुगीन सभ्यताओं की जननी, पत्थर के बाँध व मछली पकड़ने का काँटा",
+          "बालाथल — 11 कमरों का विशाल भवन, हाथ से बुने वस्त्र का टुकड़ा व कुष्ठ रोग का प्राचीनतम प्रमाण",
+          "बैराठ — अशोक का भाब्रू शिलालेख (कैप्टन बर्ट, 1837) व सूती कपड़े में लिपटी 36 मुद्राएँ",
+          "सुनारी — भारत का प्राचीनतम लोहा गलाने की भट्टी व स्वर्ण मंजूषा में बुद्ध के अस्थि अवशेष"
+        ],
+        ans: 3,
+        exp: {
+          A: "संगत युग्म — गणेश्वर (रतनचंद्र अग्रवाल व विजयकुमार द्वारा उत्खनित) को 'ताम्रयुगीन सभ्यताओं की जननी' कहते हैं। यहाँ के उपकरणों में 99% शुद्ध ताँबा है तथा पत्थर के बाँध के साक्ष्य मिले हैं।",
+          B: "संगत युग्म — बालाथल (वल्लभनगर, उदयपुर; वी.एन. मिश्र 1993) से 11 कमरों वाला दुर्गनुमा भवन, बुना हुआ सूती वस्त्र (बैराठ के बाद दूसरा) व भारत में कुष्ठ रोग का सबसे प्राचीन कंकाल मिला है।",
+          C: "संगत युग्म — बैराठ से प्राप्त 36 चाँदी की मुद्राओं में 8 पंचमार्क (आहत) व 28 इंडो-ग्रीक शासकों (16 मिनांडर की) की थीं। भाब्रू शिलालेख (कलकत्ता संग्रहालय में) अशोक के बौद्ध होने का प्रमाण है।",
+          D: "असंगत युग्म (सही उत्तर) — सुनारी (नीमकाथाना/झुंझुनूँ, कांतली नदी) से लोहा गलाने की प्राचीनतम भट्टियाँ व चावल के साक्ष्य मिले हैं, किंतु 'स्वर्ण मंजूषा में बुद्ध के अस्थि अवशेष' सुनारी से नहीं बल्कि बैराठ (1899 में सवाई रामसिंह द्वितीय के समय कितुर/दयाराम साहनी संदर्भ) से प्राप्त हुए थे।"
+        },
+        tip: "लौहयुगीन स्थल एक साथ याद रखें: जोधपुरा (साबी नदी), सुनारी (कांतली), नोह (रूपारेल, भरतपुर — जाख बाबा की यक्ष मूर्ति) और रेड (टोंक)।"
+      },
+      {
+        id: 5,
+        topic: "ऐतिहासिक स्रोत",
+        type: "सुमेलित कीजिए",
+        q: "निम्नलिखित प्रमुख शिलालेखों को उनकी विशिष्ट ऐतिहासिक सामग्री से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (शिलालेख)", "सूची-II (प्रमुख ऐतिहासिक तथ्य)"],
+          rows: [
+            ["(a) घोसुंडी शिलालेख", "1. चौहानों को वत्सगोत्रीय ब्राह्मण बताया गया (1170 ई.)"],
+            ["(b) बिजौलिया शिलालेख", "2. राजस्थान में भागवत (वैष्णव) संप्रदाय का प्राचीनतम अभिलेख"],
+            ["(c) घटियाला शिलालेख", "3. मण्डोर के प्रतिहार शासक कक्कुक की उपलब्धियाँ (861 ई.)"],
+            ["(d) चीरवा शिलालेख", "4. गुहिल शासक समरसिंह व रत्नप्रभ सूरि की रचना (1273 ई.)"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-1, (c)-3, (d)-4",
+          "(a)-1, (b)-2, (c)-3, (d)-4",
+          "(a)-2, (b)-3, (c)-1, (d)-4",
+          "(a)-4, (b)-1, (c)-3, (d)-2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — घोसुंडी (चित्तौड़गढ़, दूसरी सदी ई.पू., संस्कृत भाषा व ब्राह्मी लिपि, डी.आर. भंडारकर ने सर्वप्रथम पढ़ा) भागवत धर्म व अश्वमेध यज्ञ का प्राचीनतम प्रमाण है। बिजौलिया (भीलवाड़ा, 1170 ई., गुणभद्र) में जाबालिपुर (जालौर), शाकंभरी (सांभर), श्रीमाल (भीनमाल) जैसे प्राचीन नाम हैं।",
+          B: "घोसुंडी का संबंध चौहानों से नहीं बल्कि गजवंशीय शासक सर्वतात द्वारा संकर्षण-वासुदेव की पूजा हेतु नारायण वाटिका निर्माण से है।",
+          C: "घटियाला शिलालेख (जोधपुर, 861 ई.) कक्कुक प्रतिहार द्वारा स्थापित है, इसमें प्रतिहार वंश के संस्थापक हरिश्चंद्र व सती प्रथा (राणुका) का उल्लेख मिलता है।",
+          D: "चीरवा शिलालेख (उदयपुर, 1273 ई.) के रचयिता रत्नप्रभ सूरि व उत्कीर्णक केलसिंह थे; इसमें बप्पा रावल से समरसिंह तक के गुहिल शासकों की जानकारी है।"
+        },
+        tip: "बिजौलिया शिलालेख के रचयिता 'गुणभद्र', लेखक 'कायस्थ केशव' व स्थापक 'जैन श्रावक लोलाक' थे — RSSB तीनों नाम घुमाकर पूछता है!"
+      },
+      {
+        id: 6,
+        topic: "ऐतिहासिक स्रोत",
+        type: "गहन तथ्यात्मक",
+        q: "राजसमंद झील की 'नौचौकी पाल' पर 25 काले संगमरमर की शिलाओं पर उत्कीर्ण विश्व की सबसे बड़ी प्रशस्ति 'राजप्रशस्ति महाकाव्य' (1676 ई.) के रचयिता कौन थे?",
+        options: [
+          "अत्रि एवं महेश भट्ट",
+          "रणछोड़ भट्ट तैलंग",
+          "कृष्ण भट्ट",
+          "जैन मुनि जैता"
+        ],
+        ans: 1,
+        exp: {
+          A: "अत्रि एवं उनके पुत्र महेश भट्ट ने 1460 ई. में 'कीर्तिस्तंभ प्रशस्ति' (चित्तौड़गढ़, महाराणा कुंभा की विजयों व ग्रंथों का वर्णन) की रचना की थी।",
+          B: "सही उत्तर — महाराणा राजसिंह प्रथम के काल में 1676 ई. में रणछोड़ भट्ट तैलंग ने संस्कृत भाषा के 24 सर्गों (1106 श्लोक) में 'राजप्रशस्ति महाकाव्य' रचा, जिसमें बप्पा रावल से राजसिंह तक का इतिहास व मुगल-मेवाड़ संधि का विवरण है।",
+          C: "कृष्ण भट्ट ने 1652 ई. में महाराणा जगतसिंह प्रथम के काल में 'जगन्नाथ राय प्रशस्ति' (उदयपुर) की रचना की, जिसमें हल्दीघाटी युद्ध का वर्णन है।",
+          D: "जैन मुनि जैता ने 1594 ई. में बीकानेर के जूनागढ़ दुर्ग में 'रायसिंह प्रशस्ति' की रचना की थी।"
+        },
+        tip: "चारों प्रशस्तियाँ 100% कवर हो गईं: कीर्तिस्तंभ (अत्रि-महेश), राजप्रशस्ति (रणछोड़ भट्ट), जगन्नाथ राय (कृष्ण भट्ट), रायसिंह प्रशस्ति (जैता)।"
+      },
+      {
+        id: 7,
+        topic: "ऐतिहासिक स्रोत",
+        type: "असंगत युग्म",
+        q: "राजस्थान की रियासतों में प्रचलित प्राचीन सिक्कों के संदर्भ में कौन-सा युग्म सही सुमेलित नहीं है?",
+        options: [
+          "झाड़शाही सिक्के — जयपुर रियासत",
+          "अखैशाही एवं मोहम्मदशाही सिक्के — जैसलमेर रियासत",
+          "तमंचाशाही सिक्के — धौलपुर रियासत",
+          "विजयशाही एवं भीमशाही सिक्के — मेवाड़ रियासत"
+        ],
+        ans: 3,
+        exp: {
+          A: "सही युग्म — झाड़शाही सिक्के (जिन पर 6 टहनियों वाले झाड़ का चिह्न था) जयपुर रियासत के प्रमुख चाँदी के सिक्के थे।",
+          B: "सही युग्म — अखैशाही (महारावल अखैसिंह द्वारा 1756 ई. में चलाए गए), डोडिया व मोहम्मदशाही सिक्के जैसलमेर रियासत के थे।",
+          C: "सही युग्म — तमंचाशाही सिक्के धौलपुर रियासत में प्रचलित थे (इन पर तमंचे का निशान बना होता था)।",
+          D: "असंगत युग्म (सही उत्तर) — विजयशाही, भीमशाही, गधिया व लल्लूशाही सिक्के मारवाड़ (जोधपुर) रियासत के थे, न कि मेवाड़ के। मेवाड़ के प्रमुख सिक्के एलची, स्वरूपशाही, चित्तौड़ी, भिलाड़ी, चाँदौड़ी व ढींगला थे।"
+        },
+        tip: "अतिरिक्त सिक्के: गजशाही (बीकानेर), मदनशाही (झालावाड़), रावशाही (अलवर), गुमानशाही (कोटा), सालिमशाही (प्रतापगढ़/बांसवाड़ा)।"
+      },
+      {
+        id: 8,
+        topic: "ऐतिहासिक स्रोत",
+        type: "कथन आधारित",
+        q: "मुहणोत नैणसी के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. वे जोधपुर के महाराजा जसवंतसिंह प्रथम के दीवान थे।\n2. मुंशी देवीप्रसाद ने उन्हें 'राजपूताने का अबुल फजल' कहा था।\n3. उनकी रचना 'मारवाड़ रा परगना री विगत' को 'राजस्थान का गजेटियर' कहा जाता है।\n\nउपर्युक्त में से कौन-से कथन सत्य हैं?",
+        options: [
+          "केवल 1 और 2",
+          "केवल 2 और 3",
+          "केवल 1 और 3",
+          "1, 2 और 3 सभी"
+        ],
+        ans: 3,
+        exp: {
+          A: "तीनों कथन सत्य हैं। नैणसी ने 'नैणसी री ख्यात' (राजस्थान की प्रथम व सबसे विश्वसनीय ख्यात) और 'मारवाड़ रा परगना री विगत' (1664 ई.) की रचना की।",
+          B: "कथन 1 भी सत्य है — वे महाराजा जसवंतसिंह प्रथम के समय दीवान थे; बाद में गबन के आरोप के बाद 1670 ई. में उन्होंने आत्मग्लानि में कटार से आत्महत्या कर ली।",
+          C: "कथन 2 भी सत्य है — मुंशी देवीप्रसाद ने नैणसी को 'राजपूताने का अबुल फजल' तथा बीकानेर के रायसिंह को 'राजपूताने का कर्ण' कहा था।",
+          D: "सही उत्तर — तीनों कथन पूर्णतः सत्य हैं। 'मारवाड़ रा परगना री विगत' में मारवाड़ के 7 परगनों की जनगणना, भूमि, कर व फसलों का सूक्ष्म विवरण होने के कारण इसे 'राजस्थान का गजेटियर' कहा जाता है।"
+        },
+        tip: "कंफ्यूजन मिटाएँ: 'राजस्थान का अबुल फजल' = मुहणोत नैणसी (मुंशी देवीप्रसाद); 'वीर विनोद' = कविराजा श्यामलदास (मेवाड़ इतिहास); 'एनाल्स एंड एंटीक्विटीज ऑफ राजस्थान' = कर्नल जेम्स टॉड (1829)।"
+      },
+
+      // ==================== UNIT 2: प्रमुख राजवंश (Q9–Q22) ====================
+      {
+        id: 9,
+        topic: "प्रमुख राजवंश",
+        type: "कालानुक्रम",
+        q: "मेवाड़ के इतिहास से संबंधित निम्नलिखित युद्धों को सही कालानुक्रम (प्राचीनतम से नवीनतम) में व्यवस्थित कीजिए:\n1. सारंगपुर का युद्ध\n2. भूताला का युद्ध\n3. खानवा का युद्ध\n4. खातौली का युद्ध",
+        options: [
+          "2 → 1 → 4 → 3",
+          "1 → 2 → 4 → 3",
+          "2 → 4 → 1 → 3",
+          "2 → 1 → 3 → 4"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही क्रम (2 → 1 → 4 → 3): भूताला का युद्ध (1227 ई.) → सारंगपुर का युद्ध (1437 ई.) → खातौली का युद्ध (1517 ई.) → खानवा का युद्ध (17 मार्च 1527 ई.)।",
+          B: "भूताला का युद्ध (1227 ई.) सारंगपुर से पहले हुआ था — इसमें रावल जैत्रसिंह ने दिल्ली सुल्तान इल्तुतमिश को पराजित किया (वर्णन: जयसिंह सूरि के 'हम्मीर मदमर्दन' में) और नागदा नष्ट होने पर चित्तौड़ को राजधानी बनाया।",
+          C: "सारंगपुर का युद्ध (1437 ई.) महाराणा कुंभा व मालवा के महमूद खिलजी प्रथम के बीच हुआ, जिसकी विजय के उपलक्ष्य में कुंभा ने चित्तौड़ में 'विजय स्तंभ' बनवाया।",
+          D: "खातौली का युद्ध (1517 ई., बूंदी/कोटा) महाराणा सांगा व इब्राहिम लोदी के बीच हुआ (सांगा ने एक हाथ व पैर खोया), इसके बाद बाड़ी (1518), गागरोन (1519), बयाना (16 फरवरी 1527) और फिर खानवा (17 मार्च 1527) हुआ।"
+        },
+        tip: "सांगा के युद्धों का क्रम (RSSB फेवरेट): खातौली (1517) → बाड़ी (1518) → गागरोन (1519) → बयाना (फरवरी 1527) → खानवा (17 मार्च 1527)।"
+      },
+      {
+        id: 10,
+        topic: "प्रमुख राजवंश",
+        type: "कथन आधारित",
+        q: "महाराणा कुंभा (1433–1468 ई.) के संदर्भ में निम्नलिखित में से कौन-सा कथन असत्य है?",
+        options: [
+          "कुंभा को संगीत में निपुणता के कारण 'अभिनव भरताचार्य' और पहाड़ी दुर्गों का स्वामी होने के कारण 'हालगुरु' कहा जाता है।",
+          "कुंभा द्वारा रचित 'संगीतराज' पाँच कोषों (पाठ्य, गीत, वाद्य, नृत्य व रस रत्नकोष) में विभाजित है।",
+          "कविराजा श्यामलदास के 'वीर विनोद' के अनुसार मेवाड़ के 84 में से 32 दुर्गों का निर्माण कुंभा ने करवाया।",
+          "कुंभा के विरुद्ध मालवा व गुजरात के सुल्तानों के मध्य 1453 ई. में 'आवल-बावल की संधि' हुई थी।"
+        ],
+        ans: 3,
+        exp: {
+          A: "सत्य कथन — कुंभा की अन्य प्रमुख उपाधियाँ: राणो रासो (साहित्यकारों का आश्रयदाता), छापगुरु (छापामार युद्ध), दानगुरु, परमगुरु व हिंदू सुरत्राण।",
+          B: "सत्य कथन — कुंभा के प्रमुख ग्रंथ: संगीतराज (सर्वश्रेष्ठ), संगीत मीमांसा, सूड़ प्रबंध, कामराज रतिसार तथा जयदेव के गीतगोविंद पर 'रसिकप्रिया' टीका।",
+          C: "सत्य कथन — कुंभा को 'राजस्थान स्थापत्य कला का जनक' कहते हैं। उन्होंने कुंभलगढ़, अचलगढ़, बसंती दुर्ग, मचान व भोमट दुर्ग बनवाए।",
+          D: "असत्य कथन (सही उत्तर) — मालवा (महमूद खिलजी प्रथम) व गुजरात (कुतुबुद्दीन शाह) के बीच 1456 ई. में 'चंपानेर की संधि' हुई थी। 'आवल-बावल की संधि' (1453 ई.) महाराणा कुंभा व मारवाड़ के राव जोधा के मध्य (हंसाबाई की मध्यस्थता से) मेवाड़-मारवाड़ सीमा निर्धारण हेतु हुई थी।"
+        },
+        tip: "दोनों संधियों का अंतर स्पष्ट रखें: 1453 = आवल-बावल (कुंभा + जोधा, सोजत केंद्र); 1456 = चंपानेर की संधि (मालवा + गुजरात, कुंभा के विरुद्ध)।"
+      },
+      {
+        id: 11,
+        topic: "प्रमुख राजवंश",
+        type: "गहन तथ्यात्मक",
+        q: "अकबर द्वारा महाराणा प्रताप को समझाने हेतु भेजे गए चार शिष्टमंडलों का सही कालानुक्रम क्या है?",
+        options: [
+          "जलाल खां → मानसिंह → भगवंतदास → टोडरमल",
+          "मानसिंह → जलाल खां → भगवंतदास → टोडरमल",
+          "जलाल खां → भगवंतदास → मानसिंह → टोडरमल",
+          "मानसिंह → भगवंतदास → जलाल खां → टोडरमल"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही उत्तर — ट्रिक 'ज-मा-भ-टो': (1) जलाल खां कोरची (नवंबर 1572), (2) कुँवर मानसिंह (जून 1573), (3) भगवंतदास (सितंबर 1573), (4) टोडरमल (दिसंबर 1573)।",
+          B: "मानसिंह दूसरे दूत थे (जून 1573); उदयसागर झील की पाल पर प्रताप ने उनसे भेंट की पर स्वयं भोजन न कर पुत्र अमरसिंह को भेजा।",
+          C: "भगवंतदास तीसरे दूत थे (सितंबर 1573), जो मानसिंह के पिता और आमेर के शासक थे।",
+          D: "टोडरमल सबसे अंत में (दिसंबर 1573) गए थे। सभी चार शिष्टमंडल असफल होने के बाद 18 जून 1576 (गोपीनाथ शर्मा के अनुसार 21 जून) को हल्दीघाटी का युद्ध हुआ।"
+        },
+        tip: "हल्दीघाटी के उपनाम: अबुल फजल → 'खमनोर का युद्ध'; बदायूँनी → 'गोगुंदा का युद्ध'; कर्नल टॉड → 'मेवाड़ की थर्मोपोली' (और दिवेर युद्ध अक्टूबर 1582 = 'मेवाड़ का मैराथन')।"
+      },
+      {
+        id: 12,
+        topic: "प्रमुख राजवंश",
+        type: "कथन आधारित",
+        q: "5 फरवरी 1615 ई. को संपन्न 'प्रथम मुगल-मेवाड़ संधि' (महाराणा अमरसिंह प्रथम व जहांगीर) की शर्तों के संबंध में कौन-सा कथन सही नहीं है?",
+        options: [
+          "मेवाड़ के महाराणा स्वयं मुगल दरबार में उपस्थित होने के लिए बाध्य नहीं होंगे; युवराज कर्णसिंह दरबार में उपस्थित होंगे।",
+          "मेवाड़ के शासक मुगलों को आवश्यकता पड़ने पर 1000 घुड़सवारों की सैन्य सहायता प्रदान करेंगे।",
+          "चित्तौड़ दुर्ग मेवाड़ को वापस लौटा दिया जाएगा, किंतु उसकी मरम्मत व किलेबंदी नहीं की जाएगी।",
+          "मेवाड़ राजपरिवार को मुगलों के साथ वैवाहिक संबंध स्थापित करना अनिवार्य किया गया।"
+        ],
+        ans: 3,
+        exp: {
+          A: "सत्य शर्त — महाराणा अमरसिंह प्रथम स्वयं दरबार में नहीं गए; उनके पुत्र युवराज कर्णसिंह मुगल दरबार में उपस्थित हुए, जिन्हें जहांगीर ने 5000 का मनसब दिया।",
+          B: "सत्य शर्त — मेवाड़ ने मुगल सेवा में 1000 घुड़सवार रखना स्वीकार किया। संधि में मध्यस्थता हरिदास झाला व शुभकरण ने की तथा मुगल पक्ष से शाहजादा खुर्रम (शाहजहाँ) था।",
+          C: "सत्य शर्त — चित्तौड़ दुर्ग की मरम्मत न करने की शर्त रखी गई (जिसे बाद में महाराणा जगतसिंह प्रथम व राजसिंह ने तोड़ा)।",
+          D: "असत्य कथन (सही उत्तर) — मेवाड़ के स्वाभिमान का सम्मान करते हुए मुगलों से किसी भी वैवाहिक संबंध की बाध्यता नहीं रखी गई थी। यही मेवाड़ की अन्य रियासतों से अलग विशिष्ट शर्त थी।"
+        },
+        tip: "तारीख पक्की रखें: प्रथम मुगल-मेवाड़ संधि = 5 फरवरी 1615 (अमरसिंह प्रथम + जहांगीर); द्वितीय मुगल-मेवाड़ संधि = 24 जून 1681 (जयसिंह + औरंगजेब)।"
+      },
+      {
+        id: 13,
+        topic: "प्रमुख राजवंश",
+        type: "सुमेलित कीजिए",
+        q: "मारवाड़ के राठौड़ शासकों को उनसे संबंधित प्रमुख ऐतिहासिक घटनाओं/उपाधियों से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (मारवाड़ शासक)", "सूची-II (संबंधित तथ्य)"],
+          rows: [
+            ["(a) राव मालदेव", "1. 'मारवाड़ का प्रताप' व 1570 के नागौर दरबार से वापसी"],
+            ["(b) राव चंद्रसेन", "2. 52 युद्धों का विजेता, हशमत वाला शासक व गिरी-सुमेल युद्ध"],
+            ["(c) महाराजा जसवंतसिंह प्रथम", "3. धर्मत का युद्ध (1658) व 'भाषा भूषण' ग्रंथ के रचयिता"],
+            ["(d) राव जोधा", "4. 1459 ई. में जोधपुर नगर व मेहरानगढ़ दुर्ग की स्थापना"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-1, (c)-3, (d)-4",
+          "(a)-1, (b)-2, (c)-3, (d)-4",
+          "(a)-2, (b)-3, (c)-1, (d)-4",
+          "(a)-4, (b)-1, (c)-3, (d)-2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — राव मालदेव (1531-62) को फारसी इतिहासकारों ने 'हशमत वाला राजा' कहा; जनवरी 1544 के गिरी-सुमेल (जैतारण) युद्ध में उनके सेनापति जेता व कूँपा ने शेरशाह सूरी के छक्के छुड़ा दिए थे।",
+          B: "राव चंद्रसेन (1562-81) को 'प्रताप का अग्रगामी', 'मारवाड़ का प्रताप' व 'भूला-बिसरा राजा' कहा जाता है; उन्होंने अकबर की अधीनता स्वीकार न कर भाद्राजून, सिवाना व सोजत से संघर्ष किया।",
+          C: "महाराजा जसवंतसिंह प्रथम की मृत्यु 1678 में जमरूद (अफगानिस्तान) में हुई, जिस पर औरंगजेब ने कहा था — 'आज कुफ्र का दरवाजा टूट गया'।",
+          D: "राव जोधा ने 12 मई 1459 को चिड़ियाटूँक पहाड़ी पर मेहरानगढ़ (मयूरध्वजगढ़) की नींव करणी माता के हाथों रखवाई थी।"
+        },
+        tip: "शेरशाह सूरी का प्रसिद्ध कथन (गिरी-सुमेल युद्ध, 5 जनवरी 1544): 'मैं एक मुट्ठी भर बाजरे के लिए हिंदुस्तान की बादशाहत खो बैठता'।"
+      },
+      {
+        id: 14,
+        topic: "प्रमुख राजवंश",
+        type: "कथन आधारित",
+        q: "वीर दुर्गादास राठौड़ के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. कर्नल जेम्स टॉड ने उन्हें 'राठौड़ों का यूलिसेस' कहा है।\n2. उन्होंने गोरा धाय व मुकंददास खींची की सहायता से बालक अजीतसिंह को औरंगजेब के चंगुल से बचाया।\n3. उनकी छतरी जोधपुर के मंडोर उद्यान में स्थित है।\n\nकौन-सा/से कथन सत्य है/हैं?",
+        options: [
+          "केवल 1 और 2",
+          "केवल 2 और 3",
+          "केवल 1 और 3",
+          "1, 2 और 3 सभी"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही उत्तर — कथन 1 व 2 पूर्णतः सत्य हैं। दुर्गादास (पिता: आसकरण, जन्म: सालवा गाँव 1638) को 'मारवाड़ का अणबिंदिया मोती' भी कहा जाता है। गोरा धाय को 'मारवाड़ की पन्नाधाय' कहते हैं।",
+          B: "कथन 3 असत्य है — अजीतसिंह द्वारा मारवाड़ से निष्कासित किए जाने के बाद दुर्गादास पहले मेवाड़ (अमरसिंह द्वितीय के पास, विजयपुर जागीर) व अंत में उज्जैन चले गए, जहाँ 22 नवंबर 1718 को उनकी मृत्यु हुई। उनकी छतरी उज्जैन (मध्य प्रदेश) में शिप्रा नदी के तट पर है।",
+          C: "कथन 3 गलत है। दुर्गादास ने औरंगजेब के विद्रोही पुत्र अकबर द्वितीय को शरण दी तथा 1708 के देबारी समझौते में अहम भूमिका निभाई।",
+          D: "सभी कथन सही नहीं हैं क्योंकि छतरी मंडोर में नहीं, उज्जैन में है।"
+        },
+        tip: "RSSB का पसंदीदा तथ्य: वीर दुर्गादास की छतरी = शिप्रा नदी तट, उज्जैन (म.प्र.)। जसवंतसिंह के समय इन्हें 'राठौड़-मुगल 30 वर्षीय संघर्ष' (1679–1707) का नायक माना जाता है।"
+      },
+      {
+        id: 15,
+        topic: "प्रमुख राजवंश",
+        type: "गहन तथ्यात्मक",
+        q: "बीकानेर के किस शासक को मुंशी देवीप्रसाद ने 'राजपूताने का कर्ण' की संज्ञा दी तथा जिन्होंने 1589–94 ई. के मध्य जूनागढ़ दुर्ग का निर्माण करवाया?",
+        options: [
+          "राव लूणकरण",
+          "महाराजा रायसिंह",
+          "महाराजा अनूपसिंह",
+          "महाराजा गंगासिंह"
+        ],
+        ans: 1,
+        exp: {
+          A: "राव लूणकरण को बिट्ठू सूजा ने अपने ग्रंथ 'राव जैतसी रो छंद' में 'कलियुग का कर्ण' कहा है (राजपूताने का कर्ण नहीं — यही RSSB का क्लासिक ट्रैप है!)।",
+          B: "सही उत्तर — महाराजा रायसिंह (1574–1612 ई.) को मुंशी देवीप्रसाद ने 'राजपूताने का कर्ण' कहा। उन्होंने मंत्री कर्मचंद की देखरेख में जूनागढ़ दुर्ग (जमीन का जेवर) बनवाया तथा 1572 में अकबर द्वारा जोधपुर का प्रशासक नियुक्त हुए।",
+          C: "महाराजा अनूपसिंह (1669–98) को औरंगजेब ने दक्षिण अभियानों से प्रसन्न होकर 'माही मरातिब' की उपाधि दी। उन्होंने बीकानेर में 'अनूप संस्कृत पुस्तकालय' व 33 करोड़ देवी-देवताओं का मंदिर बनवाया।",
+          D: "महाराजा गंगासिंह को 'आधुनिक राजस्थान का भागीरथ' कहते हैं (गंगनहर 1927); वे तीनों गोलमेज सम्मेलनों में भाग लेने वाले व नरेंद्र मंडल के प्रथम चांसलर थे।"
+        },
+        tip: "दोनों 'कर्ण' का अंतर 100% याद रखें: कलियुग का कर्ण = राव लूणकरण; राजपूताने का कर्ण = महाराजा रायसिंह!"
+      },
+      {
+        id: 16,
+        topic: "प्रमुख राजवंश",
+        type: "सुमेलित कीजिए",
+        q: "शाकंभरी/अजमेर के चौहान शासकों को उनके प्रमुख कार्यों से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (चौहान शासक)", "सूची-II (प्रमुख कार्य / उपाधि)"],
+          rows: [
+            ["(a) अजयराज", "1. 'हरिकेलि' संस्कृत नाटक की रचना व 'कविबांधव' उपाधि"],
+            ["(b) अर्णोराज", "2. 1113 ई. में अजमेर नगर व तारागढ़ दुर्ग की स्थापना"],
+            ["(c) विग्रहराज चतुर्थ", "3. आनासागर झील व पुष्कर में वराह मंदिर का निर्माण"],
+            ["(d) पृथ्वीराज तृतीय", "4. 'राय पिथौरा' व 'दलपुंगल' उपाधि, तराइन के युद्ध (1191-92)"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-3, (c)-1, (d)-4",
+          "(a)-3, (b)-2, (c)-1, (d)-4",
+          "(a)-2, (b)-1, (c)-3, (d)-4",
+          "(a)-1, (b)-3, (c)-2, (d)-4"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — अजयराज ने 1113 ई. में अजमेर बसाया व 'अजयप्रिया द्रम्म' सिक्के चलाए। अर्णोराज (आनाजी) ने तुर्कों के रक्त से रंगी धरती को शुद्ध करने हेतु आनासागर झील बनवाई।",
+          B: "अर्णोराज ने अजमेर नहीं बसाया था; उनकी हत्या उनके पुत्र जगदेव (चौहानों का पितृहंता) ने की थी।",
+          C: "विग्रहराज चतुर्थ (बीसलदेव, 1158-63) का काल 'सपादलक्ष का स्वर्ण युग' कहलाता है। उन्होंने अजमेर में 'सरस्वती कंठाभरण' संस्कृत पाठशाला बनवाई जिसे कुतुबुद्दीन ऐबक ने 'अढ़ाई दिन का झोंपड़ा' बनाया। सोमदेव ने 'ललित विग्रहराज' लिखा।",
+          D: "पृथ्वीराज तृतीय के दरबारी जयानक ने 'पृथ्वीराज विजय' तथा चंदबरदाई ने 'पृथ्वीराज रासो' लिखा। 1191 में मुहम्मद गोरी को तराइन प्रथम में हराया व 1192 में द्वितीय में पराजित हुए।"
+        },
+        tip: "प्रो. कीलहॉर्न ने विग्रहराज चतुर्थ की तुलना कालिदास और भवभूति से की थी — यह कथन RSSB में बार-बार पूछा जाता है!"
+      },
+      {
+        id: 17,
+        topic: "प्रमुख राजवंश",
+        type: "गहन तथ्यात्मक",
+        q: "अलाउद्दीन खिलजी के विरुद्ध राजस्थान के ऐतिहासिक साकों एवं उनसे जुड़े विश्वासघातियों का कौन-सा युग्म सही है?",
+        options: [
+          "रणथंभौर साका (1301 ई.) — रणमल और रतिपाल; सिवाना साका (1308 ई.) — भावला; जालौर साका (1311 ई.) — दहिया बीका",
+          "रणथंभौर साका (1301 ई.) — दहिया बीका; सिवाना साका (1308 ई.) — रणमल; जालौर साका (1311 ई.) — भावला",
+          "रणथंभौर साका (1303 ई.) — रणमल; सिवाना साका (1308 ई.) — भावला; जालौर साका (1311 ई.) — रतिपाल",
+          "रणथंभौर साका (1301 ई.) — भावला; सिवाना साका (1308 ई.) — दहिया बीका; जालौर साका (1311 ई.) — रणमल"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही उत्तर — (1) रणथंभौर (11 जुलाई 1301, राजस्थान का प्रथम साका): हम्मीरदेव चौहान व रानी रंगदेवी का जल जौहर (पद्मला तालाब), विश्वासघाती रणमल व रतिपाल। (2) सिवाना (1308, मारवाड़ के शासकों की शरणस्थली): शीतलदेव, विश्वासघाती भावला (भयाला) सैनिक। (3) जालौर (1311): कान्हड़देव सोनगरा व वीरमदेव, विश्वासघाती दहिया राजपूत बीका (जिसकी हत्या उसकी पत्नी क्षत्राणी हीरादे ने की)।",
+          B: "दहिया बीका जालौर दुर्ग के गुप्त मार्ग का भेदिया था, रणथंभौर का नहीं।",
+          C: "1303 ई. में रणथंभौर नहीं बल्कि चित्तौड़गढ़ का प्रथम साका (रावल रतनसिंह, रानी पद्मिनी, गोरा-बादल) हुआ था।",
+          D: "क्रम गलत है। अलाउद्दीन ने दुर्गों के नाम बदले: चित्तौड़ → खिज्राबाद, सिवाना → खैराबाद, जालौर → जलालाबाद।"
+        },
+        tip: "अलाउद्दीन के 4 आक्रमणों का क्रम व बदले नाम: रणथंभौर (1301) → चित्तौड़ (1303, खिज्राबाद) → सिवाना (1308, खैराबाद) → जालौर (1311, जलालाबाद)।"
+      },
+      {
+        id: 18,
+        topic: "प्रमुख राजवंश",
+        type: "कथन आधारित",
+        q: "आमेर/जयपुर के सवाई जयसिंह द्वितीय (1700–1743 ई.) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. मुगल सम्राट औरंगजेब ने उनकी वाक्पटुता से प्रभावित होकर उन्हें 'सवाई' की उपाधि दी।\n2. उन्होंने 5 स्थानों (जयपुर, दिल्ली, मथुरा, उज्जैन व बनारस) पर जंतर-मंतर वेधशालाएँ बनवाईं।\n3. उन्होंने 18 नवंबर 1727 को जयपुर नगर की स्थापना की जिसके वास्तुकार विद्याधर भट्टाचार्य थे।\n4. वे अंतिम हिंदू शासक थे जिन्होंने 1740 ई. में अश्वमेध यज्ञ (पुरोहित: पुंडरीक रत्नाकर) करवाया।\n\nकौन-से कथन सत्य हैं?",
+        options: [
+          "केवल 1, 2 और 3",
+          "केवल 2, 3 और 4",
+          "केवल 1, 3 और 4",
+          "1, 2, 3 और 4 सभी"
+        ],
+        ans: 3,
+        exp: {
+          A: "कथन 4 भी पूर्णतः सत्य है — सवाई जयसिंह ने 1740 ई. में जयपुर में अश्वमेध यज्ञ करवाया जिसके प्रधान पुरोहित पुंडरीक रत्नाकर थे।",
+          B: "कथन 1 भी सत्य है — औरंगजेब ने जयसिंह द्वितीय को 'सवाई' की उपाधि दी (जबकि शाहजहाँ ने जयसिंह प्रथम को 'मिर्जा राजा' की उपाधि दी थी)।",
+          C: "कथन 2 भी सत्य है — 5 वेधशालाओं में सबसे प्राचीन दिल्ली (1724) व सबसे बड़ी जयपुर (1734, यूनेस्को विश्व धरोहर 2010) है। उन्होंने 'जीज-ए-मोहम्मदशाही' नक्षत्र सारणी व 'जयसिंह कारिका' ग्रंथ रचे।",
+          D: "सही उत्तर — चारों कथन सत्य हैं। सवाई जयसिंह ने 7 मुगल बादशाहों का काल देखा तथा मराठों के विरुद्ध 17 जुलाई 1734 को 'हुरड़ा सम्मेलन' (भीलवाड़ा, अध्यक्षता: महाराणा जगतसिंह द्वितीय) आयोजित करवाया।"
+        },
+        tip: "उपाधि का अंतर: मिर्जा राजा जयसिंह (प्रथम) = शाहजहाँ ने उपाधि दी, पुरंदर की संधि (11 जून 1665); सवाई जयसिंह (द्वितीय) = औरंगजेब ने उपाधि दी, जयपुर स्थापना (1727)।"
+      },
+      {
+        id: 19,
+        topic: "प्रमुख राजवंश",
+        type: "कालानुक्रम",
+        q: "राजस्थान के निम्नलिखित ऐतिहासिक युद्धों का सही कालानुक्रम चुनिए:\n1. तुंगा का युद्ध\n2. मतीरे की राड़\n3. गिंगोली का युद्ध\n4. गिरी-सुमेल का युद्ध",
+        options: [
+          "4 → 2 → 1 → 3",
+          "4 → 1 → 2 → 3",
+          "2 → 4 → 1 → 3",
+          "4 → 2 → 3 → 1"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही क्रम (4 → 2 → 1 → 3): गिरी-सुमेल (1544) → मतीरे की राड़ (1644) → तुंगा का युद्ध (1787) → गिंगोली का युद्ध (1807)।",
+          B: "मतीरे की राड़ (1644 ई.) तुंगा से 143 वर्ष पहले हुई थी — यह बीकानेर के कर्णसिंह (सील्वा गाँव) व नागौर के अमरसिंह राठौड़ (जाखणियाँ गाँव) के बीच मतीरे की बेल को लेकर हुआ युद्ध था।",
+          C: "गिरी-सुमेल युद्ध (जनवरी 1544) मालदेव व शेरशाह सूरी के मध्य हुआ था।",
+          D: "तुंगा का युद्ध (28 जुलाई 1787, दौसा) जयपुर के सवाई प्रतापसिंह (जोधपुर के विजयसिंह के साथ) व मराठा सेनापति महादजी सिंधिया के बीच हुआ (सिंधिया पीछे हटे)। गिंगोली का युद्ध (13 मार्च 1807, परबतसर) मेवाड़ की राजकुमारी कृष्णा कुमारी के विवाह विवाद पर जयपुर के जगतसिंह द्वितीय व जोधपुर के मानसिंह के बीच हुआ।"
+        },
+        tip: "जयपुर के मराठा युद्ध: तुंगा (1787, प्रतापसिंह जीते) → पाटन (1790, सिंधिया जीते) → मालपुरा (1800)।"
+      },
+      {
+        id: 20,
+        topic: "प्रमुख राजवंश",
+        type: "गहन तथ्यात्मक",
+        q: "गुर्जर-प्रतिहार वंश के किस शासक ने 'आदिवराह' एवं 'प्रभास' की उपाधियाँ धारण कीं तथा जिनके शासनकाल में अरब यात्री सुलेमान भारत आया था?",
+        options: [
+          "नागभट्ट प्रथम",
+          "वत्सराज",
+          "मिहिर भोज प्रथम",
+          "महेंद्रपाल प्रथम"
+        ],
+        ans: 2,
+        exp: {
+          A: "नागभट्ट प्रथम (730–760 ई.) भीनमाल/जालौर शाखा के वास्तविक संस्थापक थे; ग्वालियर प्रशस्ति में इन्हें अरब आक्रमणकारियों का नाशक (म्लेच्छों का नाशक) व 'नारायण' कहा गया है।",
+          B: "वत्सराज (775–800 ई.) ने कन्नौज हेतु 'त्रिपक्षीय संघर्ष' (पाल-प्रतिहार-राष्ट्रकूट) की शुरुआत की। इन्हीं के काल में उद्योतन सूरि ने 'कुवलयमाला' (जालौर, 778 ई.) व जिनसेन ने 'हरिवंश पुराण' लिखा।",
+          C: "सही उत्तर — मिहिर भोज प्रथम (836–885 ई.) प्रतिहार वंश का सर्वाधिक प्रतापी शासक था (पितृहंता: रामभद्र की हत्या की)। दौलतपुर अभिलेख में इन्हें 'प्रभास' व ग्वालियर प्रशस्ति में 'आदिवराह' कहा गया। अरब यात्री सुलेमान ने इन्हें 'अरबों का शत्रु' व 'इस्लाम की दीवार' कहा।",
+          D: "महेंद्रपाल प्रथम (885–910 ई.) के दरबारी विद्वान राजशेखर थे, जिन्होंने कर्पूरमंजरी, काव्यमीमांसा, बालरामायण व विद्धशालभंजिका की रचना की।"
+        },
+        tip: "प्रतिहार काल के ग्रंथ जो बार-बार पूछे जाते हैं: वत्सराज = कुवलयमाला (उद्योतन सूरि); महेंद्रपाल/महिपाल = राजशेखर (काव्यमीमांसा, कर्पूरमंजरी)।"
+      },
+      {
+        id: 21,
+        topic: "प्रमुख राजवंश",
+        type: "कथन आधारित",
+        q: "भरतपुर के जाट राजवंश के संदर्भ में निम्नलिखित में से कौन-सा कथन असत्य है?",
+        options: [
+          "बदनसिंह को जयपुर के सवाई जयसिंह ने 'ब्रजराज' की उपाधि व डीग की जागीर प्रदान की थी।",
+          "महाराजा सूरजमल को 'जाटों का अफलातून (प्लेटो)' कहा जाता है; उन्होंने 1733 ई. में अजेय लोहागढ़ दुर्ग का निर्माण करवाया।",
+          "महाराजा जवाहरसिंह ने 1765 ई. में दिल्ली के लाल किले से अष्टधातु के किवाड़ लाकर लोहागढ़ में लगवाए।",
+          "1805 ई. में अंग्रेज जनरल लॉर्ड लेक ने महाराजा सूरजमल से लोहागढ़ दुर्ग जीत लिया था।"
+        ],
+        ans: 3,
+        exp: {
+          A: "सत्य कथन — बदनसिंह (1722–56) ने डीग के प्रसिद्ध जलमहलों का निर्माण प्रारंभ करवाया तथा कुम्हेर व वैर के दुर्ग बनवाए।",
+          B: "सत्य कथन — महाराजा सूरजमल (1756–63) ने पानीपत के तृतीय युद्ध (1761) के बाद पराजित मराठा शरणार्थियों को शरण दी। उनके दरबारी कवि सूदन ने 'सुजान चरित्र' लिखा।",
+          C: "सत्य कथन — जवाहरसिंह ने अपने पिता सूरजमल की मृत्यु का बदला लेने हेतु दिल्ली पर आक्रमण किया और विजय के स्मरण में लोहागढ़ में 'जवाहर बुर्ज' बनवाया (यहीं भरतपुर शासकों का राज्याभिषेक होता था)।",
+          D: "असत्य कथन (सही उत्तर) — 1805 ई. में भरतपुर के शासक महाराजा रणजीतसिंह थे (न कि सूरजमल) और लॉर्ड लेक 5 बार प्रयास करने के बाद भी लोहागढ़ दुर्ग को नहीं जीत सका; इसी कारण इसे 'अजेय दुर्ग' व विजय स्मृति में 'फतेह बुर्ज' बनवाया गया।"
+        },
+        tip: "लोहागढ़ के दो प्रमुख बुर्ज: 'जवाहर बुर्ज' (1765, दिल्ली विजय — जवाहरसिंह) और 'फतेह बुर्ज' (1805, अंग्रेजों पर विजय — रणजीतसिंह)।"
+      },
+      {
+        id: 22,
+        topic: "प्रमुख राजवंश",
+        type: "असंगत युग्म",
+        q: "1817–1823 ई. के मध्य ईस्ट इंडिया कंपनी के साथ 'आश्रित पार्थक्य की संधि' करने वाली रियासतों व उनके शासकों का कौन-सा युग्म असंगत है?",
+        options: [
+          "करौली (9 नवंबर 1817 — प्रथम संधि) — हरबक्षपाल सिंह",
+          "कोटा (26 दिसंबर 1817 — विस्तृत शर्तों वाली प्रथम) — महाराव उम्मेदसिंह (झाला जालिमसिंह)",
+          "मेवाड़ (13 जनवरी 1818) — महाराणा भीमसिंह",
+          "सिरोही (11 सितंबर 1823 — अंतिम रियासत) — महाराजा मानसिंह"
+        ],
+        ans: 3,
+        exp: {
+          A: "सही युग्म — लॉर्ड हेस्टिंग्स की नीति के तहत चार्ल्स मेटकॉफ से संधि करने वाली प्रथम रियासत करौली (हरबक्षपाल सिंह, 9 नवंबर 1817) थी।",
+          B: "सही युग्म — कोटा (26 दिसंबर 1817) विस्तृत एवं प्रभावी शर्तों वाली प्रथम संधि थी, जिसमें फौजदार झाला जालिमसिंह को वंशानुगत प्रशासनिक अधिकार मिले।",
+          C: "सही युग्म — मेवाड़ के महाराणा भीमसिंह ने 13 जनवरी 1818 को (अजीतसिंह चूंडावत के माध्यम से) संधि की।",
+          D: "असंगत युग्म (सही उत्तर) — अंतिम रियासत सिरोही के शासक 'शिवसिंह' थे (न कि मानसिंह; मानसिंह जोधपुर के शासक थे जिन्होंने 6 जनवरी 1818 को संधि की थी)।"
+        },
+        tip: "याद रखें: 1803 की सहायक संधि में प्रथम रियासत = भरतपुर (29 सितंबर 1803) व विस्तृत संधि = अलवर; जबकि 1817–18 की आश्रित पार्थक्य संधि में प्रथम = करौली व अंतिम = सिरोही (शिवसिंह, 1823)।"
+      },
+
+      // ==================== UNIT 3: प्रशासनिक व राजस्व व्यवस्था एवं स्थापत्य/ग्रंथ (Q23–Q27) ====================
+      {
+        id: 23,
+        topic: "प्रशासन व साहित्य",
+        type: "सुमेलित कीजिए",
+        q: "मध्यकालीन राजस्थान की भू-राजस्व एवं प्रशासनिक शब्दावली को उनके सही अर्थ से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (शब्दावली)", "सूची-II (अर्थ)"],
+          rows: [
+            ["(a) लाटा व कूंटा", "1. नए सामंत के उत्तराधिकार पर राज्य को देय नजराना शुल्क"],
+            ["(b) तलवार बंधाई", "2. भू-राजस्व (लगान) निर्धारण की प्रणालियाँ"],
+            ["(c) रेख एवं चाकरी", "3. आयात-निर्यात व व्यापारिक वस्तुओं पर लगने वाला चुंगी कर"],
+            ["(d) सायर", "4. सामंतों द्वारा राज्य को देय वार्षिक कर व सैन्य सेवा"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-1, (c)-4, (d)-3",
+          "(a)-1, (b)-2, (c)-4, (d)-3",
+          "(a)-2, (b)-4, (c)-1, (d)-3",
+          "(a)-3, (b)-1, (c)-4, (d)-2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — लाटा (खलिहान में कटी फसल के ढेर से राज्य का हिस्सा लेना) व कूंटा (खड़ी फसल का अनुमान लगाकर लगान तय करना) भू-राजस्व प्रणालियाँ थीं।",
+          B: "तलवार बंधाई (मेवाड़ में 'कैद खालसा', मारवाड़ में 'हुक्मनामा', जयपुर में 'नजराना') उत्तराधिकार शुल्क था। बिजौलिया में 1906 में पृथ्वीसिंह ने यही कर लगाया था।",
+          C: "रेख (जागीर की अनुमानित वार्षिक आय पर देय कर — मारवाड़ में ₹1000 पर ₹80) व चाकरी (निश्चित सैनिक राज्य सेवा में रखना) सामंती दायित्व थे।",
+          D: "सायर व्यापारिक माल पर वसूला जाने वाला चुंगी/राहदारी कर था। इसके अलावा 'खालसा' (सीधे राजा के अधीन भूमि) व 'भोम' (बिना लगान की वंशानुगत भूमि) भी प्रमुख शब्द हैं।"
+        },
+        tip: "भू-राजस्व की 4 प्रणालियाँ याद रखें: लाटा (बटाई), कूंटा (अनुमान), मुकाता (ठेका), घूघरी (निश्चित अनाज मात्रा)।"
+      },
+      {
+        id: 24,
+        topic: "प्रशासन व साहित्य",
+        type: "कथन आधारित",
+        q: "राजस्थान की मध्यकालीन सामंती व्यवस्था के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. मेवाड़ में महाराणा अमरसिंह द्वितीय के समय सामंतों को तीन श्रेणियों — 'सोलह', 'बत्तीस' और 'गोल' में वर्गीकृत किया गया।\n2. आमेर के शासक पृथ्वीराज कछवाहा ने अपने 12 पुत्रों के लिए 'बारह कोटड़ी' सामंती व्यवस्था प्रारंभ की।\n3. मारवाड़ में सामंतों की चार श्रेणियाँ — राजवी, सरदार, मुत्सद्दी और गनायत थीं।\n\nकौन-से कथन सत्य हैं?",
+        options: [
+          "केवल 1 और 2",
+          "केवल 2 और 3",
+          "केवल 1 और 3",
+          "1, 2 और 3 सभी"
+        ],
+        ans: 3,
+        exp: {
+          A: "तीनों कथन सत्य हैं। मेवाड़ में प्रथम श्रेणी के 16 सामंत 'उमराव' कहलाते थे (जिनमें सलूम्बर का चूंडावत सामंत प्रमुख था, जिसे राजतिलक व 'हरावल' सेना का नेतृत्व मिलता था)।",
+          B: "कथन 2 सत्य है — पृथ्वीराज कछवाहा (जो खानवा युद्ध में सांगा की ओर से लड़े) ने आमेर राज्य को 12 भागों ('बारह कोटड़ी') में बाँटा।",
+          C: "कथन 3 सत्य है — मारवाड़ में 'राजवी' राजा की तीन पीढ़ी के निकट संबंधी होते थे जिन्हें रेख व चाकरी से छूट मिलती थी।",
+          D: "सही उत्तर — तीनों कथन पूर्णतः सत्य हैं। कोटा में सामंतों को 'देशथी' व 'हजूरथी' तथा बीकानेर में 'ताजीमी' आदि श्रेणियों में बाँटा गया था।"
+        },
+        tip: "RSSB का पसंदीदा प्रश्न: सलूम्बर ठिकाने के रावत को मेवाड़ के महाराणा का राजतिलक करने व पट्टे-परवाने पर 'भाला' चिह्न (सही) करने का विशेषाधिकार था।"
+      },
+      {
+        id: 25,
+        topic: "प्रशासन व साहित्य",
+        type: "गहन तथ्यात्मक",
+        q: "राजस्थान के किस दुर्ग के संदर्भ में अबुल फजल ने कहा था — \"यह दुर्ग इतनी बुलंदी पर बना हुआ है कि नीचे से ऊपर की ओर देखने पर सिर से पगड़ी गिर जाती है\"?",
+        options: [
+          "चित्तौड़गढ़ दुर्ग",
+          "कुंभलगढ़ दुर्ग (कटारगढ़)",
+          "रणथंभौर दुर्ग",
+          "सोनारगढ़ दुर्ग (जैसलमेर)"
+        ],
+        ans: 1,
+        exp: {
+          A: "चित्तौड़गढ़ दुर्ग (चित्रकूट, गंभीरी-बेड़च संगम) के लिए कहावत है — 'गढ़ तो चित्तौड़गढ़, बाकी सब गढ़ैया'। इसमें 3 साके (1303, 1534-35, 1567-68) हुए।",
+          B: "सही उत्तर — कुंभलगढ़ (राजसमंद, शिल्पी मंडन) के भीतर स्थित लघु दुर्ग 'कटारगढ़' (जिसे 'मेवाड़ की आँख' कहते हैं) के बारे में अबुल फजल ने यह कथन कहा था। इसकी 36 किमी लंबी प्राचीर को 'भारत की महान दीवार' कहते हैं।",
+          C: "रणथंभौर दुर्ग के बारे में अबुल फजल ने कहा था — 'अन्य सब दुर्ग नंगे हैं जबकि यह दुर्ग बख्तरबंद है'।",
+          D: "सोनारगढ़ (जैसलमेर, ढाई साके — 1550 में लूणकरण के समय केसरिया हुआ पर जौहर नहीं) के लिए कहावत है — 'घोड़ा कीजे काठ का, पिंड कीजे पाषाण, अख्तर कीजे लोह का, तब पहुँचे जैसान'।"
+        },
+        tip: "अबुल फजल के दोनों कथन अलग रखें: बख्तरबंद = रणथंभौर; पगड़ी गिर जाती है = कुंभलगढ़ (कटारगढ़)। और किपलिंग ने मेहरानगढ़ को 'परियों व फरिश्तों द्वारा निर्मित' कहा।"
+      },
+      {
+        id: 26,
+        topic: "प्रशासन व साहित्य",
+        type: "सुमेलित कीजिए",
+        q: "राजस्थान के प्रमुख ऐतिहासिक ग्रंथों को उनके रचनाकारों से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (ऐतिहासिक ग्रंथ)", "सूची-II (रचनाकार)"],
+          rows: [
+            ["(a) हम्मीर महाकाव्य", "1. शिवदास गाडण"],
+            ["(b) वंश भास्कर", "2. नयनचंद्र सूरि"],
+            ["(c) अचलदास खीची री वचनिका", "3. पृथ्वीराज राठौड़ ('पीथल')"],
+            ["(d) वेलि क्रिसन रुक्मणी री", "4. सूर्यमल्ल मीसण"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-4, (c)-1, (d)-3",
+          "(a)-1, (b)-4, (c)-2, (d)-3",
+          "(a)-2, (b)-3, (c)-1, (d)-4",
+          "(a)-4, (b)-2, (c)-1, (d)-3"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — हम्मीर महाकाव्य (नयनचंद्र सूरि — रणथंभौर चौहान इतिहास); वंश भास्कर (सूर्यमल्ल मीसण — बूंदी का इतिहास, उनके दत्तक पुत्र मुरारीदान ने पूरा किया)।",
+          B: "अचलदास खीची री वचनिका (शिवदास गाडण) में गागरोन के 1423 ई. के प्रथम साके (मांडू के होशंगशाह के विरुद्ध) का सजीव वर्णन है।",
+          C: "वेलि क्रिसन रुक्मणी री की रचना बीकानेर के पृथ्वीराज राठौड़ ने गागरोन दुर्ग में डिंगल भाषा में की; दुरसा आढ़ा ने इसे 'पाँचवाँ वेद व उन्नीसवाँ पुराण' तथा टेसीटोरी ने पृथ्वीराज को 'डिंगल का हेरोस' कहा।",
+          D: "सूर्यमल्ल मीसण को 'राजस्थान का राज्य कवि' व 'वीर रसावतार' कहा जाता है; उनकी अन्य प्रसिद्ध कृति 'वीर सतसई' (1857 की क्रांति से प्रेरित) है।"
+        },
+        tip: "'हम्मीर' नाम के 4 ग्रंथ एक साथ रट लें: हम्मीर महाकाव्य (नयनचंद्र सूरि), हम्मीर रासो (जोधराज / शारंगधर), हम्मीर हठ (चंद्रशेखर), हम्मीर मदमर्दन (जयसिंह सूरि)।"
+      },
+      {
+        id: 27,
+        topic: "प्रशासन व साहित्य",
+        type: "असंगत युग्म",
+        q: "मध्यकालीन राजपूत रियासतों के प्रशासनिक विभागों व पदों के संदर्भ में कौन-सा युग्म असंगत है?",
+        options: [
+          "दीवान / प्रधान — राज्य का सर्वोच्च प्रशासनिक व वित्त अधिकारी",
+          "बख्शी — सैन्य विभाग, सैनिकों की भर्ती व वेतन का प्रमुख",
+          "कोतवाल — नगर में शांति, सुरक्षा व कानून-व्यवस्था का प्रभारी",
+          "दरोगा-ए-फराशखाना — राजकोष एवं स्वर्ण आभूषणों का संरक्षक"
+        ],
+        ans: 3,
+        exp: {
+          A: "सही युग्म — दीवान/प्रधान (जयपुर में मुसाहिब, मेवाड़ में प्रधान) राजा के बाद प्रशासन व राजस्व का सर्वोच्च अधिकारी होता था।",
+          B: "सही युग्म — बख्शी सेना के वेतन, रसद व हिसाब-किताब का प्रमुख अधिकारी था (युद्धकाल में सेना का संचालन भी करता था)।",
+          C: "सही युग्म — कोतवाल नगर की पुलिस व्यवस्था, रात्रि गश्त व बाजार नियंत्रण देखता था।",
+          D: "असंगत युग्म (सही उत्तर) — 'फराशखाना' का दरोगा शाही तंबुओं, डेरों, कालीनों व यात्रा के समय शिविर व्यवस्था का प्रबंधक होता था। राजकोष व आभूषणों का संरक्षक 'खजांची' या 'जवाहरखाना/तोषाखाना' का दरोगा होता था।"
+        },
+        tip: "जयपुर के 36 कारखानों में से RSSB के प्रिय: सूरतखाना (चित्रकला), पोथीखाना (पुस्तकालय), सिलहखाना (शस्त्रागार), फराशखाना (तंबू-डेरे)।"
+      },
+
+      // ==================== UNIT 4: 1857 की क्रांति में राजस्थान (Q28–Q32) ====================
+      {
+        id: 28,
+        topic: "1857 की क्रांति",
+        type: "कालानुक्रम",
+        q: "1857 की क्रांति के दौरान राजस्थान के प्रमुख विद्रोहों को सही कालानुक्रम में व्यवस्थित कीजिए:\n1. नीमच छावनी विद्रोह\n2. एरिनपुरा छावनी विद्रोह\n3. नसीराबाद छावनी विद्रोह\n4. कोटा जनविद्रोह",
+        options: [
+          "3 → 1 → 2 → 4",
+          "1 → 3 → 2 → 4",
+          "3 → 2 → 1 → 4",
+          "3 → 1 → 4 → 2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही क्रम (3 → 1 → 2 → 4): नसीराबाद (28 मई 1857) → नीमच (3 जून 1857) → एरिनपुरा (21 अगस्त 1857) → कोटा (15 अक्टूबर 1857)।",
+          B: "राजस्थान में क्रांति का श्रीगणेश 28 मई 1857 को नसीराबाद (अजमेर) से 15वीं बंगाल नेटिव इन्फैंट्री (बाद में 30वीं BNI) ने किया, जहाँ मेजर स्पॉटिसवुड व न्यूबरी मारे गए।",
+          C: "नीमच में 3 जून 1857 को मोहम्मद अली बेग व हीरासिंह के नेतृत्व में विद्रोह हुआ (कर्नल एबॉट को शपथ लेने से मना किया); यहाँ से भागे 40 अंग्रेजों को डूंगला गाँव (रूघाराम किसान) से बचाकर महाराणा स्वरूपसिंह ने पिछोला झील के जगमंदिर में शरण दी।",
+          D: "एरिनपुरा (पाली) में 21 अगस्त 1857 को जोधपुर लीजन के सैनिकों ने शिवनाथ सिंह के नेतृत्व में 'चलो दिल्ली, मारो फिरंगी' का नारा दिया। कोटा में 15 अक्टूबर 1857 को जनविद्रोह हुआ।"
+        },
+        tip: "1857 में राजस्थान की 6 सैनिक छावनियाँ (ट्रिक: ए नानी ब्याह देखें) — एरिनपुरा, नसीराबाद, नीमच, ब्यावर, देवली, खेरवाड़ा। इनमें ब्यावर व खेरवाड़ा ने विद्रोह में भाग नहीं लिया!"
+      },
+      {
+        id: 29,
+        topic: "1857 की क्रांति",
+        type: "सुमेलित कीजिए",
+        q: "1857 की क्रांति के समय राजस्थान की प्रमुख रियासतों व वहाँ नियुक्त अंग्रेज पॉलिटिकल एजेंट (PA) को सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (रियासत)", "सूची-II (पॉलिटिकल एजेंट — 1857)"],
+          rows: [
+            ["(a) मेवाड़ (उदयपुर)", "1. मेजर बर्टन"],
+            ["(b) मारवाड़ (जोधपुर)", "2. कर्नल ईडन"],
+            ["(c) जयपुर", "3. मैक मॉसन"],
+            ["(d) कोटा", "4. मेजर सी.एल. शॉवर्स"]
+          ]
+        },
+        options: [
+          "(a)-4, (b)-3, (c)-2, (d)-1",
+          "(a)-3, (b)-4, (c)-2, (d)-1",
+          "(a)-4, (b)-2, (c)-3, (d)-1",
+          "(a)-1, (b)-3, (c)-2, (d)-4"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — मेवाड़: मेजर शॉवर्स (शासक स्वरूपसिंह); मारवाड़: मैक मॉसन (शासक तख्तसिंह); जयपुर: कर्नल ईडन (शासक रामसिंह द्वितीय); कोटा: मेजर बर्टन (शासक रामसिंह द्वितीय)।",
+          B: "मारवाड़ के PA मैक मॉसन का सिर 18 सितंबर 1857 को चेलावास युद्ध में काटकर आउवा के किले के दरवाजे पर लटका दिया गया था।",
+          C: "जयपुर के शासक सवाई रामसिंह द्वितीय ने अंग्रेजों की तन-मन-धन से सहायता की, जिसके बदले अंग्रेजों ने उन्हें 'सितार-ए-हिंद' की उपाधि व कोटपूतली परगना दिया।",
+          D: "कोटा के PA मेजर बर्टन का सिर काटकर पूरे कोटा शहर में घुमाया गया। अन्य PA: भरतपुर = मॉरीसन, सिरोही = जे.डी. हॉल; पूरे राजपूताना के AGG = जॉर्ज पैट्रिक लॉरेंस।"
+        },
+        tip: "1857 के समय राजपूताना का मुख्यालय: ग्रीष्मकालीन माउंट आबू (1845 से) और शीतकालीन अजमेर (स्थापना 1832, प्रथम AGG मिस्टर लॉकेट)।"
+      },
+      {
+        id: 30,
+        topic: "1857 की क्रांति",
+        type: "कथन आधारित",
+        q: "आउवा के विद्रोह एवं ठाकुर कुशालसिंह चांपावत के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. 8 सितंबर 1857 को बिथौड़ा के युद्ध में कुशालसिंह ने जोधपुर के किलेदार ओनाड़सिंह व कैप्टन हीथकोट की संयुक्त सेना को हराया।\n2. 18 सितंबर 1857 को चेलावास के युद्ध को लोकगीतों में 'काले-गोरे का युद्ध' कहा गया है।\n3. 20 जनवरी 1858 को कर्नल होम्स ने आउवा पर अधिकार कर सुगाली माता (10 सिर व 54 हाथ) की मूर्ति अजमेर भिजवा दी।\n4. 1860 में नीमच में आत्मसमर्पण के बाद मेजर टेलर आयोग की जाँच में कुशालसिंह को निर्दोष बरी किया गया।\n\nकौन-से कथन सत्य हैं?",
+        options: [
+          "केवल 1, 2 और 3",
+          "केवल 1, 2 और 4",
+          "केवल 2, 3 और 4",
+          "1, 2, 3 और 4 सभी"
+        ],
+        ans: 3,
+        exp: {
+          A: "कथन 4 भी सत्य है — 8 अगस्त 1860 को कुशालसिंह ने नीमच में आत्मसमर्पण किया और 10 नवंबर 1860 को मेजर टेलर आयोग ने उन्हें विद्रोह के आरोप से बरी कर दिया (मृत्यु 1864 उदयपुर में)।",
+          B: "कथन 3 भी सत्य है — सुगाली माता आउवा के चांपावतों की कुलदेवी व '1857 की क्रांति की देवी' कहलाती हैं (वर्तमान में पाली के बांगड़ संग्रहालय में सुरक्षित)।",
+          C: "कथन 1 भी सत्य है — बिथौड़ा (पाली) में तख्तसिंह के सेनापति ओनाड़सिंह मारे गए तथा हीथकोट भाग गया। आउवा का किला छोड़ने पर कुशालसिंह ने लांबिया के पृथ्वीसिंह को किला सौंपा व कोठारिया के रावत जोधसिंह के पास शरण ली।",
+          D: "सही उत्तर — चारों कथन पूर्णतः सत्य हैं। चेलावास युद्ध में AGG पैट्रिक लॉरेंस स्वयं पराजित हुआ व मैक मॉसन मारा गया।"
+        },
+        tip: "तारीखों का 10 दिन का अंतर याद रखें: बिथौड़ा = 8 सितंबर 1857; चेलावास (काले-गोरे का युद्ध) = 18 सितंबर 1857; कर्नल होम्स आक्रमण = 20 जनवरी 1858।"
+      },
+      {
+        id: 31,
+        topic: "1857 की क्रांति",
+        type: "गहन तथ्यात्मक",
+        q: "1857 के कोटा जनविद्रोह को दबाने एवं महाराव रामसिंह द्वितीय को क्रांतिकारियों की कैद से मुक्त कराने में किस रियासत के शासक ने अंग्रेज जनरल एच.जी. रॉबर्ट्स की निर्णायक सहायता की?",
+        options: [
+          "बूंदी के महाराव रामसिंह",
+          "करौली के महाराजा मदनपाल",
+          "बीकानेर के महाराजा सरदारसिंह",
+          "धौलपुर के भगवंतसिंह"
+        ],
+        ans: 1,
+        exp: {
+          A: "बूंदी के महाराव रामसिंह ने कोटा विद्रोह में अंग्रेजों को सक्रिय सहायता नहीं दी थी (अंग्रेज उनसे असंतुष्ट थे)।",
+          B: "सही उत्तर — करौली के शासक मदनपाल ने अपनी सेना भेजकर जनरल रॉबर्ट्स के साथ मार्च 1858 में कोटा को मुक्त कराया। अंग्रेजों ने प्रसन्न होकर मदनपाल को GCSI की उपाधि दी व तोपों की सलामी 13 से बढ़ाकर 17 कर दी, जबकि कोटा महाराव रामसिंह द्वितीय की सलामी 15 से घटाकर 11 (या 13) कर दी गई।",
+          C: "बीकानेर के महाराजा सरदारसिंह राजस्थान के एकमात्र शासक थे जो स्वयं सेना लेकर अपनी रियासत से बाहर (हिसार, सिरसा, बाड़लू — पंजाब/हरियाणा) अंग्रेजों की मदद हेतु गए; अंग्रेजों ने उन्हें टिब्बी परगने के 41 गाँव दिए।",
+          D: "धौलपुर में बाहर से आए क्रांतिकारियों (ग्वालियर-इंदौर) ने राव रामचंद्र व हीरालाल के नेतृत्व में विद्रोह किया जिसे पटियाला की सिख सेना ने दबाया।"
+        },
+        tip: "कोटा विद्रोह (15 अक्टूबर 1857): सबसे सुनियोजित जनविद्रोह (6 माह तक जन-प्रशासन); नायक लाला जयदयाल (मथुरा) व मेहराब खां (करौली) को फाँसी हुई; जाँच हेतु लॉर्ड रॉबर्ट्स आयोग बना।"
+      },
+      {
+        id: 32,
+        topic: "1857 की क्रांति",
+        type: "असंगत युग्म",
+        q: "1857 की क्रांति के प्रमुख स्वतंत्रता सेनानियों एवं घटनाओं के संदर्भ में कौन-सा युग्म असंगत है?",
+        options: [
+          "अमरचंद बांठिया — बीकानेर निवासी, ग्वालियर में फाँसी, 'राजस्थान का मंगल पांडे' व प्रथम शहीद",
+          "डूंगजी व जवाहरजी — सीकर के काका-भतीजा, जिन्होंने 1847 में नसीराबाद की अंग्रेज छावनी लूटी",
+          "तात्या टोपे — राजस्थान में प्रथम प्रवेश मांडलगढ़ (भीलवाड़ा), जैसलमेर को छोड़कर सभी रियासतों में गए",
+          "सलावत खां व मीर आलम खां — धौलपुर रियासत में विद्रोह के प्रमुख नेतृत्वकर्ता"
+        ],
+        ans: 3,
+        exp: {
+          A: "सही युग्म — अमरचंद बांठिया ने ग्वालियर में अपनी संपूर्ण संपत्ति तात्या टोपे व रानी लक्ष्मीबाई को सौंप दी थी; इन्हें 22 जून 1858 को ग्वालियर में फाँसी दी गई। इन्हें '1857 का भामाशाह' भी कहते हैं।",
+          B: "सही युग्म — बठोठ-पाटोदा (सीकर) के डूंगजी-जवाहरजी को लोकदेवता के रूप में पूजा जाता है; आगरा किले से डूंगजी को छुड़ाने में लोटिया जाट व करना मीणा ने मदद की।",
+          C: "सही युग्म — तात्या टोपे 8 अगस्त 1857 को मांडलगढ़ आए, कुआड़ा (भीलवाड़ा) व रुकोड़ा युद्ध लड़े, बाँसवाड़ा पर अधिकार किया (11 दिसंबर 1858); अंततः नरवर के जागीरदार मानसिंह के विश्वासघात से पकड़े गए।",
+          D: "असंगत युग्म (सही उत्तर) — मीर आलम खां (नवाब वजीरुद्दौला के मामा) का संबंध टोंक रियासत के विद्रोह से था (टोंक एकमात्र रियासत जहाँ महिलाओं ने भी विद्रोह में भाग लिया — मुहम्मद मुजीब के नाटक 'आजमाइश' में उल्लेख)। धौलपुर में नेतृत्व देवा गुर्जर, राव रामचंद्र व हीरालाल ने किया।"
+        },
+        tip: "सलूम्बर के रावत केसरीसिंह व कोठारिया के रावत जोधसिंह ने तात्या टोपे व ठाकुर कुशालसिंह दोनों को शरण व रसद सहायता दी थी!"
+      },
+
+      // ==================== UNIT 5: किसान एवं जनजातीय आंदोलन (Q33–Q38) ====================
+      {
+        id: 33,
+        topic: "किसान व जनजाति आंदोलन",
+        type: "कथन आधारित",
+        q: "बिजौलिया किसान आंदोलन (1897–1941 ई.) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. 1903 ई. में राव कृष्णसिंह ने किसानों पर लड़की के विवाह पर ₹5 का 'चँवरी कर' लगाया।\n2. 1906 ई. में राव पृथ्वीसिंह ने 'तलवार बंधाई' (उत्तराधिकार) कर लगाया।\n3. विजयसिंह पथिक ने 1917 ई. में हरियाली अमावस्या के दिन बैरीसाल गाँव में 'उपरमाल पंच बोर्ड' (सरपंच: मन्ना पटेल) की स्थापना की।\n4. इस आंदोलन को राष्ट्रीय स्तर पर चर्चित करने में कानपुर से प्रकाशित गणेशशंकर विद्यार्थी के समाचार पत्र 'प्रताप' की प्रमुख भूमिका थी।\n\nकौन-से कथन सत्य हैं?",
+        options: [
+          "केवल 1, 2 और 3",
+          "केवल 2, 3 और 4",
+          "केवल 1, 3 और 4",
+          "1, 2, 3 और 4 सभी"
+        ],
+        ans: 3,
+        exp: {
+          A: "कथन 4 भी सत्य है — पथिक जी ने गणेशशंकर विद्यार्थी को चाँदी की राखी भेजकर 'प्रताप' पत्र में बिजौलिया की खबरें छपवाईं।",
+          B: "कथन 1 भी सत्य है — 1897 में गिरधारीपुरा गाँव में गंगाराम धाकड़ के मृत्युभोज पर एकत्र किसानों ने नानजी व ठाकरी पटेल को महाराणा फतेहसिंह के पास भेजा।",
+          C: "कथन 2 भी सत्य है — 84 प्रकार की लाग-बाग व इन नए करों के कारण ही आंदोलन 44 वर्षों तक (3 चरण: साधु सीताराम दास → विजयसिंह पथिक → माणिक्यलाल वर्मा) चला।",
+          D: "सही उत्तर — चारों कथन पूर्णतः सत्य हैं। 1919 में मेवाड़ सरकार ने 'बिंदुलाल भट्टाचार्य आयोग' (अन्य सदस्य: अफजल अली, अमरसिंह राणावत) गठित किया तथा 1922 में AGG रॉबर्ट हॉलैंड के साथ समझौते में 35 लागें माफ हुईं। 1941 में टी. विजयराघवाचार्य व मोहनसिंह मेहता की मध्यस्थता से आंदोलन समाप्त हुआ।"
+        },
+        tip: "विजयसिंह पथिक का मूल नाम 'भूपसिंह गुर्जर' (गुठावली, बुलंदशहर, उ.प्र.) था; उन्हें 'भारत में किसान आंदोलनों का जनक' कहा जाता है।"
+      },
+      {
+        id: 34,
+        topic: "किसान व जनजाति आंदोलन",
+        type: "सुमेलित कीजिए",
+        q: "राजस्थान के प्रमुख किसान आंदोलनों को उनसे संबंधित हत्याकांड व तिथियों से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (किसान आंदोलन)", "सूची-II (प्रमुख घटना / तिथि)"],
+          rows: [
+            ["(a) बेंगू किसान आंदोलन", "1. डाबी हत्याकांड (2 अप्रैल 1923 — नानकजी भील)"],
+            ["(b) बूंदी (बरड़) किसान आंदोलन", "2. गोविंदपुरा कांड (13 जुलाई 1923 — रूपाजी, कृपाजी धाकड़)"],
+            ["(c) अलवर किसान आंदोलन", "3. कटराथल महिला सम्मेलन (25 अप्रैल 1934 — किशोरी देवी)"],
+            ["(d) सीकर / शेखावाटी आंदोलन", "4. नीमूचणा हत्याकांड (14 मई 1925 — कमांडर छाजू सिंह)"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-1, (c)-4, (d)-3",
+          "(a)-1, (b)-2, (c)-4, (d)-3",
+          "(a)-2, (b)-4, (c)-1, (d)-3",
+          "(a)-3, (b)-1, (c)-4, (d)-2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — बेंगू आंदोलन (1921 मेनाल से प्रारंभ, रामनारायण चौधरी): ट्रेंच आयोग की गोलीबारी में गोविंदपुरा (13 जुलाई 1923) में रूपाजी व कृपाजी धाकड़ शहीद; रावत अनूपसिंह से हुए समझौते को ट्रेंच ने 'बोल्शेविक फैसला' कहा।",
+          B: "बूंदी (बरड़) आंदोलन (पं. नयनूराम शर्मा): डाबी कांड (2 अप्रैल 1923) में एसपी इकराम हुसैन की गोली से झंडा गीत गाते हुए नानकजी भील व देवीलाल गुर्जर शहीद हुए (माणिक्यलाल वर्मा ने 'अर्जी' गीत लिखा)।",
+          C: "अलवर का नीमूचणा कांड (14 मई 1925, महाराजा जयसिंह का काल): कमांडर छाजू सिंह को 'राजस्थान का जनरल डायर' कहा गया; गांधीजी ने 'यंग इंडिया' में इसे 'डायरिज्म डबल डिस्टिल्ड' (जलियाँवाला बाग से भी वीभत्स) कहा।",
+          D: "सीकर/शेखावाटी: सोतिया का बास दुर्व्यवहार के विरुद्ध 25 अप्रैल 1934 को कटराथल में किशोरी देवी की अध्यक्षता व उत्तमा देवी के ओजस्वी भाषण में 10,000 जाट महिलाएँ एकत्र हुईं। 1935 का कूदन कांड ब्रिटिश संसद (हाउस ऑफ कॉमन्स) में गूँजा।"
+        },
+        tip: "नीमूचणा (14 मई 1925) को 'जलियाँवाला बाग से भी वीभत्स' = गांधीजी (यंग इंडिया); और सर्वप्रथम 'जलियाँवाला बाग' की संज्ञा = 'रियासत' समाचार पत्र ने दी!"
+      },
+      {
+        id: 35,
+        topic: "किसान व जनजाति आंदोलन",
+        type: "गहन तथ्यात्मक",
+        q: "13 मार्च 1947 ई. को हुआ प्रसिद्ध 'डाबड़ा हत्याकांड' (जिसमें चुन्नीलाल शर्मा, रामूराम आदि शहीद हुए व मथुरादास माथुर घायल हुए) किस रियासत के किसान आंदोलन से संबंधित था?",
+        options: [
+          "बीकानेर रियासत",
+          "मारवाड़ (जोधपुर) रियासत",
+          "धौलपुर रियासत",
+          "भरतपुर रियासत"
+        ],
+        ans: 1,
+        exp: {
+          A: "बीकानेर रियासत से संबंधित प्रमुख किसान आंदोलन: दूधवाखारा आंदोलन (चूरू — हनुमानसिंह, मघाराम वैद्य, रघुवरदयाल गोयल) तथा कांगड़ कांड (1946) थे।",
+          B: "सही उत्तर — डाबड़ा गाँव (डीडवाना परगना, नागौर) मारवाड़ रियासत में था। यहाँ मारवाड़ लोक परिषद व किसान सभा के संयुक्त सम्मेलन पर जागीरदारों के हमले में मोतीलाल चौधरी के घर पर नरसंहार हुआ। इससे पूर्व मारवाड़ में चंडावल कांड (28 मार्च 1942) व निमाज कांड हुए।",
+          C: "धौलपुर रियासत से संबंधित 'तसीमो कांड' (11 अप्रैल 1947) था, जिसमें तिरंगे की रक्षा करते हुए ठाकुर छत्तरसिंह व पंचमसिंह शहीद हुए।",
+          D: "भरतपुर रियासत में 1931 ई. में भोजी लंबरदार के नेतृत्व में नए भूमि बंदोबस्त के विरुद्ध किसान आंदोलन हुआ था।"
+        },
+        tip: "मारवाड़ के दो बड़े कांड: चंडावल (28 मार्च 1942) और डाबड़ा (13 मार्च 1947 — स्वतंत्रता से ठीक 5 माह पूर्व)।"
+      },
+      {
+        id: 36,
+        topic: "किसान व जनजाति आंदोलन",
+        type: "कथन आधारित",
+        q: "गोविंद गिरी एवं भगत (लसाड़िया/संप सभा) आंदोलन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. गोविंद गिरी का जन्म 1858 ई. में डूंगरपुर के बांसिया गाँव में एक बंजारा परिवार में हुआ था।\n2. उन्होंने 1883 ई. में सिरोही में 'संप सभा' की स्थापना कर भीलों में सामाजिक-धार्मिक सुधार किया।\n3. 17 नवंबर 1913 (मार्गशीर्ष पूर्णिमा) को मानगढ़ पहाड़ी (बांसवाड़ा) पर मेवाड़ भील कोर की गोलीबारी में लगभग 1500 भील शहीद हुए।\n\nकौन-से कथन सत्य हैं?",
+        options: [
+          "केवल 1 और 2",
+          "केवल 2 और 3",
+          "केवल 1 और 3",
+          "1, 2 और 3 सभी"
+        ],
+        ans: 3,
+        exp: {
+          A: "तीनों कथन सत्य हैं। गोविंद गिरी स्वामी दयानंद सरस्वती (1881 उदयपुर भेंट) से प्रभावित थे और उनके गुरु कोटा बूंदी अखाड़े के साधु राजगिरी थे।",
+          B: "संप सभा का प्रथम अधिवेशन 1903 ई. में मानगढ़ पहाड़ी पर हुआ और यहीं प्रतिवर्ष आश्विन शुक्ल पूर्णिमा को सम्मेलन तय हुआ। 1911 में इन्होंने बेड़सा गाँव में धूणी व निशान स्थापित कर 'भगत पंथ' चलाया।",
+          C: "मानगढ़ हत्याकांड (17 नवंबर 1913) को 'राजस्थान का जलियाँवाला बाग' कहा जाता है। इसमें गोविंद गिरी व उनके सहयोगी पूँजा धीरजी को गिरफ्तार किया गया।",
+          D: "सही उत्तर — तीनों कथन पूर्णतः सत्य हैं। गोविंद गिरी को पहले फाँसी, फिर आजीवन कारावास व अंततः 1923 में रिहा किया गया; उनका अंतिम समय कंबोई (गुजरात) में बीता।"
+        },
+        tip: "याद रखें: संप सभा की स्थापना = 1883 (सिरोही); मानगढ़ हत्याकांड = 17 नवंबर 1913 (मार्गशीर्ष पूर्णिमा, बांसवाड़ा)।"
+      },
+      {
+        id: 37,
+        topic: "किसान व जनजाति आंदोलन",
+        type: "गहन तथ्यात्मक",
+        q: "मोतीलाल तेजावत ने 1921 ई. में 'एकी आंदोलन' (भोमट भील आंदोलन) की शुरुआत किस स्थान से की तथा मेवाड़ महाराणा के समक्ष प्रस्तुत 21 सूत्रीय मांगपत्र को क्या नाम दिया?",
+        options: [
+          "बेड़सा गाँव — भगत पुकार",
+          "मातृकुंडिया (चित्तौड़गढ़) — मेवाड़ पुकार",
+          "झाड़ोल (उदयपुर) — एकी घोषणापत्र",
+          "खेरवाड़ा (उदयपुर) — भोमट पुकार"
+        ],
+        ans: 1,
+        exp: {
+          A: "बेड़सा गाँव (डूंगरपुर) गोविंद गिरी की कर्मस्थली थी, जहाँ उन्होंने भगत पंथ की धूणी स्थापित की थी।",
+          B: "सही उत्तर — 'आदिवासियों के मसीहा' व 'बावजी' के नाम से प्रसिद्ध मोतीलाल तेजावत (जन्म: कोल्यारी गाँव, उदयपुर, ओसवाल परिवार) ने वैशाख पूर्णिमा 1921 को 'राजस्थान के हरिद्वार' मातृकुंडिया (राशमी, चित्तौड़गढ़) से एकी आंदोलन शुरू किया और महाराणा फतेहसिंह के समक्ष 21 सूत्रीय मांगपत्र 'मेवाड़ पुकार' रखा (जिसमें से 18 मांगें मान ली गई थीं)।",
+          C: "झाड़ोल ठिकाने में तेजावत पहले कामदार थे और यहीं उन्हें 1921 में गिरफ्तार करने का प्रयास हुआ था।",
+          D: "मोतीलाल तेजावत के नेतृत्व में 7 मार्च 1922 को विजयनगर (पाल चितरिया/नीमड़ा गाँव, गुजरात सीमा) में मेजर सट्टन की गोलीबारी में ~1200 भील शहीद हुए (नीमड़ा हत्याकांड — दूसरा जलियाँवाला बाग)। 1929 में गांधीजी के कहने पर इन्होंने ईडर (खेड़ब्रह्मा) में आत्मसमर्पण किया।"
+        },
+        tip: "दोनों भील नेताओं का फर्क: गोविंद गिरी = संप सभा (1883), भगत पंथ, मानगढ़ (1913); मोतीलाल तेजावत = एकी आंदोलन (1921, मातृकुंडिया), मेवाड़ पुकार (21 सूत्रीय), नीमड़ा कांड (1922)।"
+      },
+      {
+        id: 38,
+        topic: "किसान व जनजाति आंदोलन",
+        type: "गहन तथ्यात्मक",
+        q: "जयपुर राज्य के 'जरायम पेशा कानून (1930)' के विरुद्ध मीणा जनजाति आंदोलन के दौरान अप्रैल 1944 में 'नीमकाथाना सम्मेलन' किसकी अध्यक्षता में आयोजित हुआ था?",
+        options: [
+          "जैन मुनि मगनसागर",
+          "बंशीधर शर्मा",
+          "लक्ष्मीनारायण झरवाल",
+          "ठक्कर बापा"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही उत्तर — जैन मुनि मगनसागर की अध्यक्षता में अप्रैल 1944 में नीमकाथाना (सीकर) में विशाल मीणा सम्मेलन हुआ, जहाँ 'जयपुर राज्य मीणा सुधार समिति' (अध्यक्ष: पं. बंशीधर शर्मा) गठित हुई। मुनि मगनसागर ने 'मीन पुराण' ग्रंथ लिखा था।",
+          B: "पं. बंशीधर शर्मा नीमकाथाना सम्मेलन में गठित 'जयपुर राज्य मीणा सुधार समिति' के अध्यक्ष बनाए गए थे।",
+          C: "लक्ष्मीनारायण झरवाल व राजेंद्र कुमार 'अजेय' इस समिति के प्रमुख मंत्री/नेता थे; 28 अक्टूबर 1946 को बागावास सम्मेलन में 26,000 मीणाओं ने चौकीदारी प्रथा से इस्तीफा देकर 'मुक्ति दिवस' मनाया।",
+          D: "ठक्कर बापा (अमृतलाल विट्ठलदास ठक्कर — आदिवासियों के मसीहा) ने जयपुर प्रधानमंत्री मिर्जा इस्माइल को पत्र लिखकर जरायम पेशा कानून समाप्त करने की माँग की थी। अंततः 1952 ई. में यह काला कानून पूरी तरह रद्द हुआ।"
+        },
+        tip: "मीणा आंदोलन की 4 तिथियाँ: 1924 (क्रिमिनल ट्राइब्स एक्ट) → 1930 (जयपुर जरायम पेशा कानून) → 1933 (मीणा क्षेत्रीय महासभा) → अप्रैल 1944 (नीमकाथाना सम्मेलन, मगनसागर) → 1952 (कानून समाप्त)।"
+      },
+
+      // ==================== UNIT 6: प्रजामंडल आंदोलन एवं क्रांतिकारी (Q39–Q44) ====================
+      {
+        id: 39,
+        topic: "प्रजामंडल व क्रांतिकारी",
+        type: "कालानुक्रम",
+        q: "निम्नलिखित प्रजामंडलों को उनकी स्थापना के सही कालानुक्रम में व्यवस्थित कीजिए:\n1. मेवाड़ प्रजामंडल\n2. जयपुर प्रजामंडल\n3. कोटा प्रजामंडल\n4. मारवाड़ प्रजामंडल",
+        options: [
+          "2 → 4 → 1 → 3",
+          "4 → 2 → 1 → 3",
+          "2 → 1 → 4 → 3",
+          "2 → 4 → 3 → 1"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही क्रम (2 → 4 → 1 → 3): जयपुर (1931) → मारवाड़ (1934) → मेवाड़ (1938) → कोटा (1939)।",
+          B: "जयपुर प्रजामंडल राजस्थान का प्रथम प्रजामंडल था (1931 में कर्पूरचंद पाटनी द्वारा स्थापित; 1936-38 में जमनालाल बजाज व हीरालाल शास्त्री द्वारा पुनर्गठित)।",
+          C: "मारवाड़ प्रजामंडल की स्थापना 1934 में जयनारायण व्यास की प्रेरणा से हुई (अध्यक्ष: भंवरलाल सर्राफ); बाद में 16 मई 1938 को रणछोड़दास गट्टानी की अध्यक्षता में 'मारवाड़ लोक परिषद' बनी।",
+          D: "मेवाड़ प्रजामंडल की स्थापना 24 अप्रैल 1938 को माणिक्यलाल वर्मा के प्रयासों से बलवंतसिंह मेहता के घर (साहित्य कुटीर) पर हुई (अध्यक्ष: बलवंतसिंह मेहता, उपाध्यक्ष: भूरेलाल बया, महामंत्री: माणिक्यलाल वर्मा)। कोटा प्रजामंडल 1939 में पं. नयनूराम शर्मा व अभिन्न हरि ने बनाया।"
+        },
+        tip: "सबसे पहला प्रजामंडल = जयपुर (1931, व बूंदी भी 1931 कांतिलाल); सबसे अंतिम प्रजामंडल = झालावाड़ (1946, मांगीलाल भव्य)।"
+      },
+      {
+        id: 40,
+        topic: "प्रजामंडल व क्रांतिकारी",
+        type: "सुमेलित कीजिए",
+        q: "राजस्थान की सीमा से बाहर स्थापित किए गए प्रमुख प्रजामंडलों को उनके स्थापना स्थल से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (प्रजामंडल)", "सूची-II (स्थापना स्थल व वर्ष)"],
+          rows: [
+            ["(a) बीकानेर प्रजामंडल", "1. रेवाड़ी (हरियाणा), 1938"],
+            ["(b) भरतपुर प्रजामंडल", "2. कलकत्ता (प. बंगाल), 1936"],
+            ["(c) सिरोही प्रजामंडल", "3. जोधपुर (रियासत से बाहर), 1945"],
+            ["(d) जैसलमेर प्रजामंडल", "4. बंबई (महाराष्ट्र), 1934 / 1939"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-1, (c)-4, (d)-3",
+          "(a)-1, (b)-2, (c)-4, (d)-3",
+          "(a)-2, (b)-4, (c)-1, (d)-3",
+          "(a)-3, (b)-1, (c)-4, (d)-2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — बीकानेर प्रजामंडल की स्थापना 4 अक्टूबर 1936 को कलकत्ता में मघाराम वैद्य व लक्ष्मणदास स्वामी द्वारा की गई।",
+          B: "भरतपुर प्रजामंडल की स्थापना मार्च 1938 में रेवाड़ी (जुगलकिशोर चतुर्वेदी के घर) में किशनलाल जोशी के प्रयास से हुई (अध्यक्ष: गोपीलाल यादव, उपाध्यक्ष: ठाकुर देशराज व रेवतीशरण)।",
+          C: "सिरोही प्रजामंडल की स्थापना बंबई में 1934 (वृद्धिशंकर त्रिवेदी) तथा पुनः 23 जनवरी 1939 को 'राजस्थान के गांधी' गोकुलभाई भट्ट द्वारा की गई।",
+          D: "जैसलमेर प्रजामंडल की स्थापना 15 दिसंबर 1945 को जोधपुर में मीठालाल व्यास द्वारा की गई (जैसलमेर में सागरमल गोपा को 4 अप्रैल 1946 को जेल में जिंदा जला दिया गया; गोपाल स्वरूप पाठक आयोग बना)।"
+        },
+        tip: "ये चारों बाहर स्थापित प्रजामंडल RSSB का सुपरहिट सवाल हैं: बीकानेर (कलकत्ता), भरतपुर (रेवाड़ी), सिरोही (बंबई), जैसलमेर (जोधपुर)!"
+      },
+      {
+        id: 41,
+        topic: "प्रजामंडल व क्रांतिकारी",
+        type: "कथन आधारित",
+        q: "सितंबर 1942 के 'जेंटलमैंस एग्रीमेंट' के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह समझौता जयपुर प्रजामंडल के अध्यक्ष हीरालाल शास्त्री व जयपुर के प्रधानमंत्री सर मिर्जा इस्माइल के मध्य हुआ।\n2. इस समझौते के कारण जयपुर प्रजामंडल ने 1942 के भारत छोड़ो आंदोलन में भाग नहीं लिया।\n3. इससे असंतुष्ट होकर बाबा हरिश्चंद्र, रामकरण जोशी व दौलतमल भंडारी ने 'आजाद मोर्चा' का गठन किया।\n\nकौन-से कथन सत्य हैं?",
+        options: [
+          "केवल 1 और 2",
+          "केवल 2 और 3",
+          "केवल 1 और 3",
+          "1, 2 और 3 सभी"
+        ],
+        ans: 3,
+        exp: {
+          A: "तीनों कथन सत्य हैं। समझौते की शर्तें थीं कि जयपुर राज्य अंग्रेजों को युद्ध सहायता नहीं देगा, उत्तरदायी शासन की प्रक्रिया प्रारंभ करेगा और प्रजामंडल राज्य में शांतिपूर्ण प्रचार कर सकेगा।",
+          B: "1942 के भारत छोड़ो आंदोलन में जयपुर व अलवर प्रजामंडलों ने आधिकारिक रूप से भाग नहीं लिया था।",
+          C: "बाबा हरिश्चंद्र द्वारा गठित 'आजाद मोर्चा' ने जयपुर में भारत छोड़ो आंदोलन का संचालन किया; 1945 में पं. जवाहरलाल नेहरू के प्रयासों से आजाद मोर्चा का पुनः जयपुर प्रजामंडल में विलय हो गया।",
+          D: "सही उत्तर — तीनों कथन पूर्णतः सत्य हैं। 17 सितंबर 1942 की तिथि व दोनों पक्षों के नाम (हीरालाल शास्त्री + मिर्जा इस्माइल) अत्यंत महत्वपूर्ण हैं।"
+        },
+        tip: "हीरालाल शास्त्री की आत्मकथा 'प्रत्यक्ष जीवन शास्त्र' व प्रसिद्ध गीत 'प्रलय प्रतीक्षा नमो नमः' भी RSSB में खूब पूछे जाते हैं!"
+      },
+      {
+        id: 42,
+        topic: "प्रजामंडल व क्रांतिकारी",
+        type: "गहन तथ्यात्मक",
+        q: "बरेली जेल में अंग्रेज अधिकारी चार्ल्स क्लीवलैंड की यातनाओं के बीच यह प्रसिद्ध कथन किस क्रांतिकारी ने कहा था — \"मेरी माँ रोती है तो रोने दो, जिससे सैकड़ों माँएँ न रोएँ\"?",
+        options: [
+          "केसरीसिंह बारहठ",
+          "प्रतापसिंह बारहठ",
+          "जोरावरसिंह बारहठ",
+          "अर्जुनलाल सेठी"
+        ],
+        ans: 1,
+        exp: {
+          A: "केसरीसिंह बारहठ (शाहपुरा) ने 1903 में मेवाड़ महाराणा फतेहसिंह को दिल्ली दरबार जाने से रोकने हेतु डिंगल भाषा में 13 सोरठे 'चेतावनी रा चूँगट्या' लिखे व 1910 में 'वीर भारत सभा' स्थापित की।",
+          B: "सही उत्तर — केसरीसिंह के पुत्र प्रतापसिंह बारहठ (अर्जुनलाल सेठी के वर्धमान विद्यालय के छात्र) को बनारस षड्यंत्र केस में गिरफ्तार कर बरेली जेल में यातनाएँ दी गईं, जहाँ 24 मई 1918 को मात्र 22 वर्ष की आयु में वे शहीद हुए।",
+          C: "जोरावरसिंह बारहठ (केसरीसिंह के भाई) ने 23 दिसंबर 1912 को दिल्ली के चाँदनी चौक में लॉर्ड हार्डिंग पर बम फेंका था; वे आजीवन अंग्रेजों के हाथ नहीं आए और 'अमरदास बैरागी' के छद्म नाम से रहे। उन्हें 'राजस्थान का चंद्रशेखर आजाद' कहते हैं।",
+          D: "अर्जुनलाल सेठी (जयपुर में क्रांति के जनक) ने 1907 में 'जैन वर्धमान विद्यालय' स्थापित किया (क्रांतिकारी प्रशिक्षण केंद्र) व कहा था — 'यदि अर्जुनलाल नौकरी करेगा तो अंग्रेजों को भारत से बाहर कौन निकालेगा?'"
+        },
+        tip: "पूरा बारहठ परिवार (केसरीसिंह, जोरावरसिंह, प्रतापसिंह) भारत का एकमात्र परिवार है जिसने स्वतंत्रता हेतु सर्वस्व न्यौछावर कर दिया!"
+      },
+      {
+        id: 43,
+        topic: "प्रजामंडल व क्रांतिकारी",
+        type: "सुमेलित कीजिए",
+        q: "राजस्थान में जनजागृति लाने वाले प्रमुख समाचार पत्रों को उनके संपादकों से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (समाचार पत्र)", "सूची-II (संपादक / प्रकाशक)"],
+          rows: [
+            ["(a) आगीबाण (ब्यावर, 1932)", "1. हरिभाऊ उपाध्याय"],
+            ["(b) त्यागभूमि (अजमेर, 1927)", "2. जयनारायण व्यास"],
+            ["(c) नवीन राजस्थान (अजमेर, 1922)", "3. रामनारायण चौधरी / विजयसिंह पथिक"],
+            ["(d) राजस्थान केसरी (वर्धा, 1920)", "4. विजयसिंह पथिक (आर्थिक सहयोग: जमनालाल बजाज)"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-1, (c)-3, (d)-4",
+          "(a)-1, (b)-2, (c)-3, (d)-4",
+          "(a)-2, (b)-3, (c)-1, (d)-4",
+          "(a)-4, (b)-1, (c)-3, (d)-2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — 'आगीबाण' (1932, ब्यावर) राजस्थानी भाषा का प्रथम राजनीतिक समाचार पत्र था, जिसके संपादक जयनारायण व्यास थे (उनके अन्य पत्र: अखंड भारत — बंबई, पीप — अंग्रेजी, तरुण राजस्थान)।",
+          B: "'त्यागभूमि' (1927, अजमेर) के संपादक हरिभाऊ उपाध्याय ('दासाब' — अजमेर-मेरवाड़ा के एकमात्र मुख्यमंत्री व हटूंडी में गांधी आश्रम के संस्थापक) थे।",
+          C: "'नवीन राजस्थान' (1922, अजमेर) प्रतिबंधित होने पर 1923 में 'तरुण राजस्थान' नाम से प्रकाशित हुआ। राजस्थान सेवा संघ की स्थापना 1919 में वर्धा (महाराष्ट्र) में हुई व 1920 में अजमेर स्थानांतरित की गई।",
+          D: "'राजस्थान केसरी' (1920, वर्धा) के संपादक विजयसिंह पथिक, सह-संपादक रामनारायण चौधरी व आर्थिक सहयोगी जमनालाल बजाज ('गांधीजी के पाँचवें पुत्र') थे।"
+        },
+        tip: "राजस्थान का प्रथम हिंदी दैनिक = 'नवज्योति' (1936, रामनारायण चौधरी); प्रथम समाचार पत्र = 'मजहरुल सरूर' (1849, भरतपुर); 'सज्जन कीर्ति सुधाकर' (1879, उदयपुर)।"
+      },
+      {
+        id: 44,
+        topic: "प्रजामंडल व क्रांतिकारी",
+        type: "असंगत युग्म",
+        q: "राजस्थान के स्वतंत्रता संग्राम में प्रमुख वीरांगनाओं एवं उनके योगदान से संबंधित असंगत युग्म छाँटिए:",
+        options: [
+          "अंजना देवी चौधरी — राजस्थान के स्वतंत्रता आंदोलन में गिरफ्तार होने वाली प्रथम महिला (रामनारायण चौधरी की पत्नी)",
+          "कालीबाई — रास्तापाल कांड (डूंगरपुर, 19 जून 1947) में गुरु सेंगाभाई की रक्षा करते हुए शहीद",
+          "नारायणी देवी वर्मा — मेवाड़ प्रजामंडल में सक्रिय, 6 माह के पुत्र (दीनबंधु) के साथ जेल गईं व 'महिला आश्रम' (भीलवाड़ा) स्थापित किया",
+          "रमा देवी पांडे — 1934 के कटराथल महिला सम्मेलन की मुख्य अध्यक्ष"
+        ],
+        ans: 3,
+        exp: {
+          A: "सही युग्म — अंजना देवी चौधरी (जन्म: श्रीमाधोपुर, सीकर) ने मेवाड़ व बूंदी के किसान आंदोलनों में महिलाओं का नेतृत्व किया और रियासतों से निर्वासन व गिरफ्तारी झेली।",
+          B: "सही युग्म — डूंगरपुर प्रजामंडल (भोगीलाल पंड्या — 'वागड़ के गांधी') के दौरान रास्तापाल पाठशाला बंद न करने पर नानाभाई खांट शहीद हुए व 13 वर्षीय भील बालिका कालीबाई ने हँसिये से रस्सी काटकर गुरु सेंगाभाई को बचाया (साक्षरता की देवी, गेपसागर तट पर मूर्ति)।",
+          C: "सही युग्म — नारायणी देवी वर्मा (माणिक्यलाल वर्मा की पत्नी) ने 1944 में भीलवाड़ा में महिला आश्रम की स्थापना की तथा बाद में राज्यसभा सांसद रहीं।",
+          D: "असंगत युग्म (सही उत्तर) — कटराथल महिला सम्मेलन (25 अप्रैल 1934) की अध्यक्षता 'किशोरी देवी' (हरलाल सिंह की पत्नी) ने की थी। रमा देवी (लादूराम जोशी की पत्नी) बिजौलिया किसान आंदोलन व सत्याग्रह से जुड़ी थीं और 1931 में बिजौलिया में गिरफ्तार हुई थीं।"
+        },
+        tip: "महिला योगदान की अन्य स्टार हस्तियाँ: रतन शास्त्री (वनस्थली विद्यापीठ, पद्मश्री + पद्मभूषण + जमनालाल बजाज पुरस्कार) और जानकी देवी बजाज (पद्मविभूषण प्राप्त करने वाली राजस्थान की प्रथम महिला, 1956)।"
+      },
+
+      // ==================== UNIT 7: राजस्थान का एकीकरण (Q45–Q50) ====================
+      {
+        id: 45,
+        topic: "राजस्थान का एकीकरण",
+        type: "सुमेलित कीजिए",
+        q: "राजस्थान के एकीकरण के प्रारंभिक चार चरणों को उनकी सही तिथियों से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (एकीकरण का चरण)", "सूची-II (तिथि)"],
+          rows: [
+            ["(a) प्रथम चरण — मत्स्य संघ", "1. 30 मार्च 1949"],
+            ["(b) द्वितीय चरण — पूर्व राजस्थान संघ", "2. 18 मार्च 1948"],
+            ["(c) तृतीय चरण — संयुक्त राजस्थान", "3. 18 अप्रैल 1948"],
+            ["(d) चतुर्थ चरण — वृहत् राजस्थान", "4. 25 मार्च 1948"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-4, (c)-3, (d)-1",
+          "(a)-4, (b)-2, (c)-3, (d)-1",
+          "(a)-2, (b)-3, (c)-4, (d)-1",
+          "(a)-1, (b)-4, (c)-3, (d)-2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — सातों चरणों की तिथियाँ (ट्रिक: 18-25-18-30-15-26-1): (1) 18 मार्च 1948, (2) 25 मार्च 1948, (3) 18 अप्रैल 1948, (4) 30 मार्च 1949, (5) 15 मई 1949, (6) 26 जनवरी 1950, (7) 1 नवंबर 1956।",
+          B: "द्वितीय चरण (25 मार्च 1948) में 9 रियासतें (बाँसवाड़ा, बूंदी, डूंगरपुर, झालावाड़, किशनगढ़, कोटा, प्रतापगढ़, शाहपुरा, टोंक) + कुशलगढ़ ठिकाना शामिल थे; राजधानी कोटा, राजप्रमुख भीमसिंह व प्रधानमंत्री गोकुललाल असावा थे।",
+          C: "तृतीय चरण (18 अप्रैल 1948) में पूर्व राजस्थान में उदयपुर (मेवाड़) मिला; उद्घाटन पं. जवाहरलाल नेहरू ने किया, राजप्रमुख भूपालसिंह व प्रधानमंत्री माणिक्यलाल वर्मा बने।",
+          D: "चतुर्थ चरण (30 मार्च 1949) को 'वृहत् राजस्थान' बना — इसी कारण प्रतिवर्ष 30 मार्च को 'राजस्थान दिवस' मनाया जाता है।"
+        },
+        tip: "उद्घाटनकर्ता का क्रम (ट्रिक: गाडगिल-गाडगिल-चाचा-पटेल): चरण 1 व 2 = एन.वी. गाडगिल; चरण 3 = जवाहरलाल नेहरू; चरण 4 = सरदार वल्लभभाई पटेल!"
+      },
+      {
+        id: 46,
+        topic: "राजस्थान का एकीकरण",
+        type: "कथन आधारित",
+        q: "प्रथम चरण 'मत्स्य संघ' (18 मार्च 1948) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसमें 4 रियासतें (अलवर, भरतपुर, धौलपुर, करौली) व नीमराणा ठिकाना शामिल थे।\n2. 'मत्स्य संघ' नामकरण के.एम. मुंशी के सुझाव पर किया गया।\n3. इसके राजप्रमुख धौलपुर के उदयभान सिंह तथा प्रधानमंत्री अलवर के शोभाराम कुमावत बनाए गए।\n4. इसका उद्घाटन एन.वी. गाडगिल द्वारा भरतपुर के लोहागढ़ दुर्ग में किया गया (राजधानी अलवर थी)।\n\nकौन-से कथन सत्य हैं?",
+        options: [
+          "केवल 1, 2 और 3",
+          "केवल 2, 3 और 4",
+          "केवल 1, 3 और 4",
+          "1, 2, 3 और 4 सभी"
+        ],
+        ans: 3,
+        exp: {
+          A: "कथन 4 भी पूर्णतः सत्य है — ध्यान दें कि मत्स्य संघ की राजधानी 'अलवर' थी, किंतु उद्घाटन समारोह 'भरतपुर के लोहागढ़ दुर्ग' में हुआ था!",
+          B: "कथन 1 भी सत्य है — ABCD ट्रिक (अलवर, भरतपुर, करौली, धौलपुर) + नीमराणा ठिकाना। कुल क्षेत्रफल लगभग 12,000 वर्ग किमी व वार्षिक आय ₹1.84 करोड़ थी।",
+          C: "कथन 2 भी सत्य है — कन्हैयालाल माणिकलाल मुंशी (के.एम. मुंशी) ने महाभारतकालीन मत्स्य जनपद के आधार पर यह नाम सुझाया था।",
+          D: "सही उत्तर — चारों कथन पूर्णतः सत्य हैं। इसके उप-राजप्रमुख करौली के गणेशपाल तथा उप-प्रधानमंत्री जुगलकिशोर चतुर्वेदी ('राजस्थान का दूसरा नेहरू') थे।"
+        },
+        tip: "RSSB का पसंदीदा अंतर: मत्स्य संघ की राजधानी = अलवर, लेकिन उद्घाटन स्थल = भरतपुर (लोहागढ़ दुर्ग)!"
+      },
+      {
+        id: 47,
+        topic: "राजस्थान का एकीकरण",
+        type: "सुमेलित कीजिए",
+        q: "चतुर्थ चरण (वृहत् राजस्थान, 30 मार्च 1949) के समय गठित 'पी. सत्यनारायण राव समिति' की सिफारिश पर आवंटित प्रमुख विभागों को उनके जिलों से सुमेलित कीजिए:",
+        table: {
+          headers: ["सूची-I (प्रमुख विभाग / संस्थान)", "सूची-II (आवंटित स्थान)"],
+          rows: [
+            ["(a) उच्च न्यायालय (High Court)", "1. बीकानेर"],
+            ["(b) शिक्षा विभाग", "2. जोधपुर"],
+            ["(c) कृषि विभाग", "3. उदयपुर"],
+            ["(d) खनिज एवं कस्टम विभाग", "4. भरतपुर"]
+          ]
+        },
+        options: [
+          "(a)-2, (b)-1, (c)-4, (d)-3",
+          "(a)-1, (b)-2, (c)-4, (d)-3",
+          "(a)-2, (b)-4, (c)-1, (d)-3",
+          "(a)-3, (b)-1, (c)-4, (d)-2"
+        ],
+        ans: 0,
+        exp: {
+          A: "सही सुमेलन — पी. सत्यनारायण राव समिति (अन्य सदस्य: वी. विश्वनाथन व बी.के. गुहा) ने जयपुर को राजधानी बनाया तथा अन्य रियासतों को संतुष्ट करने हेतु विभाग बाँटे: उच्च न्यायालय → जोधपुर, शिक्षा → बीकानेर, कृषि → भरतपुर, खनिज → उदयपुर, वन एवं सहकारिता → कोटा।",
+          B: "बीकानेर को उच्च न्यायालय नहीं बल्कि शिक्षा निदेशालय दिया गया था।",
+          C: "भरतपुर को कृषि विभाग मिला था (ध्यान दें: राजस्थान का सबसे उपजाऊ पूर्वी मैदान)।",
+          D: "उदयपुर (अरावली खनिज पट्टी) को खनिज विभाग आवंटित हुआ। इस चरण में जयपुर, जोधपुर, बीकानेर व जैसलमेर + लावा ठिकाना मिले; महाराजप्रमुख भूपालसिंह, राजप्रमुख सवाई मानसिंह द्वितीय व प्रधानमंत्री हीरालाल शास्त्री बने।"
+        },
+        tip: "पाँचों विभाग एक लाइन में रट लें: न्याय (जोधपुर), शिक्षा (बीकानेर), कृषि (भरतपुर), खनिज (उदयपुर), वन-सहकारिता (कोटा)।"
+      },
+      {
+        id: 48,
+        topic: "राजस्थान का एकीकरण",
+        type: "गहन तथ्यात्मक",
+        q: "15 मई 1949 को पंचम चरण (संयुक्त वृहत् राजस्थान) में मत्स्य संघ का वृहत् राजस्थान में विलय किस समिति की सिफारिश पर किया गया?",
+        options: [
+          "पी. सत्यनारायण राव समिति",
+          "डॉ. शंकरराव देव समिति",
+          "फजल अली आयोग",
+          "सरदार पटेल रियासती समिति"
+        ],
+        ans: 1,
+        exp: {
+          A: "पी. सत्यनारायण राव समिति का गठन चतुर्थ चरण (वृहत् राजस्थान) में राजधानी विवाद सुलझाने व विभाग आवंटन हेतु किया गया था।",
+          B: "सही उत्तर — डॉ. शंकरराव देव समिति (अन्य दो सदस्य: प्रभुदयाल एवं आर.के. सिधावा) का गठन भरतपुर व धौलपुर की जनता की राय जानने हेतु किया गया था (क्योंकि वे भाषाई आधार पर उत्तर प्रदेश में मिलना चाहते थे)। इसकी सिफारिश पर 15 मई 1949 को मत्स्य संघ का विलय राजस्थान में हुआ।",
+          C: "फजल अली आयोग (राज्य पुनर्गठन आयोग, दिसंबर 1953) की सिफारिश पर सप्तम चरण (1 नवंबर 1956) संपन्न हुआ।",
+          D: "रियासती विभाग की स्थापना 5 जुलाई 1947 को हुई (अध्यक्ष: सरदार वल्लभभाई पटेल, सचिव: वी.पी. मेनन)।"
+        },
+        tip: "तीनों समितियों का क्रम कभी न भूलें: चरण 4 = सत्यनारायण राव; चरण 5 = शंकरराव देव; चरण 7 = फजल अली आयोग!"
+      },
+      {
+        id: 49,
+        topic: "राजस्थान का एकीकरण",
+        type: "कथन आधारित",
+        q: "राजस्थान एकीकरण के षष्ठम (26 जनवरी 1950) एवं सप्तम चरण (1 नवंबर 1956) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. 26 जनवरी 1950 को सिरोही (आबू व देलवाड़ा को छोड़कर) का राजस्थान में विलय हुआ तथा राज्य को विधिवत 'राजस्थान' नाम मिला।\n2. 1 नवंबर 1956 को फजल अली आयोग (अन्य सदस्य: हृदयनाथ कुंजरू व के.एम. पणिक्कर) की सिफारिश पर अजमेर-मेरवाड़ा, आबू-देलवाड़ा व सुनेल टप्पा राजस्थान में मिलाए गए।\n3. 1 नवंबर 1956 को झालावाड़ का सिरोंज उपखंड मध्य प्रदेश को दिया गया तथा राजप्रमुख का पद समाप्त कर गुरुमुख निहालसिंह प्रथम राज्यपाल बने।\n\nकौन-से कथन सत्य हैं?",
+        options: [
+          "केवल 1 और 2",
+          "केवल 2 और 3",
+          "केवल 1 और 3",
+          "1, 2 और 3 सभी"
+        ],
+        ans: 3,
+        exp: {
+          A: "कथन 3 भी पूर्णतः सत्य है — 7वें संविधान संशोधन (1956) द्वारा राजप्रमुख पद समाप्त कर राज्यपाल पद सृजित हुआ और 1 नवंबर 1956 को सरदार गुरुमुख निहालसिंह राजस्थान के प्रथम राज्यपाल बने (मुख्यमंत्री मोहनलाल सुखाड़िया थे)।",
+          B: "कथन 1 भी सत्य है — 26 जनवरी 1950 को सिरोही के दो भाग किए गए थे (आबू-देलवाड़ा बंबई प्रांत को दिए गए), जिसके विरोध में गोकुलभाई भट्ट व स्थानीय जनता ने आंदोलन चलाया।",
+          C: "कथन 2 भी सत्य है — मध्य प्रदेश के मंदसौर जिले की भानपुरा तहसील का 'सुनेल टप्पा' गाँव राजस्थान (कोटा/झालावाड़ क्षेत्र) में मिलाया गया और 'सिरोंज' मध्य प्रदेश को दिया गया।",
+          D: "सही उत्तर — तीनों कथन पूर्णतः सत्य हैं। 1 नवंबर 1956 को 'राजस्थान स्थापना दिवस' (वर्तमान स्वरूप पूर्ण) के रूप में जाना जाता है।"
+        },
+        tip: "दोनों दिवस का अंतर: 'राजस्थान दिवस' = 30 मार्च (1949, चौथा चरण); 'राजस्थान स्थापना दिवस' = 1 नवंबर (1956, सातवाँ चरण)।"
+      },
+      {
+        id: 50,
+        topic: "राजस्थान का एकीकरण",
+        type: "असंगत युग्म",
+        q: "राजस्थान के एकीकरण के समय के विशिष्ट ऐतिहासिक तथ्यों के संदर्भ में असंगत युग्म की पहचान कीजिए:",
+        options: [
+          "विलय पत्र (Instrument of Accession) पर सर्वप्रथम हस्ताक्षर — बीकानेर के महाराजा शार्दूलसिंह (7 अगस्त 1947)",
+          "विलय पत्र पर सबसे अंत में हस्ताक्षर — धौलपुर के महाराजा उदयभान सिंह (14 अगस्त 1947)",
+          "\"मैं अपने डेथ वारंट पर हस्ताक्षर कर रहा हूँ\" कथन — बाँसवाड़ा के महारावल चंद्रवीर सिंह",
+          "एकीकरण के समय कुल प्रशासनिक इकाइयाँ — 19 रियासतें, 4 ठिकाने व 1 केंद्रशासित प्रदेश (अजमेर-मेरवाड़ा)"
+        ],
+        ans: 3,
+        exp: {
+          A: "सही युग्म — बीकानेर के महाराजा शार्दूलसिंह ने 7 अगस्त 1947 को सर्वप्रथम भारत संघ के विलय पत्र पर हस्ताक्षर किए (जबकि जोधपुर के हनवंतसिंह पाकिस्तान में मिलने का प्रयास कर रहे थे)।",
+          B: "सही युग्म — धौलपुर के उदयभान सिंह ने सबसे अंत में 14 अगस्त 1947 को हस्ताक्षर किए।",
+          C: "सही युग्म — द्वितीय चरण (25 मार्च 1948) के विलय पत्र पर हस्ताक्षर करते समय बाँसवाड़ा के महारावल चंद्रवीर सिंह ने यह ऐतिहासिक कथन कहा था।",
+          D: "असंगत युग्म (सही उत्तर) — एकीकरण के समय कुल 19 रियासतें, 3 ठिकाने (न कि 4 — ट्रिक 'नकुला': नीमराणा, कुशलगढ़, लावा) व 1 चीफ कमिश्नरी क्षेत्र (अजमेर-मेरवाड़ा) थे। एकीकरण की संपूर्ण प्रक्रिया में कुल 8 वर्ष, 7 माह और 14 दिन का समय लगा।"
+        },
+        tip: "सबसे बड़ी रियासत (क्षेत्रफल) = जोधपुर; सबसे छोटी (क्षेत्रफल व जनसंख्या) = शाहपुरा; सबसे प्राचीन = मेवाड़; सबसे नवीन = झालावाड़ (1838, अंग्रेजों द्वारा निर्मित)!"
+      }
+    ];
+
+    // ==================== STATE ====================
+    const STORAGE_KEY = "cet_grad_2027_rj_hist_t1_v1";
+    const TOTAL_SECONDS = 60 * 60; // 60 min for 50 RSSB Qs
+
+    let state = {
+      currentIdx: 0,
+      answers: {},       // { qId: 0..4 } (4 = Option E)
+      marked: {},        // { qId: true }
+      instantMode: true,
+      submitted: false,
+      secondsLeft: TOTAL_SECONDS,
+      paused: false,
+      paletteTopic: "सभी",
+      reviewFilter: "all"
+    };
+
+    let timerInterval = null;
+
+    // Load saved state safely
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed.currentIdx === "number") {
+          state = { ...state, ...parsed };
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // ==================== DOM REFS ====================
+    const el = {
+      timerBtn: document.getElementById("timerBtn"),
+      timerText: document.getElementById("timerText"),
+      instantToggle: document.getElementById("instantToggle"),
+      paletteBtn: document.getElementById("paletteBtn"),
+      qCounterTop: document.getElementById("qCounterTop"),
+      submitTopBtn: document.getElementById("submitTopBtn"),
+      progressFill: document.getElementById("progressFill"),
+      mainStage: document.getElementById("mainStage"),
+      quizView: document.getElementById("quizView"),
+      resultView: document.getElementById("resultView"),
+      bottomBar: document.getElementById("bottomBar"),
+      qNumTag: document.getElementById("qNumTag"),
+      qTopicTag: document.getElementById("qTopicTag"),
+      qTypeTag: document.getElementById("qTypeTag"),
+      liveScorePill: document.getElementById("liveScorePill"),
+      qText: document.getElementById("qText"),
+      qTableSlot: document.getElementById("qTableSlot"),
+      optionsList: document.getElementById("optionsList"),
+      expCard: document.getElementById("expCard"),
+      prevBtn: document.getElementById("prevBtn"),
+      reviewBtn: document.getElementById("reviewBtn"),
+      clearBtn: document.getElementById("clearBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      drawerBackdrop: document.getElementById("drawerBackdrop"),
+      paletteDrawer: document.getElementById("paletteDrawer"),
+      closeDrawerBtn: document.getElementById("closeDrawerBtn"),
+      drawerStats: document.getElementById("drawerStats"),
+      topicPills: document.getElementById("topicPills"),
+      paletteGrid: document.getElementById("paletteGrid"),
+      submitModal: document.getElementById("submitModal"),
+      submitSummaryText: document.getElementById("submitSummaryText"),
+      cancelSubmitBtn: document.getElementById("cancelSubmitBtn"),
+      confirmSubmitBtn: document.getElementById("confirmSubmitBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    const LETTERS = ["A", "B", "C", "D", "E"];
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2000);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function computeStats() {
+      let correct = 0, wrong = 0, skippedE = 0, blank = 0;
+      QUESTIONS.forEach(q => {
+        const a = state.answers[q.id];
+        if (a === undefined) blank++;
+        else if (a === 4) skippedE++;
+        else if (a === q.ans) correct++;
+        else wrong++;
+      });
+      const rawScore = correct * 2 - wrong * (2 / 3);
+      const blankPenalty = state.submitted ? blank * (2 / 3) : 0;
+      const finalScore = rawScore - blankPenalty;
+      const attemptedAD = correct + wrong;
+      const accuracy = attemptedAD > 0 ? Math.round((correct / attemptedAD) * 100) : 0;
+      return { correct, wrong, skippedE, blank, rawScore, blankPenalty, finalScore, attemptedAD, accuracy };
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.paused || state.submitted) return;
+        if (state.secondsLeft > 0) {
+          state.secondsLeft--;
+          updateTimerUI();
+          if (state.secondsLeft % 5 === 0) saveState();
+        } else {
+          finalizeTest(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      el.timerText.textContent = state.paused ? `रुका ${formatTime(state.secondsLeft)}` : formatTime(state.secondsLeft);
+      el.timerBtn.classList.toggle("warn", state.secondsLeft <= 300 && !state.paused);
+    }
+
+    function spawnBubbleRipple(btn, evt) {
+      const rect = btn.getBoundingClientRect();
+      const ring = document.createElement("span");
+      ring.className = "ripple-ring";
+      const size = Math.max(rect.width, rect.height) * 0.45;
+      ring.style.width = `${size}px`;
+      ring.style.height = `${size}px`;
+      const x = evt ? evt.clientX - rect.left - size / 2 : rect.width / 2 - size / 2;
+      const y = evt ? evt.clientY - rect.top - size / 2 : rect.height / 2 - size / 2;
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      btn.appendChild(ring);
+      setTimeout(() => ring.remove(), 580);
+    }
+
+    function renderQuestion(scrollTop = true) {
+      if (state.submitted) {
+        renderResult();
+        return;
+      }
+
+      el.quizView.style.display = "block";
+      el.resultView.classList.remove("active");
+      el.bottomBar.style.display = "flex";
+
+      const q = QUESTIONS[state.currentIdx];
+      const chosen = state.answers[q.id];
+      const isMarked = !!state.marked[q.id];
+      const stats = computeStats();
+
+      // Top bar & progress
+      el.qCounterTop.textContent = `${state.currentIdx + 1}/${QUESTIONS.length}`;
+      el.progressFill.style.width = `${((state.currentIdx + 1) / QUESTIONS.length) * 100}%`;
+      el.instantToggle.textContent = state.instantMode ? "💡 व्याख्या: ON" : "💡 व्याख्या: OFF";
+      el.instantToggle.classList.toggle("active-on", state.instantMode);
+
+      // Meta tags
+      el.qNumTag.textContent = `प्रश्न ${q.id} / ${QUESTIONS.length}`;
+      el.qTopicTag.textContent = q.topic;
+      el.qTypeTag.textContent = q.type;
+      el.liveScorePill.textContent = state.instantMode
+        ? `स्कोर: ${stats.rawScore.toFixed(2)} | सही ${stats.correct} · गलत ${stats.wrong}`
+        : `हल: ${stats.attemptedAD + stats.skippedE}/50 | +2 / -0.67`;
+
+      // Question text
+      el.qText.textContent = q.q;
+
+      // Optional Match Table
+      if (q.table) {
+        let html = `<table class="q-table"><thead><tr>${q.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>`;
+        q.table.rows.forEach(r => {
+          html += `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`;
+        });
+        html += `</tbody></table>`;
+        el.qTableSlot.innerHTML = html;
+      } else {
+        el.qTableSlot.innerHTML = "";
+      }
+
+      // 5 RSSB Options (A-D + E)
+      const allOpts = [...q.options, "अनुत्तरित प्रश्न (Question Not Attempted — 0 अंक)"];
+      el.optionsList.innerHTML = "";
+      const reveal = state.instantMode && chosen !== undefined;
+
+      allOpts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn" + (idx === 4 ? " opt-e" : "");
+
+        let statusIcon = "";
+        if (reveal) {
+          if (idx === q.ans) {
+            btn.classList.add("correct");
+            statusIcon = "✓";
+          } else if (chosen === idx && idx === 4) {
+            btn.classList.add("skipped-e");
+            statusIcon = "—";
+          } else if (chosen === idx && idx !== q.ans) {
+            btn.classList.add("wrong");
+            statusIcon = "✕";
+          }
+        } else if (chosen === idx) {
+          btn.classList.add(idx === 4 ? "skipped-e" : "selected");
+          statusIcon = "●";
+        }
+
+        btn.innerHTML = `
+          <span class="opt-bubble">${LETTERS[idx]}</span>
+          <span class="opt-label">${optText}</span>
+          ${statusIcon ? `<span class="opt-status-icon">${statusIcon}</span>` : ""}
+        `;
+
+        btn.addEventListener("click", (evt) => selectOption(idx, btn, evt));
+        el.optionsList.appendChild(btn);
+      });
+
+      // Instant All-4-Options Explanation
+      if (reveal) {
+        renderExplanation(q, chosen);
+      } else {
+        el.expCard.style.display = "none";
+      }
+
+      // Bottom buttons
+      el.prevBtn.disabled = state.currentIdx === 0;
+      el.reviewBtn.classList.toggle("marked", isMarked);
+      el.reviewBtn.textContent = isMarked ? "★ रिव्यू में" : "☆ रिव्यू";
+      el.clearBtn.disabled = chosen === undefined;
+      el.nextBtn.textContent = state.currentIdx === QUESTIONS.length - 1 ? "सबमिट करें ✓" : "अगला प्रश्न →";
+
+      if (scrollTop) {
+        el.mainStage.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function renderExplanation(q, chosen) {
+      let verdictClass = "ok";
+      let verdictText = `✓ बिल्कुल सही! (+2.00 अंक) — सही उत्तर: विकल्प (${LETTERS[q.ans]})`;
+      if (chosen === 4) {
+        verdictClass = "skip";
+        verdictText = `— अनुत्तरित प्रश्न (E) चुना गया (0 अंक) — सही उत्तर: विकल्प (${LETTERS[q.ans]})`;
+      } else if (chosen !== q.ans) {
+        verdictClass = "bad";
+        verdictText = `✕ गलत उत्तर (-0.67 अंक) — सही उत्तर: विकल्प (${LETTERS[q.ans]})`;
+      }
+
+      const rowsHtml = ["A", "B", "C", "D"].map((ltr, i) => `
+        <div class="exp-opt-row ${i === q.ans ? "is-ans" : ""}">
+          <span class="exp-badge">${ltr}</span>
+          <div>${q.exp[ltr]}</div>
+        </div>
+      `).join("");
+
+      el.expCard.innerHTML = `
+        <div class="exp-header">
+          <div class="exp-verdict ${verdictClass}">${verdictText}</div>
+        </div>
+        <div class="exp-grid">${rowsHtml}</div>
+        <div class="exp-tip"><strong>⚡ RSSB परीक्षा मंत्र:</strong> ${q.tip}</div>
+      `;
+      el.expCard.style.display = "block";
+    }
+
+    function selectOption(idx, btnEl, evt) {
+      const q = QUESTIONS[state.currentIdx];
+      spawnBubbleRipple(btnEl, evt);
+      state.answers[q.id] = idx;
+      saveState();
+
+      // Re-render smoothly without jumping scroll to top
+      setTimeout(() => {
+        renderQuestion(false);
+        if (state.instantMode) {
+          el.expCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 95);
+    }
+
+    // ==================== PALETTE DRAWER ====================
+    function openDrawer() {
+      renderPalette();
+      el.drawerBackdrop.classList.add("open");
+      el.paletteDrawer.classList.add("open");
+    }
+
+    function closeDrawer() {
+      el.drawerBackdrop.classList.remove("open");
+      el.paletteDrawer.classList.remove("open");
+    }
+
+    function renderPalette() {
+      const stats = computeStats();
+      const revCount = Object.keys(state.marked).filter(k => state.marked[k]).length;
+
+      el.drawerStats.innerHTML = `
+        <div class="stat-mini"><b style="color:#059669">${stats.attemptedAD}</b>उत्तरित</div>
+        <div class="stat-mini"><b style="color:#b45309">${stats.skippedE}</b>विकल्प E</div>
+        <div class="stat-mini"><b style="color:#7c3aed">${revCount}</b>रिव्यू</div>
+        <div class="stat-mini"><b style="color:#64748b">${stats.blank}</b>खाली</div>
+      `;
+
+      const topics = ["सभी", ...new Set(QUESTIONS.map(q => q.topic))];
+      el.topicPills.innerHTML = "";
+      topics.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "t-pill" + (state.paletteTopic === t ? " active" : "");
+        b.textContent = t;
+        b.addEventListener("click", () => {
+          state.paletteTopic = t;
+          renderPalette();
+        });
+        el.topicPills.appendChild(b);
+      });
+
+      el.paletteGrid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        if (state.paletteTopic !== "सभी" && q.topic !== state.paletteTopic) return;
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "p-cell";
+        cell.textContent = q.id;
+        if (idx === state.currentIdx) cell.classList.add("current");
+        if (state.marked[q.id]) cell.classList.add("is-rev");
+
+        const a = state.answers[q.id];
+        if (a !== undefined) {
+          if (a === 4) cell.classList.add("ans-e");
+          else if (state.instantMode || state.submitted) {
+            cell.classList.add(a === q.ans ? "ans-ok" : "ans-bad");
+          } else {
+            cell.classList.add("ans-sel");
+          }
+        }
+
+        cell.addEventListener("click", () => {
+          state.currentIdx = idx;
+          saveState();
+          closeDrawer();
+          if (state.submitted) {
+            state.submitted = false;
+          }
+          renderQuestion(true);
+        });
+        el.paletteGrid.appendChild(cell);
+      });
+    }
+
+    // ==================== SUBMIT & RESULT ====================
+    function openSubmitModal() {
+      const s = computeStats();
+      const blankWarn = s.blank > 5
+        ? `<br><br><strong style="color:#be123c">⚠ RSSB चेतावनी:</strong> आपने ${s.blank} प्रश्न (10% से अधिक) बिना विकल्प E भरे खाली छोड़े हैं। वास्तविक परीक्षा में इस पर अयोग्यता व प्रत्येक खाली प्रश्न पर -0.67 अंक कटते हैं।`
+        : s.blank > 0
+          ? `<br><br><span style="color:#92400e">नोट:</span> ${s.blank} खाली प्रश्नों पर RSSB नियमानुसार -0.67 प्रति प्रश्न दंड लागू होगा।`
+          : `<br><br><span style="color:#065f46">✓ शानदार! आपने सभी 50 प्रश्नों पर RSSB 5-विकल्प नियम का पालन किया है।</span>`;
+
+      el.submitSummaryText.innerHTML = `उत्तरित (A–D): <b>${s.attemptedAD}</b> · विकल्प E (छोड़े): <b>${s.skippedE}</b> · खाली: <b>${s.blank}</b>${blankWarn}`;
+      el.submitModal.classList.add("open");
+    }
+
+    function finalizeTest(auto = false) {
+      el.submitModal.classList.remove("open");
+      state.submitted = true;
+      saveState();
+      if (auto) showToast("समय समाप्त! परिणाम तैयार है।");
+      renderResult();
+    }
+
+    function renderResult() {
+      el.quizView.style.display = "none";
+      el.bottomBar.style.display = "none";
+      el.resultView.classList.add("active");
+      el.progressFill.style.width = "100%";
+
+      const s = computeStats();
+      const timeUsed = TOTAL_SECONDS - state.secondsLeft;
+      const pct = Math.max(0, Math.round((s.finalScore / 100) * 100));
+      const targetMsg = pct >= 85
+        ? "🔥 99%ile ज़ोन! उत्कृष्ट तैयारी"
+        : pct >= 70
+          ? "👍 मजबूत पकड़! गलत प्रश्नों का रिवीजन करें"
+          : "📘 हर विकल्प की व्याख्या दोबारा पढ़कर 85%+ लक्ष्य साधें";
+
+      // Topic-wise breakdown
+      const topicMap = {};
+      QUESTIONS.forEach(q => {
+        if (!topicMap[q.topic]) topicMap[q.topic] = { total: 0, ok: 0 };
+        topicMap[q.topic].total++;
+        if (state.answers[q.id] === q.ans) topicMap[q.topic].ok++;
+      });
+
+      const topicBarsHtml = Object.entries(topicMap).map(([name, d]) => {
+        const p = Math.round((d.ok / d.total) * 100);
+        return `
+          <div class="t-bar-item">
+            <div class="t-bar-top"><span>${name}</span><span>${d.ok}/${d.total} (${p}%)</span></div>
+            <div class="t-bar-bg"><div class="t-bar-fill" style="width:${p}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const omrHtml = s.blank > 5
+        ? `<div class="omr-alert danger">⚠ RSSB 5-विकल्प नियम अलर्ट: ${s.blank} प्रश्न (10% से अधिक) बिना विकल्प E भरे खाली छोड़े गए (दंड: -${s.blankPenalty.toFixed(2)} अंक)।</div>`
+        : `<div class="omr-alert safe">✓ RSSB OMR अनुपालन: खाली प्रश्न ${s.blank}/50 (10% सीमा के भीतर) · समय लगा: ${formatTime(timeUsed)}</div>`;
+
+      // Filter review items
+      const filtered = QUESTIONS.filter(q => {
+        const a = state.answers[q.id];
+        if (state.reviewFilter === "wrong") return a !== undefined && a !== 4 && a !== q.ans;
+        if (state.reviewFilter === "skip") return a === undefined || a === 4;
+        if (state.reviewFilter === "marked") return !!state.marked[q.id];
+        return true;
+      });
+
+      const reviewHtml = filtered.length === 0
+        ? `<div class="glass-card" style="text-align:center;color:var(--ink-muted)">इस फ़िल्टर में कोई प्रश्न नहीं है।</div>`
+        : filtered.map(q => {
+            const a = state.answers[q.id];
+            const isOk = a === q.ans;
+            const userStr = a === undefined ? "खाली (Blank)" : a === 4 ? "विकल्प E (अनुत्तरित)" : `विकल्प ${LETTERS[a]}`;
+            const badgeColor = isOk ? "#059669" : (a === 4 || a === undefined) ? "#b45309" : "#e11d48";
+            return `
+              <div class="glass-card" style="margin-bottom:10px">
+                <div class="q-meta">
+                  <div class="q-tags">
+                    <span class="tag tag-num">प्रश्न ${q.id}</span>
+                    <span class="tag tag-topic">${q.topic}</span>
+                  </div>
+                  <span style="font-size:12.5px;font-weight:700;color:${badgeColor}">आपका उत्तर: ${userStr} · सही: ${LETTERS[q.ans]}</span>
+                </div>
+                <div class="q-text" style="font-size:15.2px;margin-bottom:8px">${q.q}</div>
+                <div class="exp-grid">
+                  ${["A","B","C","D"].map((ltr, i) => `
+                    <div class="exp-opt-row ${i === q.ans ? "is-ans" : ""}">
+                      <span class="exp-badge">${ltr}</span>
+                      <div>${q.exp[ltr]}</div>
+                    </div>
+                  `).join("")}
+                </div>
+                <div class="exp-tip"><strong>⚡ RSSB परीक्षा मंत्र:</strong> ${q.tip}</div>
+              </div>
+            `;
+          }).join("");
+
+      el.resultView.innerHTML = `
+        <div class="glass-card" style="margin-bottom:12px">
+          <div class="score-hero">
+            <div>
+              <div class="score-big">${s.finalScore.toFixed(2)} <span style="font-size:17px;color:var(--ink-muted)">/ 100</span></div>
+              <div class="score-sub">${targetMsg}</div>
+            </div>
+            <button type="button" class="next-btn" id="restartBtn">↻ पुनः टेस्ट दें</button>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box"><div class="v" style="color:#059669">${s.correct}</div><div class="l">सही (+${(s.correct * 2).toFixed(0)})</div></div>
+            <div class="kpi-box"><div class="v" style="color:#e11d48">${s.wrong}</div><div class="l">गलत (-${(s.wrong * 2 / 3).toFixed(2)})</div></div>
+            <div class="kpi-box"><div class="v" style="color:#b45309">${s.skippedE}</div><div class="l">विकल्प E (0)</div></div>
+            <div class="kpi-box"><div class="v" style="color:#0369a1">${s.accuracy}%</div><div class="l">सटीकता (Accuracy)</div></div>
+          </div>
+
+          ${omrHtml}
+          <div class="topic-bars">${topicBarsHtml}</div>
+
+          <div class="review-filters" id="reviewFilterRow">
+            <button type="button" class="t-pill ${state.reviewFilter === "all" ? "active" : ""}" data-rf="all">सभी (${QUESTIONS.length})</button>
+            <button type="button" class="t-pill ${state.reviewFilter === "wrong" ? "active" : ""}" data-rf="wrong">गलत (${s.wrong})</button>
+            <button type="button" class="t-pill ${state.reviewFilter === "skip" ? "active" : ""}" data-rf="skip">छोड़े/E (${s.skippedE + s.blank})</button>
+            <button type="button" class="t-pill ${state.reviewFilter === "marked" ? "active" : ""}" data-rf="marked">रिव्यू (${Object.values(state.marked).filter(Boolean).length})</button>
+          </div>
+        </div>
+        ${reviewHtml}
+      `;
+
+      document.getElementById("restartBtn").addEventListener("click", resetTest);
+      document.querySelectorAll("#reviewFilterRow .t-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.reviewFilter = btn.dataset.rf;
+          renderResult();
+        });
+      });
+
+      el.mainStage.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetTest() {
+      state = {
+        currentIdx: 0,
+        answers: {},
+        marked: {},
+        instantMode: state.instantMode,
+        submitted: false,
+        secondsLeft: TOTAL_SECONDS,
+        paused: false,
+        paletteTopic: "सभी",
+        reviewFilter: "all"
+      };
+      saveState();
+      updateTimerUI();
+      renderQuestion(true);
+      showToast("नया प्रयास प्रारंभ!");
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    el.prevBtn.addEventListener("click", () => {
+      if (state.currentIdx > 0) {
+        state.currentIdx--;
+        saveState();
+        renderQuestion(true);
+      }
+    });
+
+    el.nextBtn.addEventListener("click", () => {
+      if (state.currentIdx < QUESTIONS.length - 1) {
+        state.currentIdx++;
+        saveState();
+        renderQuestion(true);
+      } else {
+        openSubmitModal();
+      }
+    });
+
+    el.reviewBtn.addEventListener("click", () => {
+      const q = QUESTIONS[state.currentIdx];
+      state.marked[q.id] = !state.marked[q.id];
+      saveState();
+      renderQuestion(false);
+      showToast(state.marked[q.id] ? "रिव्यू के लिए चिह्नित" : "रिव्यू से हटाया गया");
+    });
+
+    el.clearBtn.addEventListener("click", () => {
+      const q = QUESTIONS[state.currentIdx];
+      delete state.answers[q.id];
+      saveState();
+      renderQuestion(false);
+      showToast("उत्तर साफ किया गया");
+    });
+
+    el.instantToggle.addEventListener("click", () => {
+      state.instantMode = !state.instantMode;
+      saveState();
+      renderQuestion(false);
+      showToast(state.instantMode ? "तुरंत संपूर्ण व्याख्या चालू" : "मॉक टेस्ट मोड (व्याख्या सबमिट पर)");
+    });
+
+    el.timerBtn.addEventListener("click", () => {
+      if (state.submitted) return;
+      state.paused = !state.paused;
+      saveState();
+      updateTimerUI();
+      showToast(state.paused ? "टाइमर रोका गया" : "टाइमर पुनः चालू");
+    });
+
+    el.paletteBtn.addEventListener("click", openDrawer);
+    el.closeDrawerBtn.addEventListener("click", closeDrawer);
+    el.drawerBackdrop.addEventListener("click", closeDrawer);
+
+    el.submitTopBtn.addEventListener("click", () => {
+      if (state.submitted) renderResult();
+      else openSubmitModal();
+    });
+    el.cancelSubmitBtn.addEventListener("click", () => el.submitModal.classList.remove("open"));
+    el.confirmSubmitBtn.addEventListener("click", () => finalizeTest(false));
+
+    // Keyboard Navigation (A-E / 1-5 / Arrows / M)
+    document.addEventListener("keydown", (e) => {
+      if (state.submitted || el.submitModal.classList.contains("open")) return;
+      const k = e.key.toLowerCase();
+      if (k === "arrowright") {
+        el.nextBtn.click();
+      } else if (k === "arrowleft") {
+        if (!el.prevBtn.disabled) el.prevBtn.click();
+      } else if (k === "m") {
+        el.reviewBtn.click();
+      } else if (["1","2","3","4","5","a","b","c","d","e"].includes(k)) {
+        const idx = ["1","2","3","4","5"].includes(k) ? Number(k) - 1 : "abcde".indexOf(k);
+        const btns = el.optionsList.querySelectorAll(".opt-btn");
+        if (btns[idx]) btns[idx].click();
+      }
+    });
+
+    // ==================== INIT ====================
+    updateTimerUI();
+    startTimer();
+    renderQuestion(true);
+  </script>
+</body>
+</html>
