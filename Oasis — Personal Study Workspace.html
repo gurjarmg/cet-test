@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oasis — Personal Study Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg-canvas: #F5F4F0;
+      --bg-canvas-accent: radial-gradient(circle at 14% 18%, rgba(232, 213, 181, 0.34), transparent 46%),
+                          radial-gradient(circle at 86% 14%, rgba(196, 214, 224, 0.28), transparent 44%),
+                          radial-gradient(circle at 60% 88%, rgba(232, 213, 181, 0.22), transparent 48%);
+      --glass-surface: rgba(255, 255, 255, 0.72);
+      --glass-surface-strong: rgba(255, 255, 255, 0.88);
+      --glass-subtle: rgba(255, 255, 255, 0.50);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-border-outer: rgba(26, 26, 26, 0.08);
+      --ink-primary: #1A1A1A;
+      --ink-secondary: #57534E;
+      --ink-muted: #8A857E;
+      --accent-gold: #E8D5B5;
+      --accent-gold-strong: #C9A978;
+      --accent-gold-soft: rgba(232, 213, 181, 0.52);
+      --shadow-crystal: 0 12px 36px -10px rgba(24, 22, 18, 0.08), 0 2px 8px -2px rgba(24, 22, 18, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-dock: 0 20px 44px -12px rgba(24, 22, 18, 0.16), 0 4px 12px rgba(24, 22, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0D0E12;
+      --bg-canvas-accent: radial-gradient(circle at 18% 18%, rgba(201, 169, 120, 0.10), transparent 46%),
+                          radial-gradient(circle at 84% 16%, rgba(86, 118, 152, 0.12), transparent 44%),
+                          radial-gradient(circle at 55% 88%, rgba(201, 169, 120, 0.08), transparent 48%);
+      --glass-surface: rgba(24, 26, 32, 0.75);
+      --glass-surface-strong: rgba(30, 33, 41, 0.90);
+      --glass-subtle: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-outer: rgba(255, 255, 255, 0.08);
+      --ink-primary: #F3F2EE;
+      --ink-secondary: #B4B2AC;
+      --ink-muted: #7C7A74;
+      --accent-gold: #D4B483;
+      --accent-gold-strong: #E8D5B5;
+      --accent-gold-soft: rgba(212, 180, 131, 0.24);
+      --shadow-crystal: 0 16px 40px -12px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-dock: 0 24px 48px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-canvas-accent);
+      color: var(--ink-primary);
+      overflow: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    .liquid-crystal {
+      background: var(--glass-surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-crystal);
+    }
+
+    .liquid-crystal-strong {
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-crystal);
+    }
+
+    .liquid-dock {
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-dock);
+    }
+
+    .editorial-dropcap::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3rem;
+      line-height: 0.85;
+      padding-right: 0.5rem;
+      padding-top: 0.2rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .highlight-amber {
+      background: var(--accent-gold-soft);
+      padding: 0.08rem 0.24rem;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(138, 133, 126, 0.28); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(138, 133, 126, 0.48); }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-crystal-in { animation: fadeSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col p-2.5 sm:p-3.5 gap-2.5 overflow-hidden">
+
+  <!-- Hidden File Inputs -->
+  <input id="imgUploadInput" type="file" accept="image/*" class="hidden" />
+  <input id="pdfUploadInput" type="file" accept="application/pdf" class="hidden" />
+  <input id="htmlUploadInput" type="file" accept=".html,.htm" class="hidden" />
+
+  <!-- MAIN APP SHELL -->
+  <div class="flex-1 min-h-0 flex gap-2.5 overflow-hidden">
+    <!-- LEFT WORKSPACE SIDEBAR -->
+    <aside id="leftSidebar" class="hidden md:flex flex-col w-60 shrink-0 rounded-2xl liquid-crystal p-3.5 justify-between"></aside>
+
+    <!-- CENTER WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col gap-2.5 overflow-hidden">
+      <header id="topBar" class="h-12 shrink-0 rounded-2xl liquid-crystal px-3 flex items-center justify-between gap-2"></header>
+      <div id="breadcrumbBar" class="px-2 flex items-center justify-between text-[12px] text-[var(--ink-muted)] shrink-0"></div>
+      <main id="mainStage" class="flex-1 min-h-0 overflow-y-auto pb-20 pr-0.5"></main>
+    </div>
+
+    <!-- RIGHT GEMINI AI DRAWER -->
+    <aside id="rightDrawer" class="hidden lg:flex flex-col w-80 shrink-0 rounded-2xl liquid-crystal p-3.5 justify-between"></aside>
+  </div>
+
+  <!-- BOTTOM FLOATING LIQUID GLASS DOCK -->
+  <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30">
+    <nav id="bottomDock" class="liquid-dock rounded-2xl px-2.5 py-1.5 flex items-center gap-1 sm:gap-2"></nav>
+  </div>
+
+  <!-- MODALS & TOAST -->
+  <div id="modalRoot"></div>
+  <div id="toastEl" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full liquid-crystal-strong text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function svgUri(svgStr) {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svgStr.trim());
+    }
+
+    const MINDMAP_SVG = svgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF8F3"/><stop offset="100%" stop-color="#EFECE4"/></linearGradient></defs>
+        <rect width="800" height="440" rx="18" fill="url(#bg)"/>
+        <g stroke="#B89F74" stroke-width="2" fill="none" opacity="0.7">
+          <path d="M400 220 C310 220, 270 120, 175 110"/><path d="M400 220 C300 245, 250 325, 175 335"/>
+          <path d="M400 220 C490 200, 540 120, 625 110"/><path d="M400 220 C500 250, 545 325, 625 335"/>
+        </g>
+        <rect x="305" y="192" width="190" height="56" rx="28" fill="#1A1A1A"/>
+        <text x="400" y="225" text-anchor="middle" fill="#F5F4F0" font-family="Georgia, serif" font-size="18" font-weight="600">Intellectual Network</text>
+        <rect x="45" y="68" width="210" height="84" rx="14" fill="#FFFFFF" stroke="#D8CEBE" stroke-width="1.5"/>
+        <text x="64" y="96" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="13" font-weight="700">Ad Fontes (Original Texts)</text>
+        <text x="64" y="118" fill="#57534E" font-family="Inter, sans-serif" font-size="11.5">Bypass medieval glosses;</text>
+        <text x="64" y="135" fill="#57534E" font-family="Inter, sans-serif" font-size="11.5">return to Greek &amp; Latin sources</text>
+        <rect x="45" y="292" width="210" height="84" rx="14" fill="#FFFFFF" stroke="#D8CEBE" stroke-width="1.5"/>
+        <text x="64" y="320" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="13" font-weight="700">Florence Cartography</text>
+        <text x="64" y="342" fill="#57534E" font-family="Inter, sans-serif" font-size="11.5">Geometric projection &amp;</text>
+        <text x="64" y="359" fill="#57534E" font-family="Inter, sans-serif" font-size="11.5">Ptolemaic grid precision</text>
+        <rect x="545" y="68" width="210" height="84" rx="14" fill="#FFF8EB" stroke="#DFC79C" stroke-width="1.5"/>
+        <text x="564" y="96" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="13" font-weight="700">Empirical Observation</text>
+        <text x="564" y="118" fill="#57534E" font-family="Inter, sans-serif" font-size="11.5">Direct anatomical dissection</text>
+        <text x="564" y="135" fill="#57534E" font-family="Inter, sans-serif" font-size="11.5">&amp; controlled experiment</text>
+        <rect x="545" y="292" width="210" height="84" rx="14" fill="#FFFFFF" stroke="#D8CEBE" stroke-width="1.5"/>
+        <text x="564" y="320" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="13" font-weight="700">Civic Humanism</text>
+        <text x="564" y="342" fill="#57534E" font-family="Inter, sans-serif" font-size="11.5">Petrarch, Bruni &amp; Erasmus</text>
+        <text x="564" y="359" fill="#57534E" font-family="Inter, sans-serif" font-size="11.5">shaping public scholarship</text>
+      </svg>
+    `);
+
+    const FLORENCE_MAP_SVG = svgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+        <rect width="400" height="300" fill="#EDE5D5"/>
+        <path d="M0 175 Q120 140 210 170 T400 155" stroke="#8FB4C9" stroke-width="22" fill="none"/>
+        <g stroke="#B9AA92" stroke-width="1.2" opacity="0.65">
+          <rect x="95" y="65" width="70" height="45" fill="#DFD3BE"/><rect x="185" y="55" width="85" height="55" fill="#D5C6AE"/>
+          <rect x="115" y="200" width="90" height="50" fill="#DFD3BE"/><rect x="235" y="195" width="75" height="55" fill="#D5C6AE"/>
+        </g>
+        <circle cx="200" cy="145" r="14" fill="#C88D55" opacity="0.85"/>
+        <text x="200" y="278" text-anchor="middle" fill="#4A4338" font-family="Georgia, serif" font-size="14">Florence Arno Grid · 1490</text>
+      </svg>
+    `);
+
+    const ANATOMY_SKETCH_SVG = svgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+        <rect width="400" height="300" fill="#F2EAD9"/>
+        <rect x="65" y="32" width="270" height="236" fill="none" stroke="#9D8766" stroke-width="1.5"/>
+        <circle cx="200" cy="150" r="108" fill="none" stroke="#9D8766" stroke-width="1.5"/>
+        <g stroke="#5A4932" stroke-width="2" fill="none">
+          <circle cx="200" cy="84" r="18"/><line x1="200" y1="102" x2="200" y2="176"/>
+          <line x1="118" y1="122" x2="282" y2="122"/><line x1="200" y1="176" x2="162" y2="248"/><line x1="200" y1="176" x2="238" y2="248"/>
+        </g>
+        <text x="200" y="286" text-anchor="middle" fill="#5A4932" font-family="Georgia, serif" font-size="13">Proportion &amp; Empirical Sketch</text>
+      </svg>
+    `);
+
+    const RAJASTHAN_MINDMAP_SVG = svgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+        <rect width="400" height="300" fill="#F5EFE3"/>
+        <path d="M200 150 L95 75 M200 150 L305 75 M200 150 L95 225 M200 150 L305 225" stroke="#B69564" stroke-width="2"/>
+        <rect x="135" y="128" width="130" height="44" rx="22" fill="#1A1A1A"/>
+        <text x="200" y="155" text-anchor="middle" fill="#FFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">मेवाड़ स्थापत्य कला</text>
+        <rect x="30" y="48" width="130" height="44" rx="10" fill="#FFF" stroke="#D8CEBE"/>
+        <text x="95" y="75" text-anchor="middle" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">कुंभलगढ़ (36 km)</text>
+        <rect x="240" y="48" width="130" height="44" rx="10" fill="#FFF" stroke="#D8CEBE"/>
+        <text x="305" y="75" text-anchor="middle" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">विजय स्तंभ (122 ft)</text>
+        <rect x="30" y="204" width="130" height="44" rx="10" fill="#FFF8EB" stroke="#DFC79C"/>
+        <text x="95" y="231" text-anchor="middle" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">मण्डन (शिल्पी)</text>
+        <rect x="240" y="204" width="130" height="44" rx="10" fill="#FFF" stroke="#D8CEBE"/>
+        <text x="305" y="231" text-anchor="middle" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">कीर्ति स्तंभ प्रशस्ति</text>
+      </svg>
+    `);
+
+    const DEFAULT_TIMELINE_HTML = `<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: Inter, sans-serif; margin: 0; padding: 14px; background: #FAF8F3; color: #1A1A1A; }
+  .title { font-size: 12px; font-weight: 700; margin-bottom: 10px; color: #57534E; text-transform: uppercase; letter-spacing: 0.05em; }
+  .track { display: flex; align-items: center; justify-content: space-between; position: relative; padding: 14px 6px; }
+  .line { position: absolute; left: 20px; right: 20px; top: 27px; height: 2px; background: #D6C7AF; z-index: 0; }
+  .node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #FFF; border: 3px solid #C9A978; transition: transform 0.2s, background 0.2s; }
+  .node.active .dot { background: #1A1A1A; border-color: #1A1A1A; transform: scale(1.25); }
+  .yr { margin-top: 6px; font-size: 11px; font-weight: 700; }
+  .card { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #FFF; border: 1px solid #E5DEC9; font-size: 12px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="title">Interactive Timeline: 1450–1600</div>
+  <div class="track">
+    <div class="line"></div>
+    <div class="node active" onclick="pick(0, this)"><div class="dot"></div><div class="yr">1450</div></div>
+    <div class="node" onclick="pick(1, this)"><div class="dot"></div><div class="yr">1490</div></div>
+    <div class="node" onclick="pick(2, this)"><div class="dot"></div><div class="yr">1543</div></div>
+    <div class="node" onclick="pick(3, this)"><div class="dot"></div><div class="yr">1609</div></div>
+  </div>
+  <div class="card" id="info"><b>1450 — Gutenberg Press:</b> Movable type accelerates humanist manuscripts &amp; Greek/Latin classics across Europe.</div>
+  <script>
+    const items = [
+      "<b>1450 — Gutenberg Press:</b> Movable type accelerates humanist manuscripts & Greek/Latin classics across Europe.",
+      "<b>1490 — Florence Cartography:</b> Ptolemaic grid mapping and Leonardo's anatomical studies advance empirical precision.",
+      "<b>1543 — Copernican &amp; Vesalian Revolution:</b> <i>De revolutionibus</i> &amp; <i>De humani corporis fabrica</i> transform astronomy and anatomy.",
+      "<b>1609 — Galileo's Telescope:</b> Direct observational astronomy confirms Jupiter's moons &amp; empirical method."
+    ];
+    function pick(i, el) {
+      document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('info').innerHTML = items[i];
+    }
+  <\/script>
+</body>
+</html>`;
+
+    const INITIAL_VAULT = {
+      folders: [
+        { id: "history", name: "History & Philosophy", color: "#C9A978" },
+        { id: "cet", name: "Rajasthan CET 2027", color: "#5C8FA8" },
+        { id: "science", name: "Science & Tech", color: "#6E9A7A" }
+      ],
+      notes: [
+        {
+          id: "note-1",
+          folderId: "history",
+          title: "The Renaissance & Scientific Awakening",
+          subtitle: "The Awakening of Humanist Thought",
+          body: "The long Humanistic Awakening reshaped European inquiry by placing direct observation and original texts above unexamined dogma.\n\nHumanism marked a pivotal cultural transition in Western Europe, emphasizing empirical observation, critical inquiry, and the revival of classical antiquity.",
+          highlights: ["Humanism marked a pivotal cultural transition in Western Europe, emphasizing empirical observation, critical inquiry, and the revival of classical antiquity."],
+          calloutTitle: "Core Principle",
+          calloutText: "Ad fontes — \"to the sources\" — seeking original texts rather than medieval commentaries.",
+          tags: ["History", "Cartography", "Art"],
+          updatedAt: "Edited 4m ago"
+        },
+        {
+          id: "note-2",
+          folderId: "cet",
+          title: "VB-G RAM G Act, 2025 & राजस्थान मनरेगा तुलना",
+          subtitle: "RSSB CET 2026-27 Economy High-Yield",
+          body: "विकसित भारत — गारंटी फॉर रोजगार एंड आजीविका मिशन (ग्रामीण) अधिनियम, 2025 ने मनरेगा (2005) का स्थान लिया है और यह 1 जुलाई 2026 से प्रभावी है।\n\nइसके अंतर्गत ग्रामीण परिवारों को प्रति वित्तीय वर्ष 100 दिनों के स्थान पर 125 दिनों के वैधानिक मजदूरी रोजगार की गारंटी दी गई है।",
+          highlights: ["100 दिनों के स्थान पर 125 दिनों के वैधानिक मजदूरी रोजगार की गारंटी"],
+          calloutTitle: "Exam Tip",
+          calloutText: "केंद्र–राज्य वित्त पोषण अनुपात सामान्य राज्यों (राजस्थान सहित) के लिए 60:40 तथा पूर्वोत्तर/हिमालयी राज्यों के लिए 90:10 है।",
+          tags: ["CET-2027", "Economy", "VB-GRAM-G"],
+          updatedAt: "Edited 18m ago"
+        }
+      ],
+      images: [
+        { id: "img-1", folderId: "history", title: "Renaissance Intellectual Network", caption: "Interactive mind-map linking Ad Fontes, Florence Cartography, Empirical Observation, and Civic Humanism.", tags: ["History", "Mind-Map"], src: MINDMAP_SVG },
+        { id: "img-2", folderId: "history", title: "Florence_1490_Map.svg", caption: "Arno river grid projection illustrating 15th-century urban cartographic precision.", tags: ["History", "Cartography"], src: FLORENCE_MAP_SVG },
+        { id: "img-3", folderId: "history", title: "Scientific_Sketches_Leonardo.svg", caption: "Proportional geometry and direct anatomical study from Renaissance notebooks.", tags: ["History", "Anatomy"], src: ANATOMY_SKETCH_SVG },
+        { id: "img-4", folderId: "cet", title: "Mewar_Architecture_Map.svg", caption: "कुंभलगढ़ (36 किमी प्राचीर), विजय स्तंभ (122 फीट) एवं शिल्पी मण्डन का त्वरित रिवीजन चार्ट।", tags: ["CET-2027", "Art & Culture"], src: RAJASTHAN_MINDMAP_SVG }
+      ],
+      pdfs: [
+        {
+          id: "pdf-sample",
+          folderId: "history",
+          name: "Humanism_1450_1600_Digest.pdf (Demo Text)",
+          pageCount: 1,
+          extractedText: "Humanism 1450–1600: Ad fontes ('to the sources') drove Renaissance scholars to bypass medieval summaries and analyze original Greek and Latin texts. In science, this directly spurred: 1) Empirical observation of nature over dogmatic belief, 2) Direct anatomical dissection (Leonardo da Vinci, Vesalius), and 3) Cartographic precision (Florence 1490 grid map).",
+          dataUrl: null
+        }
+      ],
+      sandboxes: [{ id: "sb-1", folderId: "history", name: "interactive_timeline.html", code: DEFAULT_TIMELINE_HTML }],
+      quizzes: [
+        {
+          id: "quiz-1",
+          folderId: "history",
+          title: "Quiz: Intellectual Awakening & CET GK",
+          questions: [
+            { id: 1, q: "Which humanist principle urged scholars to return directly to original Greek and Latin manuscripts?", options: ["Lorenzo Valla's Scholasticism", "Ad fontes (\"to the sources\")", "Cartesian Dualism", "Ptolemaic Dogma"], ans: 1, exp: "\"Ad fontes\" means 'to the sources' — the core Renaissance humanist call to examine original classical texts directly." },
+            { id: 2, q: "VB-G RAM G अधिनियम, 2025 के तहत प्रति ग्रामीण परिवार कितने दिनों के वैधानिक रोजगार की गारंटी है?", options: ["100 दिन", "120 दिन", "125 दिन", "150 दिन"], ans: 2, exp: "1 जुलाई 2026 से लागू VB-G RAM G अधिनियम, 2025 में रोजगार गारंटी को 100 दिनों से बढ़ाकर 125 दिन किया गया है।" },
+            { id: 3, q: "राजस्थान सार्वजनिक परीक्षा (अनुचित साधन रोकथाम) अधिनियम, 2022 में जाँच किस स्तर से कम अधिकारी द्वारा नहीं की जाती?", options: ["थानाधिकारी (SHO)", "अतिरिक्त पुलिस अधीक्षक (Addl. SP)", "पुलिस उपाधीक्षक (DySP)", "सब-इंस्पेक्टर"], ans: 1, exp: "धारा 15 के अनुसार जाँच अतिरिक्त पुलिस अधीक्षक (Addl. SP) से कम रैंक का अधिकारी नहीं कर सकता।" }
+          ]
+        }
+      ],
+      mistakes: [],
+      stats: { streakDays: 24, pomodorosCompleted: 3 }
+    };
+
+    // IndexedDB helpers
+    function openOasisDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+        const req = indexedDB.open("OasisStudyVaultDB", 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains("vault")) db.createObjectStore("vault");
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function dbGet(k) {
+      try {
+        const db = await openOasisDB();
+        return await new Promise((res, rej) => {
+          const r = db.transaction("vault", "readonly").objectStore("vault").get(k);
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => rej(r.error);
+        });
+      } catch { return null; }
+    }
+    async function dbSet(k, v) {
+      try {
+        const db = await openOasisDB();
+        return await new Promise((res, rej) => {
+          const r = db.transaction("vault", "readwrite").objectStore("vault").put(v, k);
+          r.onsuccess = () => res(true);
+          r.onerror = () => rej(r.error);
+        });
+      } catch { return false; }
+    }
+
+    // Application State
+    let theme = "light";
+    try { theme = localStorage.getItem("oasis_theme") || "light"; } catch {}
+    let googleClientId = "";
+    let geminiApiKey = "";
+    try {
+      googleClientId = localStorage.getItem("oasis_google_client_id") || "";
+      geminiApiKey = localStorage.getItem("oasis_gemini_api_key") || "";
+    } catch {}
+
+    let vault = JSON.parse(JSON.stringify(INITIAL_VAULT));
+    let activeSection = "workspace";
+    let activeFolderId = "history";
+    let activeNoteId = "note-1";
+    let activePdfId = "pdf-sample";
+    let activeSandboxId = "sb-1";
+    let activeQuizId = "quiz-1";
+    let leftOpen = true;
+    let rightOpen = true;
+
+    let driveToken = null;
+    let driveStatus = "Offline Cache";
+    let pomoSec = 25 * 60;
+    let pomoRunning = false;
+    let pomoInterval = null;
+
+    let pdfDoc = null;
+    let pdfPage = 1;
+    let pdfScale = 1.15;
+
+    let quizIdx = 0;
+    let quizAnswers = {};
+    let quizSeconds = 180;
+    let quizTab = "take";
+    let flashFlipped = false;
+
+    let modalMode = null; // null | "search" | "settings" | "lightbox"
+    let searchQuery = "";
+    let lightboxImg = null;
+    let lightboxZoom = 1;
+
+    let aiLoading = false;
+    let aiMessages = [
+      {
+        role: "assistant",
+        text: "\"Ad fontes\" (\"to the sources\") drove Renaissance scholars to bypass medieval summaries and analyze original Greek/Latin texts. Ask me anything about your active note, PDF, diagram, or generate a 5-MCQ quiz!"
+      }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function saveVault() {
+      dbSet("oasis_vault_v1", vault);
+    }
+
+    function getActiveNote() {
+      return vault.notes.find(n => n.id === activeNoteId) || vault.notes[0];
+    }
+    function getActiveFolder() {
+      const note = getActiveNote();
+      return vault.folders.find(f => f.id === (note?.folderId || activeFolderId)) || vault.folders[0];
+    }
+    function getActivePdf() {
+      return vault.pdfs.find(p => p.id === activePdfId) || vault.pdfs[0];
+    }
+    function getActiveSandbox() {
+      return vault.sandboxes.find(s => s.id === activeSandboxId) || vault.sandboxes[0];
+    }
+    function getActiveQuiz() {
+      return vault.quizzes.find(q => q.id === activeQuizId) || vault.quizzes[0];
+    }
+
+    function formatTimer(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    function highlightBodyHtml(body, highlights) {
+      let html = escapeHtml(body);
+      (highlights || []).forEach(h => {
+        if (!h) return;
+        const escH = escapeHtml(h);
+        html = html.split(escH).join(`<mark class="highlight-amber">${escH}</mark>`);
+      });
+      return html.replace(/\n/g, "<br/>");
+    }
+
+    // Google Drive REST API v3
+    async function driveFetch(url, token, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: { Authorization: `Bearer ${token}`, ...(options.headers || {}) }
+      });
+      if (!res.ok) throw new Error(`Drive ${res.status}`);
+      return res.json();
+    }
+    async function ensureDriveFolder(token, name, parentId = null) {
+      const qParts = [`name = '${name.replace(/'/g, "\\'")}'`, `mimeType = 'application/vnd.google-apps.folder'`, `trashed = false`];
+      if (parentId) qParts.push(`'${parentId}' in parents`);
+      const found = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(qParts.join(" and "))}&fields=files(id)`, token);
+      if (found.files?.length) return found.files[0].id;
+      const created = await driveFetch("https://www.googleapis.com/drive/v3/files", token, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, mimeType: "application/vnd.google-apps.folder", ...(parentId ? { parents: [parentId] } : {}) })
+      });
+      return created.id;
+    }
+    async function upsertDriveJsonFile(token, folderId, fileName, obj) {
+      const q = encodeURIComponent(`name = '${fileName}' and '${folderId}' in parents and trashed = false`);
+      const found = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`, token);
+      const boundary = "oasis_b_" + Date.now();
+      const meta = found.files?.length ? { name: fileName } : { name: fileName, parents: [folderId] };
+      const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(obj, null, 2)}\r\n--${boundary}--`;
+      const method = found.files?.length ? "PATCH" : "POST";
+      const url = found.files?.length
+        ? `https://www.googleapis.com/upload/drive/v3/files/${found.files[0].id}?uploadType=multipart`
+        : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+      return driveFetch(url, token, { method, headers: { "Content-Type": `multipart/related; boundary=${boundary}` }, body });
+    }
+
+    function connectAndSyncDrive() {
+      if (!googleClientId.trim()) {
+        modalMode = "settings";
+        renderAll();
+        showToast("Enter your Google Client ID in Settings first");
+        return;
+      }
+      if (!window.google?.accounts?.oauth2) {
+        showToast("Google Identity Services loading — try in 2s");
+        return;
+      }
+      driveStatus = "Connecting...";
+      renderTopBar();
+      const client = window.google.accounts.oauth2.initTokenClient({
+        client_id: googleClientId.trim(),
+        scope: "https://www.googleapis.com/auth/drive.file",
+        callback: async (resp) => {
+          if (resp.error) { driveStatus = "Auth Error"; renderTopBar(); return; }
+          driveToken = resp.access_token;
+          driveStatus = "Syncing...";
+          renderTopBar();
+          try {
+            const rootId = await ensureDriveFolder(driveToken, "Oasis_Study_Vault");
+            const [notesId, imagesId, pdfsId, htmlId, quizzesId] = await Promise.all([
+              ensureDriveFolder(driveToken, "Notes", rootId),
+              ensureDriveFolder(driveToken, "Images", rootId),
+              ensureDriveFolder(driveToken, "PDFs", rootId),
+              ensureDriveFolder(driveToken, "HTML_Sandboxes", rootId),
+              ensureDriveFolder(driveToken, "Quizzes", rootId)
+            ]);
+            await Promise.all([
+              upsertDriveJsonFile(driveToken, notesId, "notes_vault.json", vault.notes),
+              upsertDriveJsonFile(driveToken, imagesId, "images_index.json", vault.images.map(({ src, ...r }) => r)),
+              upsertDriveJsonFile(driveToken, pdfsId, "pdfs_index.json", vault.pdfs.map(({ dataUrl, ...r }) => r)),
+              upsertDriveJsonFile(driveToken, htmlId, "sandboxes.json", vault.sandboxes),
+              upsertDriveJsonFile(driveToken, quizzesId, "quizzes_and_mistakes.json", { quizzes: vault.quizzes, mistakes: vault.mistakes })
+            ]);
+            driveStatus = "Synced just now";
+            showToast("Synced Oasis_Study_Vault to Google Drive!");
+          } catch (e) {
+            driveStatus = "Sync Error";
+            showToast("Drive sync error: " + e.message);
+          }
+          renderTopBar();
+        }
+      });
+      client.requestAccessToken({ prompt: driveToken ? "" : "consent" });
+    }
+
+    // Gemini 2.5 Flash
+    async function runGeminiAction(customPrompt, actionMode = "chat") {
+      const promptText = (customPrompt || "").trim();
+      if (!promptText) return;
+      aiMessages.push({ role: "user", text: promptText });
+      if (!geminiApiKey.trim()) {
+        aiMessages.push({
+          role: "assistant",
+          text: "Add your Gemini API Key in Settings (top-right gear icon) to activate live Gemini 2.5 Flash summaries, Hinglish explanations, OCR Vision, and Auto-Quiz generation."
+        });
+        renderRightDrawer();
+        return;
+      }
+      aiLoading = true;
+      renderRightDrawer();
+      try {
+        const note = getActiveNote();
+        const pdf = getActivePdf();
+        const ctx = [
+          note ? `ACTIVE NOTE (${note.title}):\n${note.body}\nCore Principle: ${note.calloutText}` : "",
+          pdf?.extractedText ? `ACTIVE PDF (${pdf.name}):\n${pdf.extractedText.slice(0, 6000)}` : ""
+        ].filter(Boolean).join("\n\n");
+
+        let fullPrompt = `You are Oasis Gemini Study Assistant. Respond concisely.\n\nContext:\n${ctx}\n\nRequest: ${promptText}`;
+        if (actionMode === "quiz") {
+          fullPrompt += `\n\nReturn ONLY a valid JSON array of 5 MCQs with keys: "q", "options" (4 strings), "ans" (0-3), "exp". No markdown fences.`;
+        } else if (actionMode === "html") {
+          fullPrompt += `\n\nReturn ONLY a complete standalone HTML/CSS/JS interactive study widget (no markdown fences).`;
+        }
+
+        const parts = [{ text: fullPrompt }];
+        if (actionMode === "vision" && lightboxImg?.src?.startsWith("data:image/")) {
+          const [meta, b64] = lightboxImg.src.split(",");
+          const m = meta.match(/data:(image\/[^;]+);base64/);
+          if (m && b64 && !m[1].includes("svg")) parts.push({ inlineData: { mimeType: m[1], data: b64 } });
+        }
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey.trim())}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts }] })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || `Gemini ${res.status}`);
+        const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("\n") || "No response.";
+
+        if (actionMode === "quiz") {
+          try {
+            const parsed = JSON.parse(reply.replace(/```json|```/g, "").trim());
+            if (Array.isArray(parsed) && parsed.length) {
+              const newQuiz = {
+                id: "quiz-" + Date.now(),
+                folderId: activeFolderId,
+                title: `AI Quiz: ${(note?.title || "Study").slice(0, 26)}`,
+                questions: parsed.map((q, idx) => ({ id: idx + 1, ...q }))
+              };
+              vault.quizzes.unshift(newQuiz);
+              saveVault();
+              activeQuizId = newQuiz.id;
+              quizIdx = 0;
+              quizAnswers = {};
+              activeSection = "quiz";
+              aiMessages.push({ role: "assistant", text: `Generated a ${parsed.length}-MCQ quiz and opened it in Flashcards & Quizzes!` });
+              aiLoading = false;
+              renderAll();
+              return;
+            }
+          } catch {}
+        }
+
+        if (actionMode === "html" && reply.includes("<html")) {
+          const code = reply.replace(/```html|```/g, "").trim();
+          const newSb = { id: "sb-" + Date.now(), folderId: activeFolderId, name: "ai_study_widget.html", code };
+          vault.sandboxes.unshift(newSb);
+          saveVault();
+          activeSandboxId = newSb.id;
+          activeSection = "sandbox";
+          aiMessages.push({ role: "assistant", text: "Generated an interactive HTML widget and loaded it into your Sandbox!" });
+          aiLoading = false;
+          renderAll();
+          return;
+        }
+
+        aiMessages.push({ role: "assistant", text: reply });
+      } catch (e) {
+        aiMessages.push({ role: "assistant", text: "Error: " + e.message });
+      } finally {
+        aiLoading = false;
+        renderRightDrawer();
+      }
+    }
+
+    function createQuickNote() {
+      const n = {
+        id: "note-" + Date.now(),
+        folderId: activeFolderId,
+        title: "Untitled Study Note",
+        subtitle: "New Workspace Entry",
+        body: "Start writing your core concepts here...\n\nHighlight any key sentence to mark it in warm amber.",
+        highlights: [],
+        calloutTitle: "Exam Tip",
+        calloutText: "Add a crisp takeaway or mnemonic here.",
+        tags: ["Study"],
+        updatedAt: "Just now"
+      };
+      vault.notes.unshift(n);
+      saveVault();
+      activeNoteId = n.id;
+      activeSection = "notes";
+      renderAll();
+      showToast("Created new editorial note");
+    }
+
+    function highlightSelectedOrFirst() {
+      const note = getActiveNote();
+      if (!note) return;
+      const sel = window.getSelection()?.toString()?.trim();
+      const candidate = sel && sel.length > 3
+        ? sel
+        : note.body.split(/[.।\n]/).map(s => s.trim()).find(s => s.length > 15 && !(note.highlights || []).includes(s));
+      if (!candidate) return showToast("Select any text in the note to highlight it");
+      note.highlights = note.highlights || [];
+      if (note.highlights.includes(candidate)) {
+        note.highlights = note.highlights.filter(h => h !== candidate);
+        showToast("Removed highlight");
+      } else {
+        note.highlights.push(candidate);
+        showToast("Highlighted in warm amber");
+      }
+      saveVault();
+      renderMainStage();
+    }
+
+    // RENDER FUNCTIONS
+    function renderLeftSidebar() {
+      const el = document.getElementById("leftSidebar");
+      if (!leftOpen) { el.classList.add("md:hidden"); return; }
+      el.classList.remove("md:hidden");
+      const sections = [
+        { id: "workspace", label: "Workspace", icon: "layout-grid" },
+        { id: "visuals", label: "Mind-Maps & Visuals", icon: "git-branch" },
+        { id: "notes", label: "Text & Paragraphs", icon: "align-left" },
+        { id: "pdf", label: "PDF Annotation", icon: "file-text" },
+        { id: "sandbox", label: "Interactive HTML Sandboxes", icon: "code-2" },
+        { id: "quiz", label: "Flashcards & Quizzes", icon: "check-square" },
+        { id: "analytics", label: "Study Analytics", icon: "trending-up" }
+      ];
+
+      el.innerHTML = `
+        <div class="space-y-4 overflow-y-auto pr-0.5">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl flex items-center justify-center bg-[var(--ink-primary)] text-[var(--bg-canvas)] shadow-sm">
+                <i data-lucide="hexagon" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="font-editorial text-lg font-semibold leading-none tracking-tight">Oasis</div>
+                <div class="text-[10.5px] font-medium text-[var(--ink-muted)] mt-0.5">Personal Hub v2.4</div>
+              </div>
+            </div>
+            <button data-action="toggle-left" class="p-1.5 rounded-lg hover:bg-[var(--glass-subtle)] text-[var(--ink-muted)]" title="Collapse">
+              <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div>
+            <div class="px-2 mb-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Sections</div>
+            <nav class="space-y-0.5">
+              ${sections.map(s => `
+                <button data-nav="${s.id}" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[12.5px] font-medium transition-all text-left ${
+                  activeSection === s.id ? "bg-[var(--glass-surface-strong)] text-[var(--ink-primary)] shadow-sm border border-[var(--glass-border)]" : "text-[var(--ink-secondary)] hover:bg-[var(--glass-subtle)]"
+                }">
+                  <i data-lucide="${s.icon}" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">${s.label}</span>
+                </button>
+              `).join("")}
+            </nav>
+          </div>
+          <div>
+            <div class="px-2 mb-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Subjects</div>
+            <div class="space-y-0.5">
+              ${vault.folders.map(f => `
+                <button data-folder="${f.id}" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-[12px] font-medium transition-all ${
+                  activeFolderId === f.id ? "bg-[var(--accent-gold-soft)] text-[var(--ink-primary)]" : "text-[var(--ink-secondary)] hover:bg-[var(--glass-subtle)]"
+                }">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background:${f.color}"></span>
+                  <span class="truncate">${escapeHtml(f.name)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-[var(--glass-border-outer)] space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-[var(--accent-gold)] text-[#1A1A1A] flex items-center justify-center text-xs font-bold">M.G.</div>
+              <div>
+                <div class="text-xs font-semibold">Mohit Gurjar</div>
+                <div class="text-[10.5px] px-1.5 py-0.5 rounded-md bg-[var(--accent-gold-soft)] inline-block font-medium mt-0.5">Streak: ${vault.stats?.streakDays || 24} days</div>
+              </div>
+            </div>
+            <button data-action="open-settings" class="p-1.5 rounded-lg hover:bg-[var(--glass-subtle)] text-[var(--ink-muted)]"><i data-lucide="settings" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="px-1">
+            <div class="flex justify-between text-[10px] text-[var(--ink-muted)] mb-1">
+              <span>IndexedDB Vault</span>
+              <span>${vault.notes.length}N · ${vault.images.length}V · ${vault.pdfs.length}P</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-[var(--glass-border-outer)] overflow-hidden">
+              <div class="h-full w-2/5 rounded-full bg-[var(--ink-primary)] opacity-75"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopBar() {
+      const el = document.getElementById("topBar");
+      el.innerHTML = `
+        <div class="flex items-center gap-2 min-w-0">
+          ${!leftOpen ? `<button data-action="toggle-left" class="p-1.5 rounded-lg hover:bg-[var(--glass-subtle)] text-[var(--ink-secondary)]"><i data-lucide="panel-left-open" class="w-4 h-4"></i></button>` : ""}
+          <button data-action="open-search" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] text-[12px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] w-44 sm:w-64 truncate">
+            <i data-lucide="search" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">Search notes, mind-maps, HTML...</span>
+            <kbd class="hidden sm:inline-block ml-auto text-[10px] px-1.5 py-0.5 rounded bg-[var(--glass-surface-strong)] border border-[var(--glass-border-outer)]">⌘K</kbd>
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button data-action="toggle-pomo" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[12px] font-medium border ${pomoRunning ? "bg-[var(--accent-gold-soft)] border-[var(--accent-gold-strong)]" : "bg-[var(--glass-subtle)] border-[var(--glass-border-outer)]"}">
+            <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+            <span>${formatTimer(pomoSec)}</span>
+          </button>
+          <button data-action="sync-drive" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[12px] font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] hover:bg-[var(--glass-surface-strong)]">
+            <span class="w-2 h-2 rounded-full ${driveToken ? "bg-emerald-500" : "bg-amber-500"}"></span>
+            <span>Drive · ${escapeHtml(driveStatus)}</span>
+          </button>
+          <button data-action="toggle-theme" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[12px] font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] hover:bg-[var(--glass-surface-strong)]">
+            <i data-lucide="${theme === "light" ? "moon" : "sun"}" class="w-3.5 h-3.5"></i>
+            <span class="hidden lg:inline">${theme === "light" ? "Day" : "Night"}</span>
+          </button>
+          <button data-action="open-settings" class="p-1.5 rounded-xl bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] hover:bg-[var(--glass-surface-strong)]" title="Settings">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          </button>
+          <button data-action="new-note" class="flex items-center gap-1 px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-[var(--ink-primary)] text-[var(--bg-canvas)] hover:opacity-90">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Add</span>
+          </button>
+          <button data-action="toggle-right" class="p-1.5 rounded-xl border ${rightOpen ? "bg-[var(--accent-gold-soft)] border-[var(--accent-gold-strong)]" : "bg-[var(--glass-subtle)] border-[var(--glass-border-outer)]"}" title="Toggle Gemini AI">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderBreadcrumbs() {
+      const folder = getActiveFolder();
+      const note = getActiveNote();
+      document.getElementById("breadcrumbBar").innerHTML = `
+        <div class="flex items-center gap-1.5 truncate">
+          <button data-nav="workspace" class="hover:text-[var(--ink-primary)]">Workspace</button>
+          <span>/</span><span>${escapeHtml(folder?.name || "")}</span>
+          <span>/</span><span class="font-semibold text-[var(--ink-primary)] truncate">${escapeHtml(note?.title || "")}</span>
+        </div>
+        <div class="flex md:hidden items-center gap-1">
+          ${["workspace", "visuals", "notes", "pdf", "quiz"].map(id => `
+            <button data-nav="${id}" class="px-2 py-0.5 rounded-lg text-[11px] ${activeSection === id ? "bg-[var(--ink-primary)] text-[var(--bg-canvas)]" : "bg-[var(--glass-subtle)]"}">${id}</button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderMainStage() {
+      const stage = document.getElementById("mainStage");
+      const note = getActiveNote();
+      const sb = getActiveSandbox();
+      const quiz = getActiveQuiz();
+      const pdf = getActivePdf();
+
+      if (activeSection === "workspace") {
+        const heroImg = vault.images[0];
+        const thumbs = vault.images.slice(1, 4);
+        const q0 = quiz?.questions?.[0];
+        stage.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 animate-crystal-in">
+            <div class="lg:col-span-5 space-y-3">
+              <section class="rounded-2xl liquid-crystal p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <h2 class="text-[14px] font-semibold">Visual Mind-Maps &amp; Image Notes</h2>
+                  <button data-action="upload-img" class="text-[11.5px] font-medium px-2 py-1 rounded-lg bg-[var(--glass-subtle)]">+ Upload</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  ${["#History", "#Cartography", "#Art"].map(t => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] text-[var(--ink-secondary)]">${t}</span>`).join("")}
+                </div>
+                ${heroImg ? `
+                  <div data-lightbox="${heroImg.id}" class="group cursor-pointer rounded-xl overflow-hidden border border-[var(--glass-border-outer)] bg-[var(--glass-surface-strong)]">
+                    <img src="${heroImg.src}" alt="${escapeHtml(heroImg.title)}" class="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+                    <div class="p-3">
+                      <div class="text-[13px] font-semibold">${escapeHtml(heroImg.title)}</div>
+                      <div class="text-[11.5px] text-[var(--ink-secondary)] mt-0.5">${escapeHtml(heroImg.caption)}</div>
+                    </div>
+                  </div>
+                ` : ""}
+              </section>
+              <section class="rounded-2xl liquid-crystal p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                  <h3 class="text-[13.5px] font-semibold">Image Notes</h3>
+                  <button data-nav="visuals" class="text-[11.5px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">View Gallery →</button>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  ${thumbs.map(img => `
+                    <div data-lightbox="${img.id}" class="cursor-pointer rounded-xl overflow-hidden border border-[var(--glass-border-outer)] bg-[var(--glass-surface-strong)] hover:shadow-md transition-all">
+                      <img src="${img.src}" alt="${escapeHtml(img.title)}" class="w-full h-20 object-cover" />
+                      <div class="p-1.5">
+                        <div class="text-[10.5px] font-medium truncate">${escapeHtml(img.title)}</div>
+                        <div class="flex items-center justify-between mt-1">
+                          <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-[var(--glass-subtle)] text-[var(--ink-muted)]">${escapeHtml(img.tags?.[0] || "Note")}</span>
+                          <i data-lucide="zoom-in" class="w-3 h-3 text-[var(--ink-muted)]"></i>
+                        </div>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+            </div>
+
+            <div class="lg:col-span-4">
+              ${note ? `
+                <article class="rounded-2xl liquid-crystal p-5 space-y-3.5 h-full flex flex-col justify-between">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between text-[11.5px] text-[var(--ink-muted)]">
+                      <span class="font-medium">${escapeHtml(note.subtitle)}</span>
+                      <span>${escapeHtml(note.updatedAt)}</span>
+                    </div>
+                    <h1 class="font-editorial text-2xl sm:text-[28px] font-semibold leading-tight tracking-tight">${escapeHtml(note.title)}</h1>
+                    <div class="text-[13.5px] leading-relaxed text-[var(--ink-secondary)] editorial-dropcap">${highlightBodyHtml(note.body, note.highlights)}</div>
+                    ${note.calloutText ? `
+                      <div class="rounded-xl p-3.5 bg-[var(--glass-surface-strong)] border border-[var(--glass-border-outer)] flex gap-2.5 items-start">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--accent-gold-strong)] mt-0.5 shrink-0"></i>
+                        <div class="text-[12.5px] leading-relaxed">
+                          <span class="font-semibold">${escapeHtml(note.calloutTitle)}: </span>
+                          <span class="text-[var(--ink-secondary)]">${escapeHtml(note.calloutText)}</span>
+                        </div>
+                      </div>
+                    ` : ""}
+                  </div>
+                  <div class="pt-3 border-t border-[var(--glass-border-outer)] flex flex-wrap gap-1.5">
+                    <button data-action="highlight-note" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium bg-[var(--accent-gold-soft)]"><i data-lucide="highlighter" class="w-3 h-3"></i> Highlight</button>
+                    <button data-nav="notes" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)]"><i data-lucide="edit-3" class="w-3 h-3"></i> Edit Note</button>
+                    <button data-nav="pdf" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)]"><i data-lucide="link-2" class="w-3 h-3"></i> Link PDF</button>
+                    <button data-ai="quiz" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)]"><i data-lucide="layers" class="w-3 h-3"></i> Generate Quiz</button>
+                  </div>
+                </article>
+              ` : ""}
+            </div>
+
+            <div class="lg:col-span-3 space-y-3">
+              ${sb ? `
+                <section class="rounded-2xl liquid-crystal p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-[13px] font-semibold">Interactive HTML</h3>
+                    <button data-nav="sandbox" class="text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">Open Editor →</button>
+                  </div>
+                  <div class="text-[11px] font-mono-code text-[var(--ink-muted)] truncate">${escapeHtml(sb.name)}</div>
+                  <iframe title="Sandbox Preview" sandbox="allow-scripts" srcdoc="${escapeHtml(sb.code)}" class="w-full h-44 rounded-xl border border-[var(--glass-border-outer)] bg-white"></iframe>
+                </section>
+              ` : ""}
+              ${q0 ? `
+                <section class="rounded-2xl liquid-crystal p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-[13px] font-semibold">Embedded Practice</h3>
+                    <button data-nav="quiz" class="text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">Full Quiz →</button>
+                  </div>
+                  <div class="text-[12px] font-medium leading-snug">${escapeHtml(q0.q)}</div>
+                  <div class="space-y-1.5">
+                    ${q0.options.slice(0, 3).map((opt, idx) => {
+                      const picked = quizAnswers[q0.id] === idx;
+                      const isRight = idx === q0.ans;
+                      const cls = picked ? (isRight ? "bg-emerald-500/15 border-emerald-500 font-semibold" : "bg-rose-500/15 border-rose-500") : "bg-[var(--glass-subtle)] border-[var(--glass-border-outer)] hover:bg-[var(--glass-surface-strong)]";
+                      return `<button data-qpick="${q0.id}:${idx}" class="w-full text-left px-2.5 py-1.5 rounded-xl text-[11.5px] border ${cls}">${escapeHtml(opt)}</button>`;
+                    }).join("")}
+                  </div>
+                </section>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      } else if (activeSection === "visuals") {
+        stage.innerHTML = `
+          <div class="space-y-3 animate-crystal-in">
+            <div class="rounded-2xl liquid-crystal p-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-editorial text-xl font-semibold">Visual Mind-Maps &amp; Image Notes</h2>
+                <p class="text-[12px] text-[var(--ink-muted)]">Click any diagram or handwritten note to open zoomable lightbox &amp; Gemini Vision OCR.</p>
+              </div>
+              <button data-action="upload-img" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold bg-[var(--ink-primary)] text-[var(--bg-canvas)]">Upload Image Note</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${vault.images.map(img => `
+                <div data-lightbox="${img.id}" class="group cursor-pointer rounded-2xl liquid-crystal overflow-hidden hover:shadow-lg transition-all">
+                  <img src="${img.src}" alt="${escapeHtml(img.title)}" class="w-full h-48 object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+                  <div class="p-3.5">
+                    <h3 class="text-[13.5px] font-semibold truncate">${escapeHtml(img.title)}</h3>
+                    <p class="text-[12px] text-[var(--ink-secondary)] mt-1">${escapeHtml(img.caption)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (activeSection === "notes" && note) {
+        stage.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 animate-crystal-in">
+            <div class="lg:col-span-4 rounded-2xl liquid-crystal p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">All Notes (${vault.notes.length})</span>
+                <button data-action="new-note" class="text-xs font-semibold px-2 py-1 rounded-lg bg-[var(--ink-primary)] text-[var(--bg-canvas)]">+ New</button>
+              </div>
+              ${vault.notes.map(n => `
+                <button data-picknote="${n.id}" class="w-full text-left p-3 rounded-xl border ${n.id === note.id ? "bg-[var(--glass-surface-strong)] border-[var(--accent-gold-strong)]" : "bg-[var(--glass-subtle)] border-[var(--glass-border-outer)]"}">
+                  <div class="font-editorial text-[15px] font-semibold truncate">${escapeHtml(n.title)}</div>
+                  <div class="text-[11px] text-[var(--ink-muted)] mt-0.5 truncate">${escapeHtml(n.subtitle)} · ${escapeHtml(n.updatedAt)}</div>
+                </button>
+              `).join("")}
+            </div>
+            <div class="lg:col-span-8 rounded-2xl liquid-crystal p-5 space-y-3">
+              <input id="noteTitleInput" value="${escapeHtml(note.title)}" class="w-full bg-transparent font-editorial text-2xl sm:text-3xl font-semibold outline-none border-b border-transparent focus:border-[var(--accent-gold-strong)] pb-1" />
+              <input id="noteSubInput" value="${escapeHtml(note.subtitle)}" class="w-full bg-transparent text-xs font-medium text-[var(--ink-muted)] outline-none" />
+              <textarea id="noteBodyInput" rows="9" class="w-full rounded-xl p-3.5 bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] text-[14px] leading-relaxed outline-none">${escapeHtml(note.body)}</textarea>
+              <div class="flex flex-wrap gap-2">
+                <button data-action="highlight-note" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--accent-gold-soft)]">Highlight Selected</button>
+                <button data-ai="summarize" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)]">✨ Gemini Summarize</button>
+                <button data-ai="hinglish" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)]">🇮🇳 Hinglish Simplify</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeSection === "pdf") {
+        stage.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 animate-crystal-in">
+            <div class="lg:col-span-7 rounded-2xl liquid-crystal p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <select id="pdfSelect" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] max-w-[210px]">
+                    ${vault.pdfs.map(p => `<option value="${p.id}" ${p.id === pdf?.id ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("")}
+                  </select>
+                  <button data-action="upload-pdf" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--ink-primary)] text-[var(--bg-canvas)]">+ Import PDF</button>
+                </div>
+                ${pdfDoc ? `
+                  <div class="flex items-center gap-1.5 text-xs">
+                    <button data-pdf="prev" class="px-2 py-1 rounded-lg bg-[var(--glass-subtle)]">Prev</button>
+                    <span>${pdfPage} / ${pdfDoc.numPages}</span>
+                    <button data-pdf="next" class="px-2 py-1 rounded-lg bg-[var(--glass-subtle)]">Next</button>
+                  </div>
+                ` : ""}
+              </div>
+              ${pdf?.dataUrl ? `<div class="overflow-auto max-h-[60vh] rounded-xl border border-[var(--glass-border-outer)] bg-black/5 flex justify-center p-2"><canvas id="pdfCanvas" class="max-w-full rounded shadow"></canvas></div>` : `
+                <div class="p-5 rounded-xl bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] space-y-2">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Extracted PDF Text Preview</div>
+                  <p class="text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">${escapeHtml(pdf?.extractedText || "")}</p>
+                </div>
+              `}
+            </div>
+            <div class="lg:col-span-5 rounded-2xl liquid-crystal p-4 space-y-3">
+              <h3 class="font-editorial text-lg font-semibold">Split-Screen Notes &amp; PDF AI Q&amp;A</h3>
+              <textarea id="noteBodyInput" rows="8" class="w-full rounded-xl p-3 bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] text-[13px] leading-relaxed outline-none">${escapeHtml(note?.body || "")}</textarea>
+              <div class="flex flex-wrap gap-2">
+                <button data-ai="pdf-sum" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--accent-gold-soft)]">✨ Ask Gemini about PDF</button>
+                <button data-ai="quiz" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)]">Generate PDF Quiz</button>
+              </div>
+            </div>
+          </div>
+        `;
+        if (pdfDoc) renderPdfCanvas();
+      } else if (activeSection === "sandbox" && sb) {
+        stage.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 animate-crystal-in">
+            <div class="lg:col-span-6 rounded-2xl liquid-crystal p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <select id="sandboxSelect" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)]">
+                  ${vault.sandboxes.map(s => `<option value="${s.id}" ${s.id === sb.id ? "selected" : ""}>${escapeHtml(s.name)}</option>`).join("")}
+                </select>
+                <div class="flex gap-1.5">
+                  <button data-action="upload-html" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)]">Upload .html</button>
+                  <button data-ai="html" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--ink-primary)] text-[var(--bg-canvas)]">✨ AI Widget</button>
+                </div>
+              </div>
+              <textarea id="sandboxCodeInput" rows="15" class="w-full rounded-xl p-3 bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] font-mono-code text-[11.5px] leading-relaxed outline-none">${escapeHtml(sb.code)}</textarea>
+            </div>
+            <div class="lg:col-span-6 rounded-2xl liquid-crystal p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold">Live Sandboxed Preview</span><span class="text-[11px] text-[var(--ink-muted)] font-mono-code">${escapeHtml(sb.name)}</span></div>
+              <iframe id="sandboxFrame" title="HTML Sandbox" sandbox="allow-scripts" srcdoc="${escapeHtml(sb.code)}" class="w-full flex-1 min-h-[360px] rounded-xl border border-[var(--glass-border-outer)] bg-white"></iframe>
+            </div>
+          </div>
+        `;
+      } else if (activeSection === "quiz" && quiz) {
+        const q = quiz.questions[quizIdx];
+        const chosen = q ? quizAnswers[q.id] : undefined;
+        stage.innerHTML = `
+          <div class="space-y-3 animate-crystal-in">
+            <div class="rounded-2xl liquid-crystal p-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <select id="quizSelect" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)]">
+                  ${vault.quizzes.map(qz => `<option value="${qz.id}" ${qz.id === quiz.id ? "selected" : ""}>${escapeHtml(qz.title)}</option>`).join("")}
+                </select>
+                <div class="flex rounded-xl bg-[var(--glass-subtle)] p-0.5 border border-[var(--glass-border-outer)] text-xs">
+                  <button data-qtab="take" class="px-2.5 py-1 rounded-lg ${quizTab === "take" ? "bg-[var(--ink-primary)] text-[var(--bg-canvas)] font-semibold" : ""}">Quiz</button>
+                  <button data-qtab="flashcards" class="px-2.5 py-1 rounded-lg ${quizTab === "flashcards" ? "bg-[var(--ink-primary)] text-[var(--bg-canvas)] font-semibold" : ""}">Flashcards</button>
+                  <button data-qtab="mistakes" class="px-2.5 py-1 rounded-lg ${quizTab === "mistakes" ? "bg-[var(--ink-primary)] text-[var(--bg-canvas)] font-semibold" : ""}">Mistakes (${vault.mistakes.length})</button>
+                </div>
+              </div>
+              <button data-ai="quiz" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--ink-primary)] text-[var(--bg-canvas)]">✨ AI Generate 5 MCQs</button>
+            </div>
+            ${quizTab === "take" && q ? `
+              <div class="rounded-2xl liquid-crystal p-5 space-y-4">
+                <div class="text-xs text-[var(--ink-muted)]">Question ${quizIdx + 1} of ${quiz.questions.length}</div>
+                <h3 class="font-editorial text-xl font-medium">${escapeHtml(q.q)}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${q.options.map((opt, idx) => {
+                    let cls = "bg-[var(--glass-subtle)] border-[var(--glass-border-outer)] hover:bg-[var(--glass-surface-strong)]";
+                    if (chosen !== undefined) {
+                      if (idx === q.ans) cls = "bg-emerald-500/15 border-emerald-500 font-semibold";
+                      else if (chosen === idx) cls = "bg-rose-500/15 border-rose-500";
+                    }
+                    return `<button data-qpick="${q.id}:${idx}" class="p-3 rounded-xl border text-left text-[13px] ${cls}"><b>${["A","B","C","D"][idx]}.</b> ${escapeHtml(opt)}</button>`;
+                  }).join("")}
+                </div>
+                ${chosen !== undefined ? `<div class="p-3.5 rounded-xl bg-[var(--accent-gold-soft)] text-[12.5px]"><b>Explanation:</b> ${escapeHtml(q.exp)}</div>` : ""}
+                <div class="flex justify-between pt-2">
+                  <button data-qnav="prev" class="px-3 py-1.5 rounded-xl text-xs bg-[var(--glass-subtle)]">← Previous</button>
+                  <button data-qnav="next" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--ink-primary)] text-[var(--bg-canvas)]">Next →</button>
+                </div>
+              </div>
+            ` : quizTab === "flashcards" && q ? `
+              <div class="rounded-2xl liquid-crystal p-6 text-center space-y-4">
+                <div data-action="flip-card" class="cursor-pointer min-h-[200px] rounded-2xl bg-[var(--glass-surface-strong)] border border-[var(--glass-border)] p-6 flex flex-col items-center justify-center">
+                  <div class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] mb-2">${flashFlipped ? "Answer & Explanation" : "Flashcard Front (Click to Flip)"}</div>
+                  <div class="font-editorial text-xl font-medium max-w-xl">${escapeHtml(flashFlipped ? `${q.options[q.ans]} — ${q.exp}` : q.q)}</div>
+                </div>
+                <div class="flex justify-center gap-2">
+                  <button data-qnav="prev" class="px-3.5 py-1.5 rounded-xl text-xs bg-[var(--glass-subtle)]">← Prev</button>
+                  <button data-qnav="next" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--ink-primary)] text-[var(--bg-canvas)]">Next →</button>
+                </div>
+              </div>
+            ` : `
+              <div class="rounded-2xl liquid-crystal p-4 space-y-2.5">
+                <div class="flex items-center justify-between"><h3 class="font-editorial text-lg font-semibold">Mistake Notebook</h3></div>
+                ${vault.mistakes.length === 0 ? `<p class="text-xs text-[var(--ink-muted)] py-6 text-center">No wrong answers logged yet.</p>` : vault.mistakes.map(m => `
+                  <div class="p-3 rounded-xl bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] space-y-1">
+                    <div class="text-xs font-semibold">${escapeHtml(m.q)}</div>
+                    <div class="text-[11.5px] text-emerald-600">Correct: ${escapeHtml(m.options[m.ans])}</div>
+                    <div class="text-[11.5px] text-[var(--ink-secondary)]">${escapeHtml(m.exp)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        `;
+      } else if (activeSection === "analytics") {
+        stage.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-crystal-in">
+            ${[
+              { label: "Study Streak", val: `${vault.stats?.streakDays || 24} Days`, icon: "flame" },
+              { label: "Editorial Notes", val: vault.notes.length, icon: "file-text" },
+              { label: "Visual Mind-Maps", val: vault.images.length, icon: "image" },
+              { label: "Mistake Notebook", val: vault.mistakes.length, icon: "alert-circle" }
+            ].map(c => `
+              <div class="rounded-2xl liquid-crystal p-4 space-y-1">
+                <div class="flex items-center justify-between text-[var(--ink-muted)] text-xs"><span>${c.label}</span><i data-lucide="${c.icon}" class="w-3.5 h-3.5"></i></div>
+                <div class="font-editorial text-2xl font-semibold">${c.val}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function renderRightDrawer() {
+      const el = document.getElementById("rightDrawer");
+      if (!rightOpen) { el.classList.add("lg:hidden"); return; }
+      el.classList.remove("lg:hidden");
+      const note = getActiveNote();
+      const pdf = getActivePdf();
+      el.innerHTML = `
+        <div class="flex flex-col min-h-0 flex-1 gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-sky-500"></i>
+              <div>
+                <div class="text-[13.5px] font-semibold leading-none">Gemini</div>
+                <div class="text-[10.5px] text-[var(--ink-muted)] mt-0.5">Study Assistant · gemini-2.5-flash</div>
+              </div>
+            </div>
+            <button data-action="toggle-right" class="p-1 rounded-lg hover:bg-[var(--glass-subtle)] text-[var(--ink-muted)]"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] text-[11px] text-[var(--ink-secondary)] truncate">
+            Linked: ${escapeHtml((note?.title || "").slice(0, 18))} · ${escapeHtml((pdf?.name || "").slice(0, 14))}
+          </div>
+          <div>
+            <div class="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--ink-muted)] mb-1.5">Quick Action Prompt</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button data-ai="summarize" class="px-2.5 py-1 rounded-full text-[11px] bg-[var(--glass-surface-strong)] border border-[var(--glass-border-outer)]">✦ Summarize</button>
+              <button data-ai="hinglish" class="px-2.5 py-1 rounded-full text-[11px] bg-[var(--glass-surface-strong)] border border-[var(--glass-border-outer)]">✦ Hinglish</button>
+              <button data-ai="dates" class="px-2.5 py-1 rounded-full text-[11px] bg-[var(--glass-surface-strong)] border border-[var(--glass-border-outer)]">✦ Key Dates</button>
+              <button data-ai="quiz" class="px-2.5 py-1 rounded-full text-[11px] bg-[var(--glass-surface-strong)] border border-[var(--glass-border-outer)]">✦ Create 5 MCQs</button>
+            </div>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto space-y-2 pr-0.5">
+            ${aiMessages.map(m => `
+              <div class="p-2.5 rounded-xl text-[12px] leading-relaxed whitespace-pre-wrap ${m.role === "user" ? "bg-[var(--accent-gold-soft)] ml-5 font-medium" : "bg-[var(--glass-surface-strong)] border border-[var(--glass-border-outer)]"}">${escapeHtml(m.text)}</div>
+            `).join("")}
+            ${aiLoading ? `<div class="text-[11.5px] text-[var(--ink-muted)] px-2">Gemini is thinking...</div>` : ""}
+          </div>
+        </div>
+        <form id="aiForm" class="pt-2.5 border-t border-[var(--glass-border-outer)] flex items-center gap-1.5">
+          <input id="aiInput" placeholder="Ask Gemini about notes, PDFs..." class="flex-1 px-3 py-2 rounded-xl bg-[var(--glass-surface-strong)] border border-[var(--glass-border-outer)] text-[12px] outline-none" />
+          <button type="submit" class="p-2 rounded-xl bg-[var(--ink-primary)] text-[var(--bg-canvas)]"><i data-lucide="send" class="w-3.5 h-3.5"></i></button>
+        </form>
+      `;
+    }
+
+    function renderDock() {
+      const items = [
+        { label: "Quick Note", icon: "pen-line", action: "new-note" },
+        { label: "Image Upload", icon: "image", action: "upload-img" },
+        { label: "PDF Import", icon: "file-text", action: "upload-pdf" },
+        { label: "HTML Runner", icon: "code-2", nav: "sandbox" },
+        { label: "Quiz Maker", icon: "check-circle-2", nav: "quiz" },
+        { label: "Search", icon: "search", action: "open-search" }
+      ];
+      document.getElementById("bottomDock").innerHTML = items.map(it => `
+        <button ${it.action ? `data-action="${it.action}"` : `data-nav="${it.nav}"`} class="flex flex-col items-center gap-0.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl hover:bg-[var(--accent-gold-soft)] transition-all">
+          <i data-lucide="${it.icon}" class="w-4 h-4"></i>
+          <span class="text-[10px] font-medium whitespace-nowrap">${it.label}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderModal() {
+      const root = document.getElementById("modalRoot");
+      if (!modalMode) { root.innerHTML = ""; return; }
+
+      if (modalMode === "settings") {
+        root.innerHTML = `
+          <div data-action="close-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+            <div data-stop="1" class="w-full max-w-lg rounded-2xl liquid-crystal-strong p-5 space-y-4 animate-crystal-in">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-xl font-semibold">Oasis Cloud &amp; AI Settings</h2>
+                <button data-action="close-modal" class="p-1 rounded-lg hover:bg-[var(--glass-subtle)]"><i data-lucide="x" class="w-4 h-4"></i></button>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label class="text-xs font-semibold">Google OAuth Client ID (for Drive Sync)</label>
+                  <input id="clientIdInput" value="${escapeHtml(googleClientId)}" placeholder="123456789-xxxx.apps.googleusercontent.com" class="w-full mt-1 px-3 py-2 rounded-xl bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] text-xs outline-none" />
+                </div>
+                <div>
+                  <label class="text-xs font-semibold">Gemini API Key (gemini-2.5-flash)</label>
+                  <input id="geminiKeyInput" type="password" value="${escapeHtml(geminiApiKey)}" placeholder="AIzaSy..." class="w-full mt-1 px-3 py-2 rounded-xl bg-[var(--glass-subtle)] border border-[var(--glass-border-outer)] text-xs outline-none" />
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button data-action="save-settings" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--ink-primary)] text-[var(--bg-canvas)]">Save Settings</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (modalMode === "search") {
+        const q = searchQuery.trim().toLowerCase();
+        const matches = [];
+        if (q) {
+          vault.notes.forEach(n => { if (n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q)) matches.push({ type: "Note", title: n.title, nav: "notes", id: n.id }); });
+          vault.images.forEach(im => { if (im.title.toLowerCase().includes(q)) matches.push({ type: "Visual", title: im.title, lightbox: im.id }); });
+          vault.quizzes.forEach(qz => { if (qz.title.toLowerCase().includes(q)) matches.push({ type: "Quiz", title: qz.title, nav: "quiz", id: qz.id }); });
+        }
+        root.innerHTML = `
+          <div data-action="close-modal" class="fixed inset-0 z-50 bg-black/35 backdrop-blur-sm flex items-start justify-center pt-20 p-4">
+            <div data-stop="1" class="w-full max-w-lg rounded-2xl liquid-crystal-strong p-4 space-y-3 animate-crystal-in">
+              <div class="flex items-center gap-2 border-b border-[var(--glass-border-outer)] pb-2.5">
+                <i data-lucide="search" class="w-4 h-4 text-[var(--ink-muted)]"></i>
+                <input id="globalSearchInput" value="${escapeHtml(searchQuery)}" placeholder="Search notes, mind-maps, quizzes..." class="flex-1 bg-transparent text-sm outline-none" />
+                <button data-action="close-modal" class="text-xs text-[var(--ink-muted)]">ESC</button>
+              </div>
+              <div class="max-h-64 overflow-y-auto space-y-1">
+                ${matches.length ? matches.map(m => `<button ${m.lightbox ? `data-lightbox="${m.lightbox}"` : `data-nav="${m.nav}"`} class="w-full text-left p-2 rounded-xl hover:bg-[var(--accent-gold-soft)] flex justify-between text-xs"><span>${escapeHtml(m.title)}</span><span class="text-[10px] opacity-70">${m.type}</span></button>`).join("") : `<div class="text-xs text-[var(--ink-muted)] py-4 text-center">${q ? "No matches found." : "Type to search your Oasis Vault."}</div>`}
+              </div>
+            </div>
+          </div>
+        `;
+        setTimeout(() => document.getElementById("globalSearchInput")?.focus(), 20);
+      } else if (modalMode === "lightbox" && lightboxImg) {
+        root.innerHTML = `
+          <div data-action="close-modal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-center justify-center p-4">
+            <div data-stop="1" class="w-full max-w-5xl h-[82vh] rounded-2xl liquid-crystal-strong overflow-hidden grid grid-cols-1 md:grid-cols-12 animate-crystal-in">
+              <div class="md:col-span-8 bg-black/15 flex items-center justify-center overflow-auto p-4 relative">
+                <img src="${lightboxImg.src}" alt="${escapeHtml(lightboxImg.title)}" style="transform:scale(${lightboxZoom});transition:transform 0.2s" class="max-h-full max-w-full rounded-xl shadow-lg" />
+                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 px-3 py-1 rounded-xl liquid-crystal text-xs">
+                  <button data-zoom="-0.2" class="font-bold">-</button><span>${Math.round(lightboxZoom * 100)}%</span><button data-zoom="0.2" class="font-bold">+</button>
+                </div>
+              </div>
+              <div class="md:col-span-4 p-5 flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between"><h3 class="font-editorial text-xl font-semibold">${escapeHtml(lightboxImg.title)}</h3><button data-action="close-modal"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+                  <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">${escapeHtml(lightboxImg.caption)}</p>
+                </div>
+                <button data-ai="vision" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-[var(--ink-primary)] text-[var(--bg-canvas)]">✨ OCR &amp; Explain with Gemini Vision</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function renderPdfCanvas() {
+      const canvas = document.getElementById("pdfCanvas");
+      if (!pdfDoc || !canvas) return;
+      const page = await pdfDoc.getPage(pdfPage);
+      const viewport = page.getViewport({ scale: pdfScale });
+      canvas.height = viewport.height;
+      canvas.width = viewport.width;
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+    }
+
+    function renderAll() {
+      document.documentElement.setAttribute("data-theme", theme);
+      renderLeftSidebar();
+      renderTopBar();
+      renderBreadcrumbs();
+      renderMainStage();
+      renderRightDrawer();
+      renderDock();
+      renderModal();
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+    }
+
+    // Event Delegation
+    document.addEventListener("click", (e) => {
+      const stop = e.target.closest("[data-stop]");
+      const actEl = e.target.closest("[data-action]");
+      if (actEl) {
+        const a = actEl.dataset.action;
+        if (a === "toggle-left") { leftOpen = !leftOpen; renderAll(); }
+        else if (a === "toggle-right") { rightOpen = !rightOpen; renderAll(); }
+        else if (a === "toggle-theme") { theme = theme === "light" ? "dark" : "light"; try { localStorage.setItem("oasis_theme", theme); } catch {} renderAll(); }
+        else if (a === "open-settings") { modalMode = "settings"; renderModal(); if (window.lucide?.createIcons) window.lucide.createIcons(); }
+        else if (a === "open-search") { modalMode = "search"; searchQuery = ""; renderModal(); if (window.lucide?.createIcons) window.lucide.createIcons(); }
+        else if (a === "close-modal") { if (!stop || actEl.closest("[data-stop]") === null || actEl.tagName === "BUTTON") { modalMode = null; renderModal(); } }
+        else if (a === "save-settings") {
+          googleClientId = document.getElementById("clientIdInput")?.value?.trim() || "";
+          geminiApiKey = document.getElementById("geminiKeyInput")?.value?.trim() || "";
+          try { localStorage.setItem("oasis_google_client_id", googleClientId); localStorage.setItem("oasis_gemini_api_key", geminiApiKey); } catch {}
+          modalMode = null; renderModal(); showToast("Settings saved locally!");
+        }
+        else if (a === "new-note") createQuickNote();
+        else if (a === "highlight-note") highlightSelectedOrFirst();
+        else if (a === "upload-img") document.getElementById("imgUploadInput").click();
+        else if (a === "upload-pdf") document.getElementById("pdfUploadInput").click();
+        else if (a === "upload-html") document.getElementById("htmlUploadInput").click();
+        else if (a === "sync-drive") connectAndSyncDrive();
+        else if (a === "flip-card") { flashFlipped = !flashFlipped; renderMainStage(); }
+        else if (a === "toggle-pomo") {
+          pomoRunning = !pomoRunning;
+          clearInterval(pomoInterval);
+          if (pomoRunning) {
+            pomoInterval = setInterval(() => {
+              if (pomoSec > 1) { pomoSec--; renderTopBar(); if (window.lucide?.createIcons) window.lucide.createIcons(); }
+              else { clearInterval(pomoInterval); pomoRunning = false; pomoSec = 25 * 60; showToast("Pomodoro complete!"); renderTopBar(); }
+            }, 1000);
+          }
+          renderTopBar();
+          if (window.lucide?.createIcons) window.lucide.createIcons();
+        }
+        return;
+      }
+
+      const navEl = e.target.closest("[data-nav]");
+      if (navEl) { activeSection = navEl.dataset.nav; modalMode = null; renderAll(); return; }
+
+      const folderEl = e.target.closest("[data-folder]");
+      if (folderEl) {
+        activeFolderId = folderEl.dataset.folder;
+        const m = vault.notes.find(n => n.folderId === activeFolderId);
+        if (m) activeNoteId = m.id;
+        renderAll();
+        return;
+      }
+
+      const pickNoteEl = e.target.closest("[data-picknote]");
+      if (pickNoteEl) { activeNoteId = pickNoteEl.dataset.picknote; renderAll(); return; }
+
+      const lbEl = e.target.closest("[data-lightbox]");
+      if (lbEl) {
+        lightboxImg = vault.images.find(i => i.id === lbEl.dataset.lightbox);
+        lightboxZoom = 1;
+        modalMode = "lightbox";
+        renderModal();
+        if (window.lucide?.createIcons) window.lucide.createIcons();
+        return;
+      }
+
+      const zoomEl = e.target.closest("[data-zoom]");
+      if (zoomEl) { lightboxZoom = Math.min(2.6, Math.max(0.6, lightboxZoom + Number(zoomEl.dataset.zoom))); renderModal(); return; }
+
+      const qPickEl = e.target.closest("[data-qpick]");
+      if (qPickEl) {
+        const [qid, optIdx] = qPickEl.dataset.qpick.split(":").map(Number);
+        const quiz = getActiveQuiz();
+        const q = quiz?.questions?.find(x => x.id === qid);
+        if (q) {
+          quizAnswers[q.id] = optIdx;
+          if (optIdx !== q.ans && !vault.mistakes.some(m => m.q === q.q)) {
+            vault.mistakes.unshift({ ...q, yourAns: optIdx });
+            saveVault();
+          }
+          renderMainStage();
+        }
+        return;
+      }
+
+      const qTabEl = e.target.closest("[data-qtab]");
+      if (qTabEl) { quizTab = qTabEl.dataset.qtab; renderMainStage(); return; }
+
+      const qNavEl = e.target.closest("[data-qnav]");
+      if (qNavEl) {
+        const quiz = getActiveQuiz();
+        if (qNavEl.dataset.qnav === "prev" && quizIdx > 0) quizIdx--;
+        if (qNavEl.dataset.qnav === "next" && quizIdx < quiz.questions.length - 1) quizIdx++;
+        flashFlipped = false;
+        renderMainStage();
+        return;
+      }
+
+      const pdfBtn = e.target.closest("[data-pdf]");
+      if (pdfBtn && pdfDoc) {
+        if (pdfBtn.dataset.pdf === "prev" && pdfPage > 1) pdfPage--;
+        if (pdfBtn.dataset.pdf === "next" && pdfPage < pdfDoc.numPages) pdfPage++;
+        renderMainStage();
+        return;
+      }
+
+      const aiBtn = e.target.closest("[data-ai]");
+      if (aiBtn) {
+        const mode = aiBtn.dataset.ai;
+        if (mode === "summarize") runGeminiAction("Summarize the active note into crisp bullet points.");
+        else if (mode === "hinglish") runGeminiAction("Simplify the active note in Hinglish/Hindi for fast exam revision.");
+        else if (mode === "dates") runGeminiAction("Extract all key dates, numbers, and high-yield exam facts.");
+        else if (mode === "quiz") runGeminiAction("Create 5 MCQs from the current study topic.", "quiz");
+        else if (mode === "html") runGeminiAction("Generate a standalone interactive HTML study widget for this topic.", "html");
+        else if (mode === "pdf-sum") runGeminiAction(`Summarize the 5 most important exam facts from ${getActivePdf()?.name}.`);
+        else if (mode === "vision") { modalMode = null; renderModal(); rightOpen = true; runGeminiAction(`OCR and explain ${lightboxImg?.title} in detail.`, "vision"); }
+      }
+    });
+
+    document.addEventListener("input", (e) => {
+      if (e.target.id === "noteTitleInput") { getActiveNote().title = e.target.value; saveVault(); }
+      else if (e.target.id === "noteSubInput") { getActiveNote().subtitle = e.target.value; saveVault(); }
+      else if (e.target.id === "noteBodyInput") { getActiveNote().body = e.target.value; saveVault(); }
+      else if (e.target.id === "sandboxCodeInput") {
+        const sb = getActiveSandbox();
+        sb.code = e.target.value;
+        saveVault();
+        const fr = document.getElementById("sandboxFrame");
+        if (fr) fr.srcdoc = sb.code;
+      }
+      else if (e.target.id === "globalSearchInput") { searchQuery = e.target.value; renderModal(); }
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target.id === "pdfSelect") {
+        activePdfId = e.target.value;
+        const p = getActivePdf();
+        if (p?.dataUrl && window.pdfjsLib) {
+          window.pdfjsLib.getDocument(p.dataUrl).promise.then(d => { pdfDoc = d; pdfPage = 1; renderMainStage(); });
+        } else { pdfDoc = null; renderMainStage(); }
+      }
+      else if (e.target.id === "sandboxSelect") { activeSandboxId = e.target.value; renderMainStage(); }
+      else if (e.target.id === "quizSelect") { activeQuizId = e.target.value; quizIdx = 0; quizAnswers = {}; renderMainStage(); }
+    });
+
+    document.addEventListener("submit", (e) => {
+      if (e.target.id === "aiForm") {
+        e.preventDefault();
+        const inp = document.getElementById("aiInput");
+        if (inp && inp.value.trim()) runGeminiAction(inp.value);
+      }
+    });
+
+    document.getElementById("imgUploadInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        vault.images.unshift({ id: "img-" + Date.now(), folderId: activeFolderId, title: file.name, caption: "Uploaded visual note.", tags: ["Uploaded"], src: r.result });
+        saveVault();
+        activeSection = "visuals";
+        renderAll();
+        showToast("Added " + file.name);
+      };
+      r.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("pdfUploadInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        const dataUrl = r.result;
+        let text = "";
+        let pages = 1;
+        if (window.pdfjsLib) {
+          try {
+            const doc = await window.pdfjsLib.getDocument(dataUrl).promise;
+            pages = doc.numPages;
+            pdfDoc = doc;
+            pdfPage = 1;
+            const chunks = [];
+            for (let i = 1; i <= Math.min(pages, 6); i++) {
+              const pg = await doc.getPage(i);
+              const tc = await pg.getTextContent();
+              chunks.push(`[Page ${i}] ` + tc.items.map(it => it.str).join(" "));
+            }
+            text = chunks.join("\n\n");
+          } catch {}
+        }
+        const np = { id: "pdf-" + Date.now(), folderId: activeFolderId, name: file.name, pageCount: pages, extractedText: text.slice(0, 15000), dataUrl };
+        vault.pdfs.unshift(np);
+        activePdfId = np.id;
+        saveVault();
+        activeSection = "pdf";
+        renderAll();
+        showToast("Imported " + file.name);
+      };
+      r.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("htmlUploadInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const ns = { id: "sb-" + Date.now(), folderId: activeFolderId, name: file.name, code: String(r.result) };
+        vault.sandboxes.unshift(ns);
+        activeSandboxId = ns.id;
+        saveVault();
+        activeSection = "sandbox";
+        renderAll();
+        showToast("Loaded " + file.name);
+      };
+      r.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        modalMode = modalMode === "search" ? null : "search";
+        renderModal();
+        if (window.lucide?.createIcons) window.lucide.createIcons();
+      } else if (e.key === "Escape" && modalMode) {
+        modalMode = null;
+        renderModal();
+      }
+    });
+
+    // Boot
+    (async () => {
+      const cached = await dbGet("oasis_vault_v1");
+      if (cached && cached.notes && cached.images) {
+        vault = cached;
+        if (vault.notes[0]) activeNoteId = vault.notes[0].id;
+        if (vault.sandboxes?.[0]) activeSandboxId = vault.sandboxes[0].id;
+        if (vault.quizzes?.[0]) activeQuizId = vault.quizzes[0].id;
+      }
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
