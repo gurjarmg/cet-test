@@ -2797,6 +2797,9 @@
     updateTimerUI();
     startTimer();
     renderQuestion(true);
+window.addEventListener("pagehide", resetTest);
+document.addEventListener("visibilitychange", () => { if (document.hidden) resetTest(); });
+window.addEventListener("pageshow", (e) => { if (e.persisted) resetTest(); });
   </script>
 </body>
 </html>
