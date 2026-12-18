@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Gemini AI — Telegram Mini App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F5F7FA;
+      --bg-glow: radial-gradient(circle at 12% 10%, rgba(147, 197, 253, 0.28), transparent 44%),
+                 radial-gradient(circle at 88% 15%, rgba(216, 180, 254, 0.22), transparent 44%),
+                 radial-gradient(circle at 50% 92%, rgba(253, 230, 138, 0.20), transparent 48%);
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.08);
+      --ink: #0F172A;
+      --ink-soft: #475569;
+      --ink-muted: #64748B;
+      --user-bubble: #1E293B;
+      --user-ink: #F8FAFC;
+      --accent: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+    }
+    [data-theme="dark"] {
+      --bg-canvas: #0B0E14;
+      --bg-glow: radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.12), transparent 45%),
+                 radial-gradient(circle at 85% 18%, rgba(168, 85, 247, 0.12), transparent 45%);
+      --glass: rgba(21, 26, 36, 0.80);
+      --glass-strong: rgba(26, 32, 44, 0.94);
+      --border: rgba(255, 255, 255, 0.10);
+      --ink: #F1F5F9;
+      --ink-soft: #CBD5E1;
+      --ink-muted: #94A3B8;
+      --user-bubble: #2563EB;
+      --user-ink: #FFFFFF;
+      --accent: #60A5FA;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-glow);
+      color: var(--ink);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .glass-bar {
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-color: var(--border);
+    }
+    .glass-card {
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 28px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .msg-prose p { margin: 0.35rem 0; line-height: 1.62; }
+    .msg-prose p:first-child { margin-top: 0; }
+    .msg-prose p:last-child { margin-bottom: 0; }
+    .msg-prose ul, .msg-prose ol { margin: 0.4rem 0 0.4rem 1.25rem; }
+    .msg-prose li { margin: 0.2rem 0; line-height: 1.55; }
+    .msg-prose pre {
+      margin: 0.5rem 0;
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.90);
+      color: #E2E8F0;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .msg-prose code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      padding: 0.1rem 0.32rem;
+      border-radius: 5px;
+      background: var(--accent-soft);
+    }
+    .msg-prose pre code { background: transparent; padding: 0; color: inherit; }
+
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: var(--accent);
+      display: inline-block; animation: pulseDot 1.2s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    .safe-bottom { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="h-full flex flex-col">
+
+  <!-- Hidden Photo Input -->
+  <input id="photoInput" type="file" accept="image/*" class="hidden" />
+
+  <!-- TOP BAR -->
+  <header class="glass-bar border-b px-3.5 py-2.5 flex items-center justify-between shrink-0 z-20">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-xl flex items-center justify-center bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-sm shrink-0">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+      </div>
+      <div class="min-w-0">
+        <div class="text-[14.5px] font-bold leading-tight truncate">Gemini AI</div>
+        <button id="modelBadge" type="button" class="text-[10.5px] font-medium text-[var(--ink-muted)] hover:text-blue-600 truncate text-left">gemini-4-hydrogen · Ready</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="newChatBtn" title="नई चैट" class="px-2.5 py-1.5 rounded-xl text-[12px] font-semibold bg-[var(--glass-strong)] border border-[var(--border)] flex items-center gap-1 active:scale-95 transition">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        <span>नई चैट</span>
+      </button>
+      <button id="themeBtn" title="थीम बदलें" class="p-2 rounded-xl bg-[var(--glass-strong)] border border-[var(--border)] active:scale-95 transition">
+        <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+      </button>
+      <button id="settingsBtn" title="API Key सेटिंग्स" class="p-2 rounded-xl bg-[var(--glass-strong)] border border-[var(--border)] active:scale-95 transition">
+        <i data-lucide="key-round" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- CHAT MESSAGES AREA -->
+  <main id="chatStage" class="flex-1 min-h-0 overflow-y-auto px-3 sm:px-4 py-4 space-y-3.5 max-w-3xl w-full mx-auto"></main>
+
+  <!-- BOTTOM COMPOSER -->
+  <footer class="glass-bar border-t px-3 pt-2 safe-bottom shrink-0 z-20">
+    <div class="max-w-3xl mx-auto space-y-2">
+      <!-- Pending Image Preview -->
+      <div id="imgPreviewBar" class="hidden items-center gap-2 px-2.5 py-1.5 rounded-xl glass-card w-fit">
+        <img id="imgPreviewThumb" src="" alt="Preview" class="w-10 h-10 rounded-lg object-cover" />
+        <span class="text-xs font-medium text-[var(--ink-soft)]">फोटो संलग्न</span>
+        <button id="removeImgBtn" type="button" class="p-1 rounded-full hover:bg-black/10">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <form id="chatForm" class="flex items-end gap-2">
+        <button id="attachBtn" type="button" title="फोटो / नोट्स अपलोड करें" class="p-2.5 rounded-2xl glass-card text-[var(--ink-soft)] hover:text-[var(--ink)] active:scale-95 transition shrink-0">
+          <i data-lucide="image-plus" class="w-5 h-5"></i>
+        </button>
+        <textarea
+          id="msgInput"
+          rows="1"
+          placeholder="Gemini से कुछ भी पूछें (हिंदी / Hinglish / English)..."
+          class="flex-1 resize-none max-h-32 px-3.5 py-2.5 rounded-2xl glass-card text-[14px] leading-snug outline-none focus:ring-2 focus:ring-blue-500/40"
+        ></textarea>
+        <button id="sendBtn" type="submit" class="p-2.5 rounded-2xl bg-blue-600 text-white shadow-sm hover:bg-blue-700 active:scale-95 transition shrink-0 disabled:opacity-45">
+          <i data-lucide="send" class="w-5 h-5"></i>
+        </button>
+      </form>
+    </div>
+  </footer>
+
+  <!-- API KEY SETTINGS MODAL -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl glass-card p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-blue-500"></i>
+          <h2 class="text-base font-bold">Gemini API Key सेटअप</h2>
+        </div>
+        <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-xl hover:bg-black/10">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-[var(--ink-soft)]">अपनी Gemini API Key पेस्ट करें</label>
+          <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full mt-1.5 px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border)] text-sm outline-none focus:ring-2 focus:ring-blue-500/40" />
+          <p class="text-[11px] text-[var(--ink-muted)] mt-1.5">
+            यह Key केवल आपके फोन के ब्राउज़र में सुरक्षित सेव रहती है। फ्री Key के लिए <b>aistudio.google.com/apikey</b> खोलें।
+          </p>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-[var(--ink-soft)]">मॉडल चुनें</label>
+          <select id="modelSelect" class="w-full mt-1.5 px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border)] text-sm outline-none">
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (तेज़ व स्मार्ट · Default)</option>
+            <option value="gemini-4-neon">Gemini 4 Neon (हाई इंटेलिजेंस)</option>
+            <option value="gemini-4-carbon">Gemini 4 Carbon (सबसे शक्तिशाली रीज़निंग)</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (सबसे हल्का / फ्री बैकअप)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="saveSettingsBtn" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 active:scale-[0.98] transition">
+          सेव करें और शुरू करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-card text-xs font-semibold"></div>
+
+  <script>
+    // Telegram WebApp Init
+    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (e) {}
+    }
+    function haptic(type) {
+      try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type || "light"); } catch (e) {}
+    }
+
+    // State
+    let theme = "light";
+    let apiKey = "";
+    let model = "gemini-4-hydrogen";
+    let messages = [];
+    let pendingImage = null; // { dataUrl, mimeType, base64 }
+    let isSending = false;
+
+    try {
+      theme = localStorage.getItem("tg_gemini_theme") || (tg && tg.colorScheme === "dark" ? "dark" : "light");
+      apiKey = localStorage.getItem("tg_gemini_key") || "";
+      const savedModel = localStorage.getItem("tg_gemini_model");
+      model = (!savedModel || savedModel === "gemini-2.5-flash" || savedModel === "gemini-2.5-pro") ? "gemini-4-hydrogen" : savedModel;
+      const saved = localStorage.getItem("tg_gemini_msgs");
+      if (saved) messages = JSON.parse(saved);
+    } catch (e) {}
+
+    const el = {
+      chatStage: document.getElementById("chatStage"),
+      chatForm: document.getElementById("chatForm"),
+      msgInput: document.getElementById("msgInput"),
+      sendBtn: document.getElementById("sendBtn"),
+      attachBtn: document.getElementById("attachBtn"),
+      photoInput: document.getElementById("photoInput"),
+      imgPreviewBar: document.getElementById("imgPreviewBar"),
+      imgPreviewThumb: document.getElementById("imgPreviewThumb"),
+      removeImgBtn: document.getElementById("removeImgBtn"),
+      newChatBtn: document.getElementById("newChatBtn"),
+      themeBtn: document.getElementById("themeBtn"),
+      settingsBtn: document.getElementById("settingsBtn"),
+      settingsModal: document.getElementById("settingsModal"),
+      closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+      apiKeyInput: document.getElementById("apiKeyInput"),
+      modelSelect: document.getElementById("modelSelect"),
+      saveSettingsBtn: document.getElementById("saveSettingsBtn"),
+      modelBadge: document.getElementById("modelBadge"),
+      toast: document.getElementById("toast")
+    };
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.toast.classList.add("hidden"), 2200);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem("tg_gemini_theme", theme); } catch (e) {}
+      if (tg && tg.setHeaderColor) {
+        try { tg.setHeaderColor(theme === "dark" ? "#0B0E14" : "#F5F7FA"); } catch (e) {}
+      }
+      el.themeBtn.innerHTML = `<i data-lucide="${theme === "dark" ? "sun" : "moon"}" class="w-4 h-4"></i>`;
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+    }
+
+    function saveMessages() {
+      try {
+        // Keep last 30 messages without bulky base64 strings
+        const slim = messages.slice(-30).map(m => ({ role: m.role, text: m.text, hadImage: !!m.hadImage }));
+        localStorage.setItem("tg_gemini_msgs", JSON.stringify(slim));
+      } catch (e) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatMarkdown(raw) {
+      let text = escapeHtml(raw);
+      // Code blocks
+      text = text.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${code.trim()}</code></pre>`);
+      // Inline code
+      text = text.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+      // Bold
+      text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      // Italic
+      text = text.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+      // Bullet lines
+      const lines = text.split("\n");
+      let out = [];
+      let inList = false;
+      for (const line of lines) {
+        if (/^\s*[-*•]\s+/.test(line)) {
+          if (!inList) { out.push("<ul>"); inList = true; }
+          out.push("<li>" + line.replace(/^\s*[-*•]\s+/, "") + "</li>");
+        } else {
+          if (inList) { out.push("</ul>"); inList = false; }
+          if (line.trim() === "") out.push("");
+          else out.push("<p>" + line + "</p>");
+        }
+      }
+      if (inList) out.push("</ul>");
+      return out.join("");
+    }
+
+    function renderChat() {
+      el.modelBadge.textContent = `${model} · ${apiKey ? "Ready" : "API Key डालें"}`;
+
+      if (messages.length === 0) {
+        const keyBanner = !apiKey ? `
+          <div class="rounded-2xl glass-card p-4 border-blue-500/30 space-y-2.5 text-left">
+            <div class="flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400">
+              <i data-lucide="key-round" class="w-4 h-4"></i>
+              <span>शुरू करने के लिए अपनी Gemini API Key जोड़ें</span>
+            </div>
+            <p class="text-xs text-[var(--ink-soft)] leading-relaxed">
+              अपनी कॉपी की हुई फ्री Gemini API Key नीचे डालें — बस एक बार सेव करना है, फिर सीधे Telegram के अंदर चैट और फोटो स्कैन चलाएँ।
+            </p>
+            <div class="flex gap-2">
+              <input id="quickKeyInput" type="password" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border)] text-xs outline-none" />
+              <button id="quickKeySave" type="button" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold shrink-0">सेव करें</button>
+            </div>
+          </div>
+        ` : "";
+
+        const chips = [
+          "राजस्थान CET 2027 के लिए VB-G RAM G के 5 मुख्य बिंदु बताओ",
+          "किसी भी टॉपिक को सरल हिंग्लिश में समझाओ",
+          "राजस्थान कला व संस्कृति के 5 कठिन MCQ पूछो",
+          "आज की पढ़ाई का 3 घंटे का स्मार्ट प्लान बनाओ"
+        ];
+
+        el.chatStage.innerHTML = `
+          <div class="py-6 space-y-5 text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-lg">
+              <i data-lucide="sparkles" class="w-7 h-7"></i>
+            </div>
+            <div class="space-y-1">
+              <h1 class="text-xl font-bold tracking-tight">नमस्ते! आज क्या पढ़ना या पूछना है?</h1>
+              <p class="text-xs text-[var(--ink-muted)]">टेक्स्ट पूछें या 📷 से नोट्स/प्रश्न की फोटो भेजें</p>
+            </div>
+            ${keyBanner}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left pt-1">
+              ${chips.map(c => `
+                <button type="button" data-chip="${escapeHtml(c)}" class="p-3 rounded-2xl glass-card text-xs font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] active:scale-[0.99] transition text-left">
+                  ✦ ${escapeHtml(c)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        el.chatStage.innerHTML = messages.map((m, idx) => {
+          if (m.role === "user") {
+            return `
+              <div class="flex justify-end">
+                <div class="max-w-[85%] rounded-2xl rounded-br-md px-3.5 py-2.5 text-[14px] leading-relaxed shadow-sm" style="background:var(--user-bubble);color:var(--user-ink)">
+                  ${m.imagePreview ? `<img src="${m.imagePreview}" alt="Uploaded" class="max-h-44 rounded-xl mb-2 border border-white/20" />` : (m.hadImage ? `<div class="text-[11px] opacity-80 mb-1">📷 [फोटो संलग्न]</div>` : "")}
+                  <div class="whitespace-pre-wrap">${escapeHtml(m.text)}</div>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="flex items-start gap-2">
+              <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              </div>
+              <div class="flex-1 min-w-0 rounded-2xl rounded-tl-md glass-card px-3.5 py-2.5 space-y-2">
+                <div class="msg-prose text-[14px]">${formatMarkdown(m.text)}</div>
+                <div class="flex justify-end">
+                  <button type="button" data-copy="${idx}" class="text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)] flex items-center gap-1 px-2 py-0.5 rounded-lg hover:bg-black/5">
+                    <i data-lucide="copy" class="w-3 h-3"></i> कॉपी
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("") + (isSending ? `
+          <div class="flex items-start gap-2">
+            <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            </div>
+            <div class="rounded-2xl glass-card px-4 py-3 flex items-center gap-1.5">
+              <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+            </div>
+          </div>
+        ` : "");
+      }
+
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+      el.chatStage.scrollTop = el.chatStage.scrollHeight;
+    }
+
+    async function sendMessage(overrideText) {
+      const text = (overrideText !== undefined ? overrideText : el.msgInput.value).trim();
+      if (!text && !pendingImage) return;
+      if (isSending) return;
+
+      if (!apiKey) {
+        openSettings();
+        showToast("पहले अपनी Gemini API Key सेव करें");
+        return;
+      }
+
+      const imgToSend = pendingImage;
+      const finalPrompt = text || "इस इमेज/नोट्स को पढ़कर सरल हिंदी में समझाएँ।";
+
+      messages.push({
+        role: "user",
+        text: finalPrompt,
+        imagePreview: imgToSend ? imgToSend.dataUrl : null,
+        hadImage: !!imgToSend
+      });
+      el.msgInput.value = "";
+      el.msgInput.style.height = "auto";
+      clearPendingImage();
+      isSending = true;
+      el.sendBtn.disabled = true;
+      haptic("light");
+      renderChat();
+
+      try {
+        // Build multi-turn history (last 10 turns)
+        const historySlice = messages.slice(-11, -1).map(m => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.text }]
+        }));
+
+        const currentParts = [{ text: finalPrompt }];
+        if (imgToSend) {
+          currentParts.push({ inlineData: { mimeType: imgToSend.mimeType, data: imgToSend.base64 } });
+        }
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: "You are a helpful, accurate, concise personal Gemini AI assistant inside Telegram. Reply naturally in the user's language (Hindi, Hinglish, or English)." }]
+            },
+            contents: [...historySlice, { role: "user", parts: currentParts }]
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `API Error ${res.status}`);
+        }
+        const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim() || "कोई उत्तर प्राप्त नहीं हुआ।";
+        messages.push({ role: "model", text: reply });
+        saveMessages();
+        haptic("light");
+      } catch (err) {
+        messages.push({ role: "model", text: `⚠️ एरर: ${err.message}\n\nटिप: यदि आपकी फ्री API Key पर Gemini 4 की सीमा/बिलिंग एरर आए, तो ऊपर मॉडल नाम पर क्लिक करके Gemini 4 Hydrogen / 3.5 Flash-Lite बदलकर देखें।` });
+      } finally {
+        isSending = false;
+        el.sendBtn.disabled = false;
+        renderChat();
+      }
+    }
+
+    function clearPendingImage() {
+      pendingImage = null;
+      el.imgPreviewBar.classList.add("hidden");
+      el.imgPreviewBar.classList.remove("flex");
+      el.imgPreviewThumb.src = "";
+    }
+
+    async function refreshAvailableModels(keyToUse) {
+      if (!keyToUse) return;
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(keyToUse)}`);
+        if (!r.ok) return;
+        const d = await r.json();
+        const valid = (d.models || [])
+          .filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && m.name && m.name.includes("gemini"))
+          .map(m => m.name.replace(/^models\//, ""));
+        if (valid.length > 0) {
+          const ordered = [model, ...valid.filter(v => v !== model)];
+          el.modelSelect.innerHTML = ordered.map(mName => `<option value="${escapeHtml(mName)}">${escapeHtml(mName)}</option>`).join("");
+          el.modelSelect.value = model;
+        }
+      } catch (e) {}
+    }
+
+    function openSettings() {
+      el.apiKeyInput.value = apiKey;
+      el.modelSelect.value = model;
+      el.settingsModal.classList.remove("hidden");
+      if (apiKey) refreshAvailableModels(apiKey);
+    }
+    function closeSettings() {
+      el.settingsModal.classList.add("hidden");
+    }
+
+    // Event Listeners
+    el.chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage();
+    });
+
+    el.msgInput.addEventListener("input", () => {
+      el.msgInput.style.height = "auto";
+      el.msgInput.style.height = Math.min(el.msgInput.scrollHeight, 128) + "px";
+    });
+
+    el.msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    el.attachBtn.addEventListener("click", () => el.photoInput.click());
+    el.removeImgBtn.addEventListener("click", clearPendingImage);
+
+    el.photoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result);
+        const parts = dataUrl.split(",");
+        pendingImage = {
+          dataUrl,
+          mimeType: file.type || "image/jpeg",
+          base64: parts[1]
+        };
+        el.imgPreviewThumb.src = dataUrl;
+        el.imgPreviewBar.classList.remove("hidden");
+        el.imgPreviewBar.classList.add("flex");
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    el.newChatBtn.addEventListener("click", () => {
+      messages = [];
+      saveMessages();
+      clearPendingImage();
+      renderChat();
+      showToast("नई चैट शुरू!");
+    });
+
+    el.themeBtn.addEventListener("click", () => {
+      theme = theme === "light" ? "dark" : "light";
+      applyTheme();
+    });
+
+    el.settingsBtn.addEventListener("click", openSettings);
+    el.modelBadge.addEventListener("click", openSettings);
+    el.closeSettingsBtn.addEventListener("click", closeSettings);
+    el.settingsModal.addEventListener("click", (e) => { if (e.target === el.settingsModal) closeSettings(); });
+
+    el.saveSettingsBtn.addEventListener("click", () => {
+      apiKey = el.apiKeyInput.value.trim();
+      model = el.modelSelect.value;
+      try {
+        localStorage.setItem("tg_gemini_key", apiKey);
+        localStorage.setItem("tg_gemini_model", model);
+      } catch (e) {}
+      closeSettings();
+      renderChat();
+      showToast("सेटिंग्स सेव हो गईं!");
+    });
+
+    el.chatStage.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-chip]");
+      if (chip) { sendMessage(chip.dataset.chip); return; }
+
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const txt = messages[Number(copyBtn.dataset.copy)]?.text || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast("उत्तर कॉपी हो गया!"));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("उत्तर कॉपी हो गया!");
+        }
+        return;
+      }
+
+      if (e.target.id === "quickKeySave") {
+        const val = document.getElementById("quickKeyInput")?.value?.trim();
+        if (!val) return showToast("कृपया अपनी Gemini API Key पेस्ट करें");
+        apiKey = val;
+        try { localStorage.setItem("tg_gemini_key", apiKey); } catch (err) {}
+        renderChat();
+        showToast("Gemini API Key सेव हो गई — अब चैट शुरू करें!");
+      }
+    });
+
+    // Boot
+    applyTheme();
+    renderChat();
+  </script>
+</body>
+</html>
